@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pranav Belgaonkar</title>
-<meta name="claude:search" content="A personal product management portfolio site with a hero, a career track record card, a how-I-work section, three job case studies led by their headline metric, a research entry with a journal publication, a grid of product cases and builds, recognition, about and contact. Styled in a NeoPOP look: warm white and beige ground, yellow-green accent, open sections with raised 3D-edged buttons and picture panels that lift on hover, a scrolling keyword ticker, numbers that count up, a looping product demo video, slide viewers for case decks, a year-at-school section, an off-the-clock section with illustrated hobby tiles, serif display type. Also known as a PM portfolio, personal website or resume site.">
+<meta name="claude:search" content="A personal product management portfolio site with a hero, a career track record card, a how-I-work section, three job case studies led by their headline metric, a research entry with a journal publication and an interactive 3D prosthetic arm model, a grid of product cases and builds, recognition, about and contact. Styled in a NeoPOP look: warm white and beige ground, yellow-green accent, open sections with raised 3D-edged buttons and picture panels that lift on hover, a scrolling keyword ticker, numbers that count up, a looping product demo video, slide viewers for case decks, a year-at-school section, an off-the-clock section with illustrated hobby tiles, serif display type. Also known as a PM portfolio, personal website or resume site.">
 <meta name="description" content="Pranav Belgaonkar: product manager for data and AI products. ISB PGP 2027.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Pranav Belgaonkar · Product manager for data and AI products">
@@ -255,6 +255,17 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .early .yr{font-weight:800;color:var(--muted);font-size:14px;white-space:nowrap;padding-top:3px}
 .early b{font:800 18px/1.35 Manrope,sans-serif}
 .early p{color:var(--muted);font-size:15px;margin:6px 0;max-width:75ch}
+.arm{grid-column:2;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 28px;align-items:center}
+.armfig{position:relative;height:360px;background:radial-gradient(ellipse at 50% 60%,#fff 0,#f1e7d6 75%);border:1.5px solid #0d0d0d;cursor:grab;touch-action:pan-y}
+.armfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.armfig:active{cursor:grabbing}
+#armsteps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s}
+#armsteps li{display:block;padding:10px 12px;border-left:6px solid #d8cfbf;font-size:14px;color:var(--muted);transition:border-color .3s,background .3s,color .3s}
+#armsteps li.on{border-left-color:var(--neo);background:#fff;color:var(--ink)}
+#armsteps b{color:var(--ink)}
+.arm figcaption{grid-column:1/-1;font-size:13px;color:var(--muted)}
+@media(max-width:860px){.arm{grid-template-columns:minmax(0,1fr)}.armfig{height:300px}}
+@media(max-width:560px){.arm{grid-column:1}}
 .early a{font-weight:700;font-size:14px;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(max-width:560px){.early li{grid-template-columns:minmax(0,1fr)}}
 
@@ -291,7 +302,15 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
     <div class="early rv">
       <h3>Research</h3>
       <ul>
-        <li><span class="yr">2024</span><div><b>A review of myoelectric prosthetic arm designs, 2011 to 2022</b><p>Co-author with Shripad Bhatlawande and Swati Shilaskar, from an AICTE internship where I interviewed suppliers and doctors to design 2 low-cost prosthetic arms. The paper reviews hand, wrist and elbow designs, then models 1-DOF and 13-DOF hands in SolidWorks.</p><a href="https://biomedpharmajournal.org/vol17no3/a-review-of-myoelectric-prosthetic-arm-designs-from-2011-to-2022/">Biomedical and Pharmacology Journal 17(3) · DOI 10.13005/bpj/2950</a></div></li>
+        <li><span class="yr">2024</span><div><b>A review of myoelectric prosthetic arm designs, 2011 to 2022</b><p>Co-author with Shripad Bhatlawande and Swati Shilaskar, from an AICTE internship where I interviewed suppliers and doctors to design 2 low-cost prosthetic arms. The paper reviews hand, wrist and elbow designs, then models 1-DOF and 13-DOF hands in SolidWorks.</p><a href="https://biomedpharmajournal.org/vol17no3/a-review-of-myoelectric-prosthetic-arm-designs-from-2011-to-2022/">Biomedical and Pharmacology Journal 17(3) · DOI 10.13005/bpj/2950</a></div>
+          <figure class="arm"><div class="armfig" id="arm3d" role="img" aria-label="3D model of the prosthetic arm: socket, geared elbow, forearm, rotating wrist and a hand whose fingers close through a worm gear"></div>
+            <ol id="armsteps">
+              <li><b>Grip.</b> A motor turns a worm, which turns a brass gear on the first finger link. A triangular link carries the motion to the next two sections.</li>
+              <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
+              <li><b>Elbow.</b> A small gear on the servo drives a larger gear on the forearm, multiplying torque 2.1 times over a 110° range.</li>
+            </ol>
+            <figcaption>Drawn from my SolidWorks model and the paper's descriptions. Drag to turn it.</figcaption>
+          </figure></li>
       </ul>
     </div>
   </div>
@@ -517,6 +536,102 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   document.addEventListener("click",e=>{if(e.target.closest(".sn"))return;const b=e.target.closest("[data-deck],[data-video]");if(!b)return;e.preventDefault();
     if(b.dataset.deck)openDeck(b.dataset.deck,+(b.dataset.start||1));else openVideo(b.dataset.video)});
 }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const box=document.getElementById("arm3d");
+  if(box&&window.THREE){
+  const T=THREE,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scene=new T.Scene();
+  const cam=new T.PerspectiveCamera(32,1,0.1,100);
+  const ren=new T.WebGLRenderer({antialias:true,alpha:true});
+  ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  box.prepend(ren.domElement);
+  scene.add(new T.HemisphereLight(0xffffff,0x8a7f6a,0.85));
+  const sun=new T.DirectionalLight(0xffffff,0.9);sun.position.set(3,5,6);scene.add(sun);
+  const rim=new T.DirectionalLight(0xffffff,0.35);rim.position.set(-5,2,-4);scene.add(rim);
+  const M=(c,m=.35,r=.5)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+  const grey=M(0x7d828a),dark=M(0x45484d),plate=M(0x5d6167),brass=M(0xc9a24a,.7,.35),hi=M(0xe5fe40,.1,.45);
+  const mesh=(g,m)=>new T.Mesh(g,m);
+  const gearGeo=(r,n,th,tooth=.06)=>{const s=new T.Shape();for(let i=0;i<n;i++){const a=i/n*Math.PI*2,d=Math.PI/n;
+      const p=[[r,a-d*.5],[r+tooth,a-d*.25],[r+tooth,a+d*.25],[r,a+d*.5],[r,a+d*1.5]];
+      p.forEach(([rr,aa],k)=>{const x=rr*Math.cos(aa),y=rr*Math.sin(aa);(i===0&&k===0)?s.moveTo(x,y):s.lineTo(x,y)})}
+    const h=new T.Path();h.absarc(0,0,r*.25,0,Math.PI*2,true);s.holes.push(h);
+    const g=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.translate(0,0,-th/2);return g};
+  const root=new T.Group();scene.add(root);
+  // upper-arm socket
+  const sock=mesh(new T.CylinderGeometry(.5,.58,1.15,40,1,true),grey);sock.rotation.z=Math.PI/2;sock.position.x=-2.95;root.add(sock);
+  const cap=mesh(new T.TorusGeometry(.56,.04,10,40),dark);cap.rotation.y=Math.PI/2;cap.position.x=-3.52;root.add(cap);
+  const servo=mesh(new T.BoxGeometry(.55,.32,.5),dark);servo.position.set(-2.62,.1,0);root.add(servo);
+  // elbow: small servo gear drives larger forearm gear (2.1x)
+  const elbowX=-2.05,rS=.18,rL=.378;
+  const gS=mesh(gearGeo(rS,10,.12),brass);gS.position.set(elbowX-(rS+rL)*.96,0,.3);root.add(gS);
+  const fore=new T.Group();fore.position.set(elbowX,0,0);root.add(fore);
+  const gL=mesh(gearGeo(rL,21,.12),grey);gL.position.z=.3;fore.add(gL);
+  [-.3,.3].forEach(z=>{const b=mesh(new T.BoxGeometry(.75,.16,.05),dark);b.position.set(.25,-.22,z);fore.add(b)});
+  const pin=mesh(new T.CylinderGeometry(.09,.09,.72,20),dark);pin.rotation.x=Math.PI/2;fore.add(pin);
+  const arm=mesh(new T.CylinderGeometry(.36,.46,1.95,40),grey);arm.rotation.z=Math.PI/2;arm.position.x=1.25;fore.add(arm);
+  [-.3,.3].forEach(y=>{const c=mesh(new T.BoxGeometry(.12,.1,.1),dark);c.position.set(.55,y,.38);fore.add(c)});
+  // wrist: driver gear turns larger wrist gear (pronation-supination about forearm axis)
+  const wx=2.25;
+  const wgL=mesh(gearGeo(.3,18,.08),grey);wgL.rotation.y=Math.PI/2;wgL.position.x=wx;fore.add(wgL);
+  const wgS=mesh(gearGeo(.12,8,.08),brass);wgS.rotation.y=Math.PI/2;wgS.position.set(wx,.42,0);fore.add(wgS);
+  const wrist=new T.Group();wrist.position.x=wx;fore.add(wrist);
+  const pts=[];for(let i=0;i<=220;i++){const t=i/220,a=t*Math.PI*2*11;pts.push(new T.Vector3(.08+t*.5,Math.cos(a)*.24,Math.sin(a)*.24))}
+  wrist.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),440,.018,6,false),dark));
+  // hand: back plate, worm + brass gear, finger links
+  const hand=new T.Group();hand.position.x=.62;hand.scale.setScalar(1.25);wrist.add(hand);
+  const bp=mesh(new T.BoxGeometry(1.25,1.0,.06),plate);bp.position.set(.62,0,0);hand.add(bp);
+  const mot=mesh(new T.BoxGeometry(.42,.38,.3),dark);mot.position.set(.45,0,.18);hand.add(mot);
+  const strap=mesh(new T.BoxGeometry(.08,.46,.34),grey);strap.position.set(.45,0,.19);hand.add(strap);
+  const wp=[];for(let i=0;i<=120;i++){const t=i/120,a=t*Math.PI*2*7;wp.push(new T.Vector3(t*.42,Math.cos(a)*.06,Math.sin(a)*.06))}
+  const worm=new T.Group();worm.position.set(.72,0,.12);hand.add(worm);
+  worm.add(mesh(new T.CylinderGeometry(.045,.045,.46,12).rotateZ(Math.PI/2).translate(.21,0,0),grey));
+  worm.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3(wp),240,.016,6,false),brass));
+  const wg=mesh(gearGeo(.12,24,.06,.03),brass);wg.position.set(1.2,0,.12);hand.add(wg);
+  const knuck=mesh(new T.BoxGeometry(.12,.9,.14),dark);knuck.position.set(1.28,0,.02);hand.add(knuck);
+  const seg=(len,r)=>{const g=new T.Group(),c=mesh(new T.CylinderGeometry(r,r*1.05,len,16),grey);c.rotation.z=Math.PI/2;c.position.x=len/2;g.add(c);
+    const j=mesh(new T.SphereGeometry(r*1.15,16,12),dark);g.add(j);return g};
+  const fingers=[];
+  [-.34,-.11,.12,.35].forEach((y,i)=>{const s=1-Math.abs(i-1.5)*.06;
+    const a=seg(.46*s,.07),b=seg(.38*s,.065),c=seg(.3*s,.06);
+    a.position.set(1.34,y,.04);b.position.x=.46*s;c.position.x=.38*s;
+    const tip=mesh(new T.SphereGeometry(.062,14,10),grey);tip.position.x=.3*s;c.add(tip);
+    a.add(b);b.add(c);hand.add(a);fingers.push([a,b,c])});
+  const th1=seg(.3,.075),th2=seg(.26,.068);th1.position.set(1.05,.5,.06);th2.position.x=.3;th1.add(th2);hand.add(th1);
+  // camera + sizing
+  const fit=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;
+    const d=w<520?12.5:10.2;cam.position.set(0,1.0,d);cam.lookAt(0,.25,0);cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(fit);ro.observe(box);fit();
+  // drag to turn
+  let yaw=.3,pitch=.16,drag=null,last=-1e9;
+  ren.domElement.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];ren.domElement.setPointerCapture(e.pointerId)});
+  ren.domElement.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-.7,Math.min(.9,drag[3]+(e.clientY-drag[1])*.008));last=performance.now()});
+  const up=()=>{drag=null};ren.domElement.addEventListener("pointerup",up);ren.domElement.addEventListener("pointercancel",up);
+  const steps=[...document.querySelectorAll("#armsteps li")];
+  const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+  const wave=(t,a,b)=>{if(t<a||t>b)return 0;const u=(t-a)/(b-a);return ease(u<.5?u*2:2-u*2)};
+  const mark=(parts,on)=>parts.forEach(p=>p.traverse(o=>{if(o.isMesh){o.userData.m=o.userData.m||o.material;o.material=on?hi:o.userData.m}}));
+  let seen=true;new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
+  const L=12;let prevPhase=-1;
+  const frame=now=>{requestAnimationFrame(frame);if(!seen)return;
+    const t=calm?3:(now/1000)%L;
+    const grip=wave(t,0,4),pro=wave(t,4,8),elb=wave(t,8,12);
+    fingers.forEach(([a,b,c],i)=>{a.rotation.z=grip*.95+.15;b.rotation.z=grip*1.05+.2;c.rotation.z=grip*.9+.15});
+    th1.rotation.z=-grip*.6-.2;th2.rotation.z=-grip*.5;
+    worm.rotation.x=calm?0:grip*28;wg.rotation.z=-grip*2.4;
+    wrist.rotation.x=pro*1.05;wgL.rotation.x=0;wgS.rotation.z=pro*1.05*2.5;wgL.rotation.z=0;
+    const ea=elb*.95;fore.rotation.z=ea;gS.rotation.z=-ea*2.1;
+    const ph=calm?-1:t<4?0:t<8?1:2;
+    if(ph!==prevPhase){prevPhase=ph;mark([worm,wg],ph===0);mark([wgS,wgL],ph===1);mark([gS,gL],ph===2);steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
+    if(!drag&&!calm&&now-last>2500){const k=.02;yaw+=((.3+.5*Math.sin(now/1000*.35))-yaw)*k;pitch+=((.16)-pitch)*k}
+    root.rotation.set(pitch,yaw,-ea*.5);root.position.x=-.2;
+    ren.render(scene,cam)};
+  requestAnimationFrame(frame);
+  }
+}
+
 </script>
 </body>
 </html>
