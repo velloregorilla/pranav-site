@@ -70,13 +70,14 @@ section h2{position:relative;padding-bottom:22px}
 .nav{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1.5px solid transparent;transition:border-color .2s}
 .nav.down{border-bottom-color:color-mix(in srgb,var(--line) 40%,transparent)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;flex-wrap:nowrap}
-@media(max-width:600px){.nav .wrap{gap:8px;padding:10px 14px}.brand{font-size:18px}.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 6px;font-size:14px}.nav .btn{min-height:38px;padding:0 12px;font-size:14px}}
+@media(max-width:600px){.nav .wrap{gap:8px;padding:10px 14px}.brand{font-size:18px}.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 6px;font-size:14px}}
 .brand{font:800 23px/1 Manrope,sans-serif;text-decoration:none;white-space:nowrap}
 .nav .wrap{max-width:none}
+.nav .btn{min-height:38px;padding:0 14px;font-size:13px}
 .links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .links a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px}
 .links a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-@media(max-width:600px){.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 6px;font-size:14px}.nav .wrap{padding:10px 14px}.brand{font-size:17px}}
+@media(max-width:600px){.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 6px;font-size:14px}.nav .wrap{padding:10px 14px}.brand{font-size:17px}.nav .btn{min-height:34px;padding:0 10px}}
 @media(max-width:370px){.brand{font-size:16px}.links a{padding:8px 4px}.nav .btn{padding:0 10px}}
 </style>
 <nav class="nav" aria-label="Main">
