@@ -981,14 +981,14 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
              ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
-             ["about","About me","",2,940],["off","Off the clock","",2,940],["isb","A year at ISB","PGP 2027",2,940]];
+             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About me","",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   const tick=null;
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   // arrows follow the toolbar order: Start, How I work, Work, Cases, Research, ISB, Off the clock, About me
   const WIRES=[["top","r","howsec","l","how I work"],["howsec","b","work","t","the work"],["work","l","cases","r","the cases"],
-               ["cases","r","research","l","before product"],["research","r","isb","l","now"],["isb","t","off","b","off the clock"],["off","t","about","b","say hello"]];
+               ["cases","r","research","l","before product"],["research","r","isb","l","now"],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
