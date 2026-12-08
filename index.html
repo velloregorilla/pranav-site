@@ -690,12 +690,12 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   add(post,capsule(.34,.06),rubber,m=>{m.position.set(-.02,.2,0)});
   const fingers=[];
   [[.27,1],[.09,1.02],[-.09,1],[-.27,.94]].forEach(([y,s],i)=>{
-    const base=new T.Group();base.position.set(1.42,y,.12);hand.add(base);
+    const base=new T.Group();base.position.set(1.42,y,.12);base.userData.splay=(i-1.5)*.07;hand.add(base);
     add(base,capsule(.26,.062),dark,m=>m.position.x=-.02);
     add(base,new T.CylinderGeometry(.028,.028,.06,12).rotateX(Math.PI/2),alu,m=>m.position.z=.07);
     const tipG=new T.Group();tipG.position.x=.24;base.add(tipG);
     add(tipG,new T.SphereGeometry(.07,16,12),dark);
-    const arc=[];for(let k=0;k<=24;k++){const u=k/24,a=u*1.15;arc.push(new T.Vector3(Math.sin(a)*.55*s,(1-Math.cos(a))*.55*s,0))}
+    const arc=[];for(let k=0;k<=24;k++){const u=k/24,a=u*1.15;arc.push(new T.Vector3(Math.sin(a)*.55*s,(1-Math.cos(a))*.42*s,-(1-Math.cos(a*1.1))*.34*s-u*u*.05))}
     add(tipG,new T.TubeGeometry(new T.CatmullRomCurve3(arc),48,.068,16,false),shell);
     const end=arc[arc.length-1];add(tipG,new T.SphereGeometry(.068,16,12),rubber,m=>m.position.copy(end));
     add(tipG,new T.TorusGeometry(.07,.012,8,24),alu,m=>{m.rotation.y=Math.PI/2;m.position.copy(arc[6])});
@@ -718,17 +718,17 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const close=ss(1,3.2,t)*(1-ss(11,12.6,t));
     const pro=ss(4,5.4,t)*(1-ss(5.8,7.1,t));
     const flex=ss(7.4,8.9,t)*(1-ss(9.3,10.6,t));
-    fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.z=-.08+g*.55;b1.rotation.z=g*.7});
+    fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.set(0,-.12-g*.45+b0.userData.splay*(1-g),-.08+g*.45);b1.rotation.set(0,-g*.55,g*.55)});
     post.rotation.z=-close*.25;
     worm.rotation.x=close*26;wg.rotation.z=-close*2.2;
-    wrist.rotation.x=pro*1.45;wgL.rotation.z=pro*1.45;wgS.rotation.z=-pro*1.45*2.7;
+    wrist.rotation.x=pro*.95;wgL.rotation.z=pro*.95;wgS.rotation.z=-pro*.95*2.7;
     const ea=flex*1.25;fore.rotation.z=ea;gL.rotation.z=0;gS.rotation.z=-ea*2.1;pot.rotation.z=-ea;
     rig.rotation.z=-ea*.42;
     const ph=calm?-1:(t>1&&t<3.6)||(t>11&&t<12.8)?0:t>=3.6&&t<7.2?1:t>=7.2&&t<10.8?2:-1;
     if(ph!==prev){prev=ph;steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
     glow.forEach(([m,k])=>{const tgt=k===ph?.55:0;m.material.emissiveIntensity+=(tgt-m.material.emissiveIntensity)*.12});
     if(!drag&&now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.28)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=10,az=.38+yaw,el2=.32+pitch;
+    const R=10,az=.38+yaw-pro*.18,el2=.32+pitch+pro*.12;
     cam.position.set(Math.sin(az)*Math.cos(el2)*R+1.5,Math.sin(el2)*R+.1,Math.cos(az)*Math.cos(el2)*R);
     cam.lookAt(1.5,.15+flex*.35,0);
     ren.render(scene,cam)};
