@@ -695,7 +695,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     add(base,new T.CylinderGeometry(.028,.028,.06,12).rotateX(Math.PI/2),alu,m=>m.position.z=.07);
     const tipG=new T.Group();tipG.position.x=.24;base.add(tipG);
     add(tipG,new T.SphereGeometry(.07,16,12),dark);
-    const arc=[];for(let k=0;k<=24;k++){const u=k/24,a=u*1.15;arc.push(new T.Vector3(Math.sin(a)*.55*s,(1-Math.cos(a))*.42*s,-(1-Math.cos(a*1.1))*.34*s-u*u*.05))}
+    const arc=[];for(let k=0;k<=24;k++){const u=k/24,a=u*1.15;arc.push(new T.Vector3(Math.sin(a)*.55*s,(1-Math.cos(a))*.55*s,0))}
     add(tipG,new T.TubeGeometry(new T.CatmullRomCurve3(arc),48,.068,16,false),shell);
     const end=arc[arc.length-1];add(tipG,new T.SphereGeometry(.068,16,12),rubber,m=>m.position.copy(end));
     add(tipG,new T.TorusGeometry(.07,.012,8,24),alu,m=>{m.rotation.y=Math.PI/2;m.position.copy(arc[6])});
@@ -718,7 +718,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const close=ss(1,3.2,t)*(1-ss(11,12.6,t));
     const pro=ss(4,5.4,t)*(1-ss(5.8,7.1,t));
     const flex=ss(7.4,8.9,t)*(1-ss(9.3,10.6,t));
-    fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.set(0,-.12-g*.45+b0.userData.splay*(1-g),-.08+g*.45);b1.rotation.set(0,-g*.55,g*.55)});
+    fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.z=-.08+g*.55;b1.rotation.z=g*.7});
     post.rotation.z=-close*.25;
     worm.rotation.x=close*26;wg.rotation.z=-close*2.2;
     wrist.rotation.x=pro*.95;wgL.rotation.z=pro*.95;wgS.rotation.z=-pro*.95*2.7;
