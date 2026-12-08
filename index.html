@@ -988,7 +988,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   // arrows follow the toolbar order: Start, How I work, Work, Cases, Research, ISB, Off the clock, About me
   const WIRES=[["top","r","howsec","l","how I work"],["howsec","b","work","t","the work"],["work","l","cases","r","the cases"],
-               ["cases","r","research","l","before product",{a:.85,b:.25,k:70}],["research","r","isb","l","now",{a:.2,b:.45,k:50,kq:110}],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
+               ["cases","r","research","l","before product",{a:.85,b:.25,k:70}],["research","r","isb","l","now",{a:.2,b:.38,k:50,kq:110}],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
