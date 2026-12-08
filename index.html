@@ -962,8 +962,9 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" id="fitall">See everything</button>
   <span class="sep"></span>
   <button type="button" class="jump" data-go="top">Start</button>
-  <button type="button" class="jump" data-go="cases">Cases</button>
+  <button type="button" class="jump" data-go="howsec">How I work</button>
   <button type="button" class="jump" data-go="work">Work</button>
+  <button type="button" class="jump" data-go="cases">Cases</button>
   <button type="button" class="jump" data-go="research">Research</button>
   <button type="button" class="jump" data-go="isb">ISB</button>
   <button type="button" class="jump" data-go="off">Off the clock</button>
@@ -985,16 +986,16 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   const tick=null;
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
-  // arrows follow the toolbar order: Start, Cases, Work, Research, ISB, Off the clock, About me
-  const WIRES=[["top","b","cases","t","what I've built"],["cases","r","work","l","where it shipped"],["work","b","research","t","before product"],
-               ["research","r","isb","l","now"],["isb","t","off","b","off the clock"],["off","t","about","b","say hello"]];
+  // arrows follow the toolbar order: Start, How I work, Work, Cases, Research, ISB, Off the clock, About me
+  const WIRES=[["top","r","howsec","l","how I work"],["howsec","b","work","t","the work"],["work","l","cases","r","the cases"],
+               ["cases","r","research","l","before product"],["research","r","isb","l","now"],["isb","t","off","b","off the clock"],["off","t","about","b","say hello"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
                ["about",-190,-30,-3,"Email is the fastest way to reach me."]];
   const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
   const fr=id=>F.find(f=>f.id===id);
-  const FLOW=["top","howsec","cases","work","research","isb","off","about"].map(fr).filter(Boolean);
+  const FLOW=["top","howsec","work","cases","research","isb","off","about"].map(fr).filter(Boolean);
   let BB={x:0,y:0,w:1,h:1};
   const layout=()=>{
     const cy=COLY.slice();
@@ -1033,7 +1034,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
   const fly=(to,dur=1000)=>{cancelAnimationFrame(anim);if(calm){set(to.x,to.y,to.s);return}
     const a={...cam},cx=W()/2,cy=H()/2,c0=[(cx-a.x)/a.s,(cy-a.y)/a.s],c1=[(cx-to.x)/to.s,(cy-to.y)/to.s];
-    const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),dip=Math.min(.55,dist*Math.min(a.s,to.s)/(W()*1.6),Math.max(0,1-minS()/Math.min(a.s,to.s))),t0=performance.now();
+    const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),dip=Math.min(.12,dist*Math.min(a.s,to.s)/(W()*6),Math.max(0,1-minS()/Math.min(a.s,to.s))),t0=performance.now();
     const step=now=>{const u=Math.min(1,(now-t0)/dur),e=ease(u);let s=a.s*Math.pow(to.s/a.s,e)*(1-dip*Math.sin(Math.PI*e));
       const c=[c0[0]+(c1[0]-c0[0])*e,c0[1]+(c1[1]-c0[1])*e];if(u>=1){set(to.x,to.y,to.s);return}set(cx-c[0]*s,cy-c[1]*s,s);anim=requestAnimationFrame(step)};
     anim=requestAnimationFrame(step)};
@@ -1046,7 +1047,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const jumps=[...document.querySelectorAll(".tools .jump")];
   const markCurrent=()=>{const cx=(W()/2-cam.x)/cam.s,cy=(H()/2-cam.y)/cam.s;let best=null,bd=1e9;
     F.forEach(f=>{const dx=Math.max(f.x-cx,0,cx-f.x-f.w),dy=Math.max(f.y-cy,0,cy-f.y-f.h),d=dx+dy;if(d<bd){bd=d;best=f}});
-    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
+    const cur=best&&cam.s>.35?best.id:"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
   // ---- minimap ----
   const mctx=mini.getContext("2d");
   const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(105/BB.w,92/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
@@ -1076,9 +1077,9 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   board.addEventListener("click",e=>{if(!on())return;if(eatClick){e.preventDefault();e.stopPropagation();eatClick=false;return}
     if(cam.s<.45){const f=frameOf(e.target);if(f){e.preventDefault();e.stopPropagation();fly(view(f));lightUp(f)}}},true);
   board.addEventListener("dblclick",e=>{if(!on()||e.target.closest(NOPAN))return;const f=frameOf(e.target);getSelection().removeAllRanges();
-    if(f){fly(view(f));lightUp(f)}else zoomTo(cam.s*1.6,e.clientX,e.clientY)});
+    if(f){fly(view(f));lightUp(f)}else zoomTo(cam.s*1.25,e.clientX,e.clientY)});
   board.addEventListener("wheel",e=>{if(!on())return;const lg=e.target.closest&&e.target.closest(".chatlog");if(lg&&!e.ctrlKey&&!e.metaKey&&lg.scrollHeight>lg.clientHeight+1){const dn=e.deltaY>0;if(dn?lg.scrollTop+lg.clientHeight<lg.scrollHeight-1:lg.scrollTop>0)return}e.preventDefault();stop();seen();
-    if(e.ctrlKey||e.metaKey){zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*(e.deltaMode?.06:.0025)))}
+    if(e.ctrlKey||e.metaKey){zoomAt(e.clientX,e.clientY,cam.s*Math.exp(Math.max(-.08,Math.min(.08,-e.deltaY*(e.deltaMode?.025:.0011)))))}
     else{let dx=e.deltaX,dy=e.deltaY;if(e.deltaMode===1){dx*=32;dy*=32}if(e.shiftKey&&!dx){dx=dy;dy=0}set(cam.x-dx,cam.y-dy,cam.s)}},{passive:false});
   // the browser may scroll the clipped board itself (find in page, focus); turn that into a camera move
   board.addEventListener("scroll",()=>{if(!on())return;const dx=board.scrollLeft,dy=board.scrollTop;if(!dx&&!dy)return;board.scrollLeft=board.scrollTop=0;stop();set(cam.x-dx,cam.y-dy,cam.s)});
@@ -1086,7 +1087,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(r.top<top0()+10||r.bottom>H()-90||r.left<10||r.right>W()-10){const f=frameOf(e.target);if(cam.s<.6&&f){fly(view(f),600);return}
       set(cam.x+(W()/2-(r.left+r.width/2)),cam.y+((top0()+H())/2-(r.top+r.height/2)),cam.s)}});
   const zoomTo=(s,px=W()/2,py=(top0()+H())/2)=>{if(calm){zoomAt(px,py,s);return}const ns=clampS(s),wx=(px-cam.x)/cam.s,wy=(py-cam.y)/cam.s;fly({x:px-wx*ns,y:py-wy*ns,s:ns},380)};
-  document.querySelectorAll("[data-z]").forEach(b=>b.addEventListener("click",()=>zoomTo(cam.s*(b.dataset.z>0?1.35:1/1.35))));
+  document.querySelectorAll("[data-z]").forEach(b=>b.addEventListener("click",()=>zoomTo(cam.s*(b.dataset.z>0?1.15:1/1.15))));
   zl.addEventListener("click",()=>zoomTo(1));
   document.getElementById("fitall").addEventListener("click",()=>fly(overview()));
   jumps.forEach(j=>j.addEventListener("click",()=>goId(j.dataset.go)));
@@ -1097,7 +1098,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(k==="ArrowLeft")set(cam.x+P,cam.y,cam.s);else if(k==="ArrowRight")set(cam.x-P,cam.y,cam.s);
     else if(k==="ArrowUp")set(cam.x,cam.y+P,cam.s);else if(k==="ArrowDown")set(cam.x,cam.y-P,cam.s);
     else if(k==="PageDown"||(k===" "&&!t.closest("button,a")))set(cam.x,cam.y-(H()-200),cam.s);else if(k==="PageUp")set(cam.x,cam.y+(H()-200),cam.s);
-    else if((k==="+"||k==="=")&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s*1.35);else if(k==="-"&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s/1.35);
+    else if((k==="+"||k==="=")&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s*1.15);else if(k==="-"&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s/1.15);
     else if(k==="0")fly(overview());else if(k==="Home")goId("top");
     else if(/^[1-9]$/.test(k)&&FLOW[+k-1]){fly(view(FLOW[+k-1]));lightUp(FLOW[+k-1])}else hit=false;
     if(hit){e.preventDefault();seen()}});
