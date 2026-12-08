@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var v=null;try{v=localStorage.getItem("pb-view")}catch(e){}if(v!=="list"&&matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)").matches){var r=document.documentElement;r.classList.add("board-wait");setTimeout(function(){r.classList.remove("board-wait")},4000)}})()</script>
 <style>.board-wait body{visibility:hidden}</style>
-<title>Pranav Belgaonkar</title>
+<title>Pranav Belgaonkar · Product Manager, Data &amp; AI</title>
 <meta name="claude:search" content="A personal product management portfolio site with a hero, a career track record card, a scroll-pinned how-I-work story with a self-drawing path, three job case studies led by their headline metric, a research entry with a journal publication and interactive 3D models of a prosthetic finger mechanism and the whole arm, a grid of product cases and builds, recognition, about and contact. Styled in a NeoPOP look: warm white and beige ground, yellow-green accent, open sections with raised 3D-edged buttons and picture panels that lift on hover, a scrolling keyword ticker, numbers that count up, a looping product demo video, slide viewers for case decks, a year-at-school section, an off-the-clock section with illustrated hobby tiles, serif display type. Also known as a PM portfolio, personal website or resume site.">
 <meta name="description" content="Pranav Belgaonkar: product manager for data and AI products. ISB PGP 2027.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Pranav Belgaonkar · Product manager for data and AI products">
-<meta property="og:description" content="ISB PGP 2027. Nearly four years building data, ML and agentic AI products for pharma and retail. Product cases, selected work and decks.">
+<meta property="og:title" content="Pranav Belgaonkar · Product Manager, Data &amp; AI">
+<meta property="og:description" content="ISB PGP 2027. Nearly four years building data, ML and agentic AI products at MSD, Quantium and Aspect Ratio. Product cases, selected work and decks.">
 <meta property="og:image" content="https://pranav-site-two.vercel.app/og.png">
 <meta property="og:url" content="https://pranav-site-two.vercel.app/">
 <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
    LAYOUT laptop: headline across, intro left + track card right; phone: headline, card, intro */
 :root{color-scheme:light;--bg:#fbf8f2;--ink:#0d0d0d;--muted:#5a554c;--card:#ffffff;--line:#0d0d0d;--edgeR:#0d0d0d;--edgeB:#3a3a3a;--neo:#e5fe40;--neoR:#8fa017;--neoB:#b9cf22;--hi:#0d0d0d;--mark:#e5fe40;--soft:#f1e7d6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;scroll-behavior:smooth}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 h2{font-size:clamp(30px,4vw,44px)}
@@ -69,7 +69,8 @@ section h2{position:relative;padding-bottom:22px}
 <style>
 .nav{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1.5px solid transparent;transition:border-color .2s}
 .nav.down{border-bottom-color:color-mix(in srgb,var(--line) 40%,transparent)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:nowrap}
+@media(max-width:600px){.nav .wrap{gap:8px;padding:10px 14px}.brand{font-size:15px;white-space:nowrap}.links{flex-wrap:nowrap;gap:2px}.links a{padding:8px 6px;font-size:14px}.nav .btn{min-height:38px;padding:0 12px;font-size:14px}}
 .brand{font:800 17px/1 Manrope,sans-serif;text-decoration:none}
 .links{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .links a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px}
@@ -85,6 +86,7 @@ section h2{position:relative;padding-bottom:22px}
       <a class="btn go pop" href="#contact">Say hello</a>
     </div>
   </div>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 </nav>
 
 <style>
@@ -117,7 +119,7 @@ section h2{position:relative;padding-bottom:22px}
 .rows .what{font-size:14px;color:var(--muted);grid-column:2}
 .rows .proof{grid-column:3;grid-row:1/3;align-self:center;font:800 14px/1.2 Manrope,sans-serif;text-align:right;max-width:13em}
 .rows .proof em{font-style:normal;background:var(--mark);color:var(--hi);padding:1px 4px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lead{display:contents}.hero h1{order:1}.track{order:2}.intro{order:3}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lead{display:contents}.hero h1{order:1}.intro{order:2}.track{order:3}}
 @media(max-width:520px){.rows li{grid-template-columns:4.6em minmax(0,1fr)}.rows .proof{grid-column:2;grid-row:auto;text-align:left;max-width:none}}
 </style>
 <main id="board"><div id="world">
@@ -126,7 +128,7 @@ section h2{position:relative;padding-bottom:22px}
     <div class="lead">
     <h1 id="h1">I build data and AI products that teams <span class="hl">rely on</span> every day.</h1>
     <div class="intro rv" style="--i:2">
-      <p>Product manager in the making at ISB (PGP 2027). For nearly four years I built data, ML and agentic AI products for a Fortune 500 pharma company, a large retailer's data and AI arm, and a pharma analytics consultancy.</p>
+      <p>PGP 2027 at ISB, moving into product after nearly four years building data, ML and agentic AI products at MSD, Quantium and Aspect Ratio.</p>
       <p class="lede">I own the call on what to build, check it with the people who will use it, and ship it with a number attached.</p>
       <div class="acts">
         <a class="btn go pop" href="#cases">See product cases</a>
@@ -136,13 +138,13 @@ section h2{position:relative;padding-bottom:22px}
     </div>
     <section class="track pop rv" aria-labelledby="tr">
       <h3 id="tr">Track record <small>Aug 2018 to Apr 2027, to scale</small></h3>
-      <div class="strip" id="strip" role="img" aria-label="Timeline: engineering degree 2018 to 2022, analytics consultancy 2022 to 2024, retail data and AI firm 2024 to 2025, Fortune 500 pharma company 2025 to 2026, ISB 2026 to 2027"></div>
+      <div class="strip" id="strip" role="img" aria-label="Timeline: engineering degree 2018 to 2022, Aspect Ratio 2022 to 2024, Quantium 2024 to 2025, MSD 2025 to 2026, ISB 2026 to 2027"></div>
       <div class="years"><span>Aug 2018</span><span>Apr 2027</span></div>
       <ul class="rows">
         <li class="rv" style="--i:3"><span class="when">2026–27</span><b>Indian School of Business</b><span class="proof"><em>PGP 2027</em></span><span class="what">Information Systems, Strategy &amp; Leadership · consulting project for a global tech company</span></li>
-        <li class="rv" style="--i:4"><span class="when">2025–26</span><b>Fortune 500 pharma company</b><span class="proof"><em>$110K/yr</em> outsourcing cut</span><span class="what">Associate Specialist · doctor-targeting product, $3B portfolio</span></li>
-        <li class="rv" style="--i:5"><span class="when">2024–25</span><b>Data and AI arm of Australia's largest retailer</b><span class="proof"><em>~67%</em> faster root-cause analysis</span><span class="what">Data Scientist · data-quality product, agentic AI</span></li>
-        <li class="rv" style="--i:6"><span class="when">2022–24</span><b>Analytics consultancy for Fortune 500 pharma</b><span class="proof"><em>7</em> Fortune 500 pharma clients</span><span class="what">Data Analyst · patient-insights products</span></li>
+        <li class="rv" style="--i:4"><span class="when">2025–26</span><b>MSD (Merck Sharp &amp; Dohme)</b><span class="proof"><em>$110K/yr</em> outsourcing cut</span><span class="what">Associate Specialist · Fortune 500 pharma · doctor-targeting product, $3B portfolio</span></li>
+        <li class="rv" style="--i:5"><span class="when">2024–25</span><b>Quantium</b><span class="proof"><em>~67%</em> faster root-cause analysis</span><span class="what">Data Scientist · data and AI arm of Woolworths Group · data-quality product, agentic AI</span></li>
+        <li class="rv" style="--i:6"><span class="when">2022–24</span><b>Aspect Ratio</b><span class="proof"><em>7</em> Fortune 500 pharma clients</span><span class="what">Data Analyst · pharma analytics consultancy · patient-insights products</span></li>
         <li class="rv" style="--i:7"><span class="when">2018–22</span><b>VIT Pune</b><span class="proof"><em>2+</em> 0-to-1 AI products as an intern</span><span class="what">B.Tech Electronics, Honours in Data Science</span></li>
       </ul>
     </section>
@@ -150,67 +152,32 @@ section h2{position:relative;padding-bottom:22px}
 </header>
 
 <style>
-.tick{background:var(--neo);color:#0d0d0d;border-block:1.5px solid #0d0d0d;overflow:hidden;white-space:nowrap}
-.tick div{display:inline-flex;gap:0;animation:roll 34s linear infinite;padding:14px 0}
+.tick{background:var(--neo);color:#0d0d0d;border-top:1.5px solid #0d0d0d;overflow:hidden;white-space:nowrap}
+.tick div{display:inline-flex;gap:0;animation:roll 40s linear infinite;padding:7px 0}
 .tick:hover div{animation-play-state:paused}
-.tick span{font:800 clamp(16px,2vw,22px)/1 Manrope,sans-serif;padding:0 22px}
+.tick span{font:800 15px/1 Manrope,sans-serif;padding:0 18px}
 .tick span:nth-child(odd){font-family:"Playfair Display",Georgia,serif;font-style:italic}
 @keyframes roll{to{transform:translateX(-50%)}}
 </style>
-<div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <style>
-.scrolly{position:relative;height:330vh}
-.stick{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;overflow:hidden;display:grid;align-content:center}
-.stick .wrap{width:100%}
-.ghost{position:absolute;inset:auto 0 6% 0;white-space:nowrap;font:800 clamp(120px,20vw,280px)/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 14%,transparent);pointer-events:none;will-change:transform}
-.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;position:relative}
-.spath{width:100%;height:auto;display:block}
-.spath .track{fill:none;stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
-.spath .draw{fill:none;stroke:#0d0d0d;stroke-width:4;stroke-linecap:round}
-.spath .node{fill:var(--bg);stroke:#0d0d0d;stroke-width:3;transition:fill .3s}
-.spath .node.on{fill:var(--neo)}
-.spath text{font:800 15px Manrope,sans-serif;fill:var(--ink)}
-.sstack{position:relative;min-height:330px}
-.sstep{position:absolute;inset:0;display:grid;gap:12px;align-content:center;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.sstep.on{opacity:1;transform:none;pointer-events:auto}
-.sstep.past{opacity:0;transform:translateY(-40px)}
+.habits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.habit{display:grid;gap:10px;align-content:start;border-top:1.5px solid var(--line);padding-top:20px}
 .snum{font-weight:800;font-size:14px;color:var(--muted)}
-.sword{font:800 clamp(56px,8vw,112px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.04em;position:relative;justify-self:start;isolation:isolate}
-.sword::after{content:"";position:absolute;left:0;bottom:-6px;height:10px;width:100%;background:var(--neo);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.2,1) .2s}
-.sstep.on .sword::after{transform:none}
-.sstep h3{font:800 22px/1.3 Manrope,sans-serif;letter-spacing:0}
-.sstep p{color:var(--muted);font-size:17px;max-width:46ch}
-.sbar{height:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin-top:20px}
-.sbar i{display:block;height:100%;width:0;background:#0d0d0d}
-@media(max-width:860px),(prefers-reduced-motion:reduce){
-  .scrolly{height:auto}.stick{position:static;height:auto;min-height:0;padding-block:clamp(40px,6vw,88px)}
-  .sgrid{grid-template-columns:minmax(0,1fr)}.spath,.ghost,.sbar{display:none}
-  .sstack{min-height:0;display:grid;gap:36px}.sstep{position:static;opacity:1;transform:none}.sstep .sword::after{transform:none}
-}
+.sword{font:800 clamp(44px,4.6vw,60px)/.95 "Playfair Display",Georgia,serif;letter-spacing:-.03em;position:relative;justify-self:start;isolation:isolate;margin-bottom:6px}
+.sword::after{content:"";position:absolute;left:0;bottom:-4px;height:9px;width:100%;background:var(--neo);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.7,0,.2,1) .35s}
+.habit.in .sword::after,html:not(.js) .sword::after{transform:none}
+.habit h3{font:800 19px/1.3 Manrope,sans-serif;letter-spacing:0}
+.habit p{color:var(--muted);font-size:15px}
+@media(max-width:860px){.habits{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
-<section class="how scrolly" id="howsec" aria-labelledby="how">
-  <div class="stick">
-    <div class="ghost" id="ghost" aria-hidden="true">Listen · Decide · Ship · Listen · Decide · Ship</div>
-    <div class="wrap band" style="padding-block:0">
-      <div class="head"><h2 id="how">How I work</h2><p class="lede">Three habits, each backed by something I shipped.<span class="only-list"> Keep scrolling.</span><span class="only-board"> Click a dot to switch.</span></p></div>
-      <div class="sgrid">
-        <svg class="spath" viewBox="0 0 420 360" aria-hidden="true">
-          <path class="track" d="M40 300 C 120 300, 110 180, 190 180 S 290 60, 380 60"/>
-          <path class="draw" id="sdraw" d="M40 300 C 120 300, 110 180, 190 180 S 290 60, 380 60"/>
-          <circle class="node on" cx="40" cy="300" r="14"/><text x="22" y="340">Listen</text>
-          <circle class="node" cx="190" cy="180" r="14"/><text x="166" y="222">Decide</text>
-          <circle class="node" cx="380" cy="60" r="14"/><text x="354" y="34">Ship</text>
-        </svg>
-        <div>
-          <div class="sstack">
-        <article class="sstep on" data-i="0"><span class="snum">01 / 03</span><span class="sword">Listen</span><h3>Ask the people who'll use it</h3><p>At a pharma analytics consultancy I ran user research across 10 tumour teams to agree 20+ shared rules for one dashboard, with bounded variants for each team. 60 users planned from it.</p></article>
-        <article class="sstep" data-i="1"><span class="snum">02 / 03</span><span class="sword">Decide</span><h3>Make the call, with numbers</h3><p>At a retail data and AI firm I made the case to build our data-quality product in-house over 6 vendors and won executive approval. It saves $100K a year.</p></article>
-        <article class="sstep" data-i="2"><span class="snum">03 / 03</span><span class="sword">Ship</span><h3>Put it in front of customers</h3><p>I took that product from MVP to 3 retail accounts. It caught 6,000+ data errors in its first 2 months and cut data sign-off time 40%.</p></article>
-          </div>
-          <div class="sbar"><i id="sbar"></i></div>
-        </div>
-      </div>
+<section class="band how" id="howsec" aria-labelledby="how">
+  <div class="wrap">
+    <div class="head rv"><h2 id="how">How I work</h2><p class="lede">Three habits, each backed by something I shipped.</p></div>
+    <div class="habits">
+      <article class="habit rv" style="--i:0"><span class="snum">01</span><span class="sword">Listen</span><h3>Ask the people who'll use it</h3><p>At Aspect Ratio I ran user research across 10 tumour teams to agree 20+ shared rules for one dashboard, with bounded variants for each team. 60 users planned from it.</p></article>
+      <article class="habit rv" style="--i:1"><span class="snum">02</span><span class="sword">Decide</span><h3>Make the call, with numbers</h3><p>At MSD I owned the roadmap and priority order for 20+ rule updates to the doctor-targeting view, which covers 5,000 doctors and serves the marketing and analytics teams.</p></article>
+      <article class="habit rv" style="--i:2"><span class="snum">03</span><span class="sword">Ship</span><h3>Put it in front of users, then iterate</h3><p>At Aspect Ratio I shipped a self-serve, no-code SQL builder and grew it to 25% of the team through feedback and testing loops. It cut coding time 50% and query errors 90%.</p></article>
     </div>
   </div>
 </section>
@@ -324,25 +291,25 @@ section h2{position:relative;padding-bottom:22px}
     <div class="jobs">
       <article class="job rv" style="--i:0">
         <div class="big">~<span class="n" data-n="67">67</span>%<small>faster root-cause analysis, 1.5 to 0.5 hours per incident</small></div>
-        <span class="co">Retail data and AI firm · agentic AI</span>
+        <span class="co">Quantium · agentic AI</span>
         <h3>An AI agent that investigates data incidents</h3>
         <p>When a data-quality check fires, the agent forms hypotheses, checks internal databases and the news, and writes the report for a person to approve. Used daily on 3 pipelines across 50+ incidents.</p>
       </article>
       <article class="job rv" style="--i:1">
         <div class="big">$<span class="n" data-n="100">100</span>K<small>a year saved · company-wide award, 3 of 145</small></div>
-        <span class="co">Retail data and AI firm · product build</span>
+        <span class="co">Quantium · product build</span>
         <h3>A data-quality product, from build-vs-buy to MVP</h3>
         <p>I chose to build over 6 vendors, designed a 3-tier commercial model, and shipped an MVP to 3 retail accounts that monitors 5 production pipelines handling 1M+ records.</p>
       </article>
       <article class="job rv" style="--i:2">
         <div class="big">3 wks → 1<small>pipeline time, and $110K a year of outsourcing removed</small></div>
-        <span class="co">Fortune 500 pharma company · roadmap and prioritisation</span>
+        <span class="co">MSD · roadmap and prioritisation</span>
         <h3>Bringing a vendor system in-house</h3>
         <p>I rebuilt a 1B+ row doctor-targeting engine in-house at 100% output parity and streamlined its 5 data sources, with zero errors.</p>
       </article>
       <article class="job rv" style="--i:0">
         <div class="big"><span class="n" data-n="380">380</span>K+<small>resumes ranked in under 10 seconds · ~90% forecast accuracy</small></div>
-        <span class="co">AI startup · internship during VIT, ended in a pre-placement offer</span>
+        <span class="co">Pi-Grass Labs (AI startup) · internship during VIT, ended in a pre-placement offer</span>
         <h3>Two 0-to-1 AI products</h3>
         <p>Scoped semantic resume ranking that surfaces best-fit resumes from 380K+ files in under 10 seconds, and forecast weekly raw-material demand for oil production at about 90% accuracy, saving 8% on cost.</p>
       </article>
@@ -489,12 +456,11 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
     <div class="face pop lift rv" aria-hidden="true">PB</div>
     <div class="txt">
       <h2 id="ab">About</h2>
-      <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at an analytics consultancy, the data-quality product at the data and AI arm of Australia's largest retailer, and doctor targeting for launch brands at a Fortune 500 pharma company.</p>
+      <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at Aspect Ratio, the data-quality product at Quantium, the data and AI arm of Woolworths Group, and doctor targeting for launch brands at MSD.</p>
       <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
       <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
         <ul class="dets" id="contact">
           <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
-          <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
           <li><span>GitHub</span><a href="https://github.com/velloregorilla" target="_blank" rel="noopener">github.com/velloregorilla</a></li>
           <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" data-resume>View it here (1 page)</a></li>
@@ -884,27 +850,6 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(calm){svg.classList.add("drawn");return}
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){svg.classList.add("drawn");io.disconnect()}})},{threshold:.6});io.observe(svg);
   });
-  const sec=document.getElementById("howsec");
-  if(sec){
-  const steps=[...sec.querySelectorAll(".sstep")],nodes=[...sec.querySelectorAll(".spath .node")],draw=document.getElementById("sdraw"),bar=document.getElementById("sbar"),ghost=document.getElementById("ghost");
-  const DL=draw.getTotalLength();draw.style.strokeDasharray=DL;draw.style.strokeDashoffset=DL;
-  let cur=0,raf=0;
-  const show=i=>{cur=i;steps.forEach((s,k)=>{s.classList.toggle("on",k===i);s.classList.toggle("past",k<i)});nodes.forEach((n,k)=>n.classList.toggle("on",k<=i));
-    draw.style.strokeDashoffset=DL*(1-[0,.5,1][i]);bar.style.width=((i+1)/3*100)+"%"};
-  const boardOn=()=>document.documentElement.classList.contains("board-on");
-  let vis=false,tm=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sec);
-  const auto=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(boardOn()&&vis&&!calm&&!sec.matches(":hover"))show((cur+1)%3);auto()},3200)};auto();
-  nodes.forEach((n,k)=>n.addEventListener("click",()=>{if(boardOn()){show(k);auto()}}));
-  addEventListener("boardmode",()=>{if(boardOn())show(cur);else upd()});
-  const upd=()=>{raf=0;if(boardOn())return;if(matchMedia("(max-width:860px)").matches||calm){draw.style.strokeDashoffset=0;return}
-    const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
-    draw.style.strokeDashoffset=DL*(1-p);bar.style.width=(p*100)+"%";ghost.style.transform="translateX("+(-p*40)+"%)";
-    const i=Math.min(2,Math.floor(p*3+.0001));
-    if(i!==cur){cur=i;steps.forEach((s,k)=>{s.classList.toggle("on",k===i);s.classList.toggle("past",k<i)})}
-    nodes.forEach((n,k)=>n.classList.toggle("on",k<=i));
-  };
-  addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener("resize",upd);upd();
-  }
 }
 
 </script>
@@ -934,8 +879,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .board-on .hero h1{font-size:66px}
 .board-on h2{font-size:44px}
 .board-on .big{font-size:62px}
-.board-on .sword{font-size:104px}
-.board-on .tick{position:absolute;border:1.5px solid #0d0d0d;box-shadow:8px 8px 0 #0d0d0d}
+.board-on .sword{font-size:60px}
 .board-on footer{display:none}
 .board-on .flabel{display:flex;position:absolute;align-items:center;gap:.5em;padding:0;margin:0;border:0;background:none;color:var(--ink);cursor:pointer;white-space:nowrap;
   font:800 calc(15px / var(--s,1))/1 Manrope,sans-serif;transform:translateY(calc(-100% - 12px / var(--s,1)))}
@@ -996,7 +940,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
     b.addEventListener("click",()=>fly(view(f)));world.appendChild(b);f.lab=b});
-  const tick=document.querySelector(".tick");
+  const tick=null;
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   const WIRES=[["top","r","howsec","l","how I work"],["top","b","cases","t","what I've built"],["howsec","b","work","t","the habits, with numbers"],
                ["cases","r","research","l","before product"],["work","r","isb","l","now"]];
@@ -1014,7 +958,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
       f.lab.style.left=f.x+"px";f.lab.style.top=f.y+"px"});
     const W=Math.max(...F.map(f=>f.x+f.w));
     if(tick){tick.style.left="0px";tick.style.top="-230px";tick.style.width=W+"px"}
-    BB={x:-340,y:-280,w:W+380,h:Math.max(...F.map(f=>f.y+f.h))+320};
+    BB={x:-340,y:-90,w:W+380,h:Math.max(...F.map(f=>f.y+f.h))+320};
     const pt=(f,side)=>side=="r"?[f.x+f.w+14,f.y+Math.min(260,f.h/2)]:side=="l"?[f.x-8,f.y+Math.min(260,f.h/2)]:side=="b"?[f.x+f.w*.55,f.y+f.h+14]:[f.x+f.w*.55,f.y-20];
     Object.assign(sheet.style,{left:BB.x+"px",top:BB.y+"px",width:BB.w+"px",height:BB.h+"px"});
     let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const p=pt(a,w[1]),q=pt(b,w[3]);
