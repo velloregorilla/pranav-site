@@ -23,10 +23,10 @@
 /* VOICE  personal site for recruiters: confident, plain, numbers first
    IDEA   a NeoPOP app screen: raised cards and buttons with hard 3D edges, one loud accent
    PICTURE a track-record card: true-time-scale career strip plus one row per stop with its proof
-   COLOUR night #0d0d0d / day #fff, ink, neo green #85ced1 for the key figure and actions
+   COLOUR night #0d0d0d / day #fff, ink, neo green #e5fe40 for the key figure and actions
    TYPE   Playfair Display 800 for display (stand-in for Cirka), Manrope for text (stand-in for Gilroy)
    LAYOUT laptop: headline across, intro left + track card right; phone: headline, card, intro */
-:root{color-scheme:light;--bg:#f9fbf8;--ink:#0d0d0d;--muted:#4f5a51;--card:#ffffff;--line:#0d0d0d;--edgeR:#0d0d0d;--edgeB:#3a3a3a;--neo:#85ced1;--neoR:#3f8f93;--neoB:#5fb0b4;--hi:#0d0d0d;--mark:#85ced1;--soft:#e7efe6}
+:root{color-scheme:light;--bg:#f9fbf8;--ink:#0d0d0d;--muted:#4f5a51;--card:#ffffff;--line:#0d0d0d;--edgeR:#0d0d0d;--edgeB:#3a3a3a;--neo:#e5fe40;--neoR:#8fa017;--neoB:#b9cf22;--hi:#0d0d0d;--mark:#e5fe40;--soft:#e7efe6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -45,7 +45,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .btn.go::before{background:var(--neoB)}.btn.go::after{background:var(--neoR)}
 .btn:hover{transform:translate(-2px,-2px);--d:8px}
 .btn:active{transform:translate(6px,6px);--d:0px;transition-duration:.06s}
-.btn.go{background:linear-gradient(110deg,var(--neo) 42%,#cdeff0 50%,var(--neo) 58%) var(--neo);background-size:260% 100%;animation:shine 4s ease-in-out infinite}
+.btn.go{background:linear-gradient(110deg,var(--neo) 42%,#f6ffb8 50%,var(--neo) 58%) var(--neo);background-size:260% 100%;animation:shine 4s ease-in-out infinite}
 @keyframes shine{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -421,7 +421,7 @@ section h2{position:relative;padding-bottom:22px}
     <div class="head rv"><h2 id="offh">Off the clock</h2><p class="lede">What I do when I'm not deciding what to build.</p></div>
     <div class="fun">
       <article class="rv" style="--i:0">
-        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#1d6fd8"/><g stroke="#85ced1" stroke-width="6" stroke-dasharray="14 10"><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="200" x2="400" y2="200"/></g><g stroke="#fff" stroke-width="6" stroke-dasharray="14 10" opacity=".8"><line x1="0" y1="290" x2="400" y2="290"/></g><g class="wv" fill="none" stroke="#8fc4ff" stroke-width="4"><path d="M0 120 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M0 250 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/></g><g class="sw"><ellipse cx="120" cy="142" rx="44" ry="10" fill="#0d0d0d" opacity=".25"/><circle cx="160" cy="134" r="13" fill="#85ced1" stroke="#0d0d0d" stroke-width="3"/><path d="M146 138 q-40 4 -72 -6" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M168 126 q22 -22 44 -6" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></g></svg></div>
+        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#1d6fd8"/><g stroke="#e5fe40" stroke-width="6" stroke-dasharray="14 10"><line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="200" x2="400" y2="200"/></g><g stroke="#fff" stroke-width="6" stroke-dasharray="14 10" opacity=".8"><line x1="0" y1="290" x2="400" y2="290"/></g><g class="wv" fill="none" stroke="#8fc4ff" stroke-width="4"><path d="M0 120 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/><path d="M0 250 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/></g><g class="sw"><ellipse cx="120" cy="142" rx="44" ry="10" fill="#0d0d0d" opacity=".25"/><circle cx="160" cy="134" r="13" fill="#e5fe40" stroke="#0d0d0d" stroke-width="3"/><path d="M146 138 q-40 4 -72 -6" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M168 126 q22 -22 44 -6" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></g></svg></div>
         <h3>Swimming</h3><p>Laps in the pool are how I clear my head.</p>
       </article>
       <article class="rv" style="--i:1">
@@ -429,11 +429,11 @@ section h2{position:relative;padding-bottom:22px}
         <h3>A big Dune fan</h3><p>Ask me about it and I will talk for longer than you planned.</p>
       </article>
       <article class="rv" style="--i:2">
-        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><defs><pattern id="chk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><rect width="12" height="12" fill="#0d0d0d"/><rect x="12" y="12" width="12" height="12" fill="#0d0d0d"/></pattern></defs><rect width="400" height="320" fill="#ff8744"/><path d="M-20 300 C80 230 140 300 230 240 S360 200 420 230" stroke="#0d0d0d" stroke-width="34" fill="none"/><path d="M-20 300 C80 230 140 300 230 240 S360 200 420 230" stroke="#85ced1" stroke-width="3" stroke-dasharray="16 14" fill="none"/><line x1="96" y1="40" x2="96" y2="230" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/><path class="flag" d="M96 48 C150 30 190 70 250 50 V140 C190 160 150 120 96 138Z" fill="url(#chk)" stroke="#0d0d0d" stroke-width="3"/></svg></div>
+        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><defs><pattern id="chk" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><rect width="12" height="12" fill="#0d0d0d"/><rect x="12" y="12" width="12" height="12" fill="#0d0d0d"/></pattern></defs><rect width="400" height="320" fill="#ff8744"/><path d="M-20 300 C80 230 140 300 230 240 S360 200 420 230" stroke="#0d0d0d" stroke-width="34" fill="none"/><path d="M-20 300 C80 230 140 300 230 240 S360 200 420 230" stroke="#e5fe40" stroke-width="3" stroke-dasharray="16 14" fill="none"/><line x1="96" y1="40" x2="96" y2="230" stroke="#0d0d0d" stroke-width="7" stroke-linecap="round"/><path class="flag" d="M96 48 C150 30 190 70 250 50 V140 C190 160 150 120 96 138Z" fill="url(#chk)" stroke="#0d0d0d" stroke-width="3"/></svg></div>
         <h3>A big Max Verstappen fan</h3><p>Race weekends are spoken for.</p>
       </article>
       <article class="rv" style="--i:3">
-        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#0d0d0d"/><g class="beam"><path d="M200 0 L120 260 H280Z" fill="#85ced1" opacity=".22"/></g><ellipse cx="200" cy="262" rx="90" ry="16" fill="#85ced1" opacity=".5"/><rect x="0" y="270" width="400" height="50" fill="#3a2a1a"/><path d="M0 0 H70 C60 90 80 190 40 270 H0Z" fill="#b3122e"/><path d="M400 0 H330 C340 90 320 190 360 270 H400Z" fill="#b3122e"/><circle cx="200" cy="196" r="16" fill="#fff"/><path d="M200 212 v40 M200 226 l-22 -14 M200 226 l22 -14 M200 252 l-14 18 M200 252 l14 18" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+        <div class="art pop" aria-hidden="true"><svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice"><rect width="400" height="320" fill="#0d0d0d"/><g class="beam"><path d="M200 0 L120 260 H280Z" fill="#e5fe40" opacity=".22"/></g><ellipse cx="200" cy="262" rx="90" ry="16" fill="#e5fe40" opacity=".5"/><rect x="0" y="270" width="400" height="50" fill="#3a2a1a"/><path d="M0 0 H70 C60 90 80 190 40 270 H0Z" fill="#b3122e"/><path d="M400 0 H330 C340 90 320 190 360 270 H400Z" fill="#b3122e"/><circle cx="200" cy="196" r="16" fill="#fff"/><path d="M200 212 v40 M200 226 l-22 -14 M200 226 l22 -14 M200 252 l-14 18 M200 252 l14 18" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
         <h3>On stage</h3><p>Lead actor in 35+ shows of a commercial play across Maharashtra, with 5+ full houses.</p>
       </article>
     </div>
@@ -612,7 +612,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const black=new T.MeshStandardMaterial({color:0x26282c,metalness:.2,roughness:.7});
   const brass=new T.MeshStandardMaterial({color:0xc9a04a,metalness:.9,roughness:.3});
   const lineM=new T.LineBasicMaterial({color:0x22252a,transparent:true,opacity:.5});
-  const NEO=new T.Color(0x85ced1),glow=[];
+  const NEO=new T.Color(0xe5fe40),glow=[];
   const add=(p,geo,mat,fn,edges=true)=>{const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;fn&&fn(m);p.add(m);
     if(edges){const l=new T.LineSegments(new T.EdgesGeometry(geo,28),lineM);m.add(l)}return m};
   const mark=(m,k)=>{m.material=m.material.clone();m.material.emissive=NEO.clone();m.material.emissiveIntensity=0;glow.push([m,k]);return m};
@@ -757,7 +757,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const steel=new T.MeshStandardMaterial({color:0xb7bcc3,metalness:.85,roughness:.3});
   const brass=new T.MeshStandardMaterial({color:0xc9a04a,metalness:.9,roughness:.3});
   const lineM=new T.LineBasicMaterial({color:0x1d2025,transparent:true,opacity:.55});
-  const NEO=new T.Color(0x85ced1),glow=[];
+  const NEO=new T.Color(0xe5fe40),glow=[];
   const add=(p,geo,mat,fn,edges=true)=>{const m=new T.Mesh(geo,mat);m.castShadow=m.receiveShadow=true;fn&&fn(m);p.add(m);if(edges)m.add(new T.LineSegments(new T.EdgesGeometry(geo,25),lineM));return m};
   const mark=(m,k)=>{m.material=m.material.clone();m.material.emissive=NEO.clone();m.material.emissiveIntensity=0;glow.push([m,k]);return m};
   const ext=(s,d,b=.03)=>{const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3,curveSegments:24});g.translate(0,0,-d/2);return g};
@@ -1020,7 +1020,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const k=MW/BB.w;mctx.setTransform(dpr,0,0,dpr,0,0);mctx.fillStyle="#e7efe6";mctx.fillRect(0,0,MW,MH);
     F.forEach(f=>{mctx.fillStyle="#f9fbf8";mctx.strokeStyle="#0d0d0d";mctx.lineWidth=1;const r=[(f.x-BB.x)*k,(f.y-BB.y)*k,f.w*k,f.h*k];mctx.fillRect(...r);mctx.strokeRect(...r)});
     const vx=(-cam.x/cam.s-BB.x)*k,vy=((top0()-cam.y)/cam.s-BB.y)*k,vw=W()/cam.s*k,vh=(H()-top0())/cam.s*k;
-    mctx.fillStyle="rgba(133,206,209,.45)";mctx.fillRect(vx,vy,vw,vh);mctx.lineWidth=2;mctx.strokeRect(vx,vy,vw,vh)};
+    mctx.fillStyle="rgba(229,254,64,.45)";mctx.fillRect(vx,vy,vw,vh);mctx.lineWidth=2;mctx.strokeRect(vx,vy,vw,vh)};
   let mdrag=false;
   const miniGo=e=>{const r=mini.getBoundingClientRect(),k=r.width/BB.w,wx=(e.clientX-r.left)/k+BB.x,wy=(e.clientY-r.top)/k+BB.y;stop();
     set(W()/2-wx*cam.s,(top0()+H())/2-wy*cam.s,cam.s)};
