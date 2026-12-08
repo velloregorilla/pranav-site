@@ -309,7 +309,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
               <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
               <li><b>Elbow.</b> A small gear on the servo drives a larger gear on the forearm, multiplying torque 2.1 times over a 110° range.</li>
             </ol>
-            <figcaption>Drawn from my SolidWorks model and the paper's descriptions. Drag to turn it.</figcaption>
+            <figcaption>Drawn from my SolidWorks model and the paper's descriptions. The shells are see-through to show the motors, elbow servo, angle sensor, battery, control board and wiring. Drag to turn it.</figcaption>
           </figure></li>
       </ul>
     </div>
@@ -545,7 +545,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const T=THREE,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ren=new T.WebGLRenderer({antialias:true,alpha:true});
   ren.setPixelRatio(Math.min(2,devicePixelRatio||1));
-  ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.88;
+  ren.outputEncoding=T.sRGBEncoding;ren.toneMapping=T.ACESFilmicToneMapping;ren.toneMappingExposure=.9;
   ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
   box.prepend(ren.domElement);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
@@ -579,47 +579,108 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const rbox=(w,h,d,r)=>{const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
     const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:4,curveSegments:10});g.translate(0,0,-d/2);return g};
   const glow=[];const mark=(m,k)=>{m.material=m.material.clone();m.material.emissive=NEO.clone();m.material.emissiveIntensity=0;glow.push([m,k]);return m};
+  // ---------- detail helpers ----------
+  const glass=new T.MeshPhysicalMaterial({color:0xd9d5cc,roughness:.35,metalness:0,clearcoat:.6,clearcoatRoughness:.25,transparent:true,opacity:.48,depthWrite:false,side:T.DoubleSide});
+  const can=new T.MeshStandardMaterial({color:0x9aa0a8,metalness:.9,roughness:.22});
+  const copper=new T.MeshStandardMaterial({color:0xc8743a,metalness:.9,roughness:.3});
+  const pcbM=new T.MeshStandardMaterial({color:0x1f3b2c,metalness:.1,roughness:.6});
+  const chipM=new T.MeshStandardMaterial({color:0x111214,metalness:.2,roughness:.5});
+  const servoM=new T.MeshStandardMaterial({color:0x1d2a44,metalness:.2,roughness:.55});
+  const label=new T.MeshStandardMaterial({color:0xf2efe8,roughness:.8});
+  const wireM=[0xc9302c,0x1b1b1b,0xe5b72f,0x2f6fd6].map(c=>new T.MeshStandardMaterial({color:c,roughness:.55}));
+  const cellM=new T.MeshStandardMaterial({color:0x2a7d5f,metalness:.3,roughness:.4});
+  const screw=(p,x,y,z,ax="z",r=.022)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);
+    add(g,new T.CylinderGeometry(r,r,.018,12),alu,m=>{});add(g,new T.BoxGeometry(r*1.6,.02,r*.35),chipM,m=>m.position.y=.006);
+    if(ax==="z")g.rotation.x=Math.PI/2;else if(ax==="x")g.rotation.z=Math.PI/2;return g};
+  const wire=(p,pts,m,r=.012)=>add(p,new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),Math.max(24,pts.length*16),r,6,false),m);
+  const motor=(p,len,r,x,y,z,rot=[0,0,0])=>{const g=new T.Group();g.position.set(x,y,z);g.rotation.set(...rot);p.add(g);
+    add(g,new T.CylinderGeometry(r,r,len,28).rotateZ(Math.PI/2).translate(len/2,0,0),can);
+    add(g,new T.CylinderGeometry(r*1.02,r*1.02,len*.22,28).rotateZ(Math.PI/2).translate(len*.11,0,0),dark);
+    add(g,new T.CylinderGeometry(r*.45,r*.45,.03,20).rotateZ(Math.PI/2).translate(len+.015,0,0),dark);
+    add(g,new T.CylinderGeometry(r*.12,r*.12,.12,10).rotateZ(Math.PI/2).translate(len+.07,0,0),alu);
+    [-1,1].forEach(sd=>{add(g,new T.BoxGeometry(.02,.05,.025),copper,m=>m.position.set(-.012,sd*r*.45,0))});
+    return g};
   // ---------- model ----------
   const rig=new T.Group();scene.add(rig);
   const upper=new T.Group();rig.add(upper);
-  add(upper,lathe(smooth([[.6,-1.55],[.64,-1.5],[.6,-1.42],[.57,-1.1],[.53,-.6],[.47,-.28],[.38,-.12]])),shell,m=>{m.material=shell.clone();m.material.side=T.DoubleSide});
+  add(upper,lathe(smooth([[.6,-1.55],[.64,-1.5],[.6,-1.42],[.57,-1.1],[.53,-.6],[.47,-.28],[.38,-.12]])),glass,m=>{m.castShadow=true;m.renderOrder=2});
   add(upper,new T.TorusGeometry(.615,.035,14,72),dark,m=>{m.rotation.y=Math.PI/2;m.position.x=-1.53});
-  add(upper,rbox(.5,.28,.42,.05),dark,m=>m.position.set(-.62,.5,0));             // bicep servo
-  const gS=mark(add(upper,gear(.17,10,.09),brass,m=>m.position.set(-.55,.26,.42)),0);
+  add(upper,new T.TorusGeometry(.5,.02,10,64),dark,m=>{m.rotation.y=Math.PI/2;m.position.x=-.55});
+  // battery pack + controller board inside the socket
+  const bat=new T.Group();bat.position.set(-1.12,-.12,0);upper.add(bat);
+  add(bat,rbox(.5,.22,.42,.03),dark);
+  [-.13,0,.13].forEach(z=>add(bat,new T.CylinderGeometry(.06,.06,.46,20).rotateZ(Math.PI/2),cellM,m=>m.position.set(0,.13,z)));
+  const pcb=new T.Group();pcb.position.set(-1.0,.22,0);upper.add(pcb);
+  add(pcb,new T.BoxGeometry(.62,.025,.4),pcbM);
+  [[-.15,.05,.12,.12],[.1,-.08,.14,.08],[.18,.1,.06,.06],[-.05,-.12,.08,.05]].forEach(([x,z,w,d])=>add(pcb,new T.BoxGeometry(w,.03,d),chipM,m=>m.position.set(x,.025,z)));
+  for(let i=0;i<8;i++)add(pcb,new T.BoxGeometry(.012,.04,.012),copper,m=>m.position.set(-.26+i*.03,.03,.17));
+  // bicep servo with mounting ears, screws and output spline
+  const sv=new T.Group();sv.position.set(-.5,.28,.16);upper.add(sv);
+  add(sv,rbox(.42,.22,.24,.03),servoM);
+  add(sv,new T.BoxGeometry(.6,.025,.24),servoM,m=>m.position.y=.07);
+  add(sv,new T.BoxGeometry(.26,.12,.002),label,m=>m.position.set(-.03,0,.122));
+  [[-.27,.08],[.27,.08],[-.27,-.08],[.27,-.08]].forEach(([x,z])=>screw(sv,x,.09,z,"y",.018));
+  add(sv,new T.CylinderGeometry(.05,.05,.12,18).rotateX(Math.PI/2),alu,m=>m.position.set(-.05,-.02,.18));
+  wire(upper,[[-.72,.3,.12],[-.85,.27,.05],[-.95,.24,.02]],wireM[2]);wire(upper,[[-.72,.31,.15],[-.86,.29,.08],[-.96,.25,.06]],wireM[0]);wire(upper,[[-.72,.29,.18],[-.84,.25,.12],[-.96,.24,.1]],wireM[1]);
+  const gS=mark(add(upper,gear(.17,10,.09),brass,m=>m.position.set(-.55,.26,.42)),2);
+  // forearm
   const fore=new T.Group();rig.add(fore);
-  [-1,1].forEach(sd=>add(fore,rbox(.62,.42,.06,.08),alu,m=>{m.position.set(.12,0,sd*.37)}));
+  [-1,1].forEach(sd=>{add(fore,rbox(.62,.42,.06,.08),alu,m=>{m.position.set(.12,0,sd*.37)});[[-.08,.12],[.3,.12],[-.08,-.12],[.3,-.12]].forEach(([x,y])=>screw(fore,x,y,sd*.405,"z",.02))});
   add(fore,new T.CylinderGeometry(.075,.075,.92,24),alu,m=>m.rotation.x=Math.PI/2);
   [-1,1].forEach(sd=>add(fore,new T.CylinderGeometry(.11,.11,.04,24),dark,m=>{m.rotation.x=Math.PI/2;m.position.z=sd*.45}));
   const gL=mark(add(fore,gear(.357,21,.09),alu,m=>m.position.set(0,0,.48)),2);
-  gS.userData.k=2;
-  add(fore,lathe(smooth([[.0,.3],[.3,.31],[.42,.42],[.42,.7],[.39,1.4],[.35,2.0],[.3,2.1],[.0,2.12]])),shell);
+  // potentiometer on the driven elbow gear (reads the joint angle)
+  const pot=new T.Group();pot.position.set(0,0,.58);fore.add(pot);
+  add(pot,new T.CylinderGeometry(.09,.09,.07,24).rotateX(Math.PI/2),servoM);
+  add(pot,new T.BoxGeometry(.035,.12,.02),alu,m=>m.position.set(0,.05,.05));
+  [-1,0,1].forEach(i=>add(pot,new T.BoxGeometry(.015,.05,.015),copper,m=>m.position.set(i*.03,-.11,0)));
+  add(fore,lathe(smooth([[.0,.3],[.3,.31],[.42,.42],[.42,.7],[.39,1.4],[.35,2.0],[.3,2.1],[.0,2.12]])),glass,m=>{m.castShadow=true;m.renderOrder=2});
   add(fore,new T.TorusGeometry(.4,.018,10,64),dark,m=>{m.rotation.y=Math.PI/2;m.position.x=.62});
   add(fore,new T.TorusGeometry(.355,.018,10,64),dark,m=>{m.rotation.y=Math.PI/2;m.position.x=1.95});
-  // wrist drive
+  // internal frame rails
+  [-1,1].forEach(sd=>add(fore,new T.BoxGeometry(1.5,.04,.04),alu,m=>m.position.set(1.2,-.22,sd*.2)));
+  // wrist motor + gearbox inside the forearm, driving the small wrist gear
+  const wm=motor(fore,.42,.1,1.5,.2,0);
+  add(fore,rbox(.16,.22,.2,.02),dark,m=>m.position.set(2.0,.28,0));
+  // cable harness from the socket to the hand
+  [[0,.0],[1,.04],[2,-.04],[3,.08]].forEach(([i,dz])=>wire(rig===null?fore:fore,[[.42,-.05+i*.02,dz],[.9,-.12,dz*1.4],[1.5,-.16+i*.015,dz],[2.0,-.1,dz*.8],[2.25,-.05,dz*.4]],wireM[i],.014));
+  wire(fore,[[1.48,.22,.05],[1.2,.16,.05],[.9,-.08,.04]],wireM[0],.012);wire(fore,[[1.48,.18,-.05],[1.2,.12,-.05],[.9,-.1,-.02]],wireM[1],.012);
+  // wrist drive gears + ball bearing
   const wgL=mark(add(fore,gear(.27,22,.07),alu,m=>{m.rotation.y=Math.PI/2;m.position.x=2.16}),1);
-  const wgS=mark(add(fore,gear(.1,9,.07),brass,m=>{m.rotation.y=Math.PI/2;m.position.set(2.16,.0,.0)}),1);
-  wgS.position.set(2.16,.4,0);
-  add(fore,rbox(.24,.2,.22,.03),dark,m=>m.position.set(1.98,.42,0));
+  const wgS=mark(add(fore,gear(.1,9,.07),brass,m=>{m.rotation.y=Math.PI/2}),1);wgS.position.set(2.16,.4,0);
   const wrist=new T.Group();wrist.position.x=2.2;fore.add(wrist);
   add(wrist,lathe([[0,0],[.24,0],[.24,.06],[.2,.08],[.2,.36],[.24,.38],[.24,.44],[0,.44]],56),dark);
+  const brg=new T.Group();brg.position.x=.035;wrist.add(brg);
+  add(brg,new T.TorusGeometry(.25,.018,10,56),alu,m=>m.rotation.y=Math.PI/2);add(brg,new T.TorusGeometry(.19,.016,10,56),alu,m=>m.rotation.y=Math.PI/2);
+  for(let i=0;i<14;i++){const a=i/14*Math.PI*2;add(brg,new T.SphereGeometry(.026,10,8),can,m=>m.position.set(0,Math.cos(a)*.22,Math.sin(a)*.22))}
   const pts=[];for(let i=0;i<=200;i++){const t=i/200,a=t*Math.PI*2*6;pts.push(new T.Vector3(.08+t*.28,Math.cos(a)*.215,Math.sin(a)*.215))}
   add(wrist,new T.TubeGeometry(new T.CatmullRomCurve3(pts),400,.022,8,false),alu);
   // hand
   const hand=new T.Group();hand.position.x=.5;wrist.add(hand);
   add(hand,rbox(1.0,.92,.12,.12),shell,m=>m.position.set(.5,0,0));
-  add(hand,rbox(.36,.34,.2,.04),dark,m=>m.position.set(.32,0,.2));                 // gripper motor
+  [[.1,.36],[.1,-.36],[.86,.36],[.86,-.36]].forEach(([x,y])=>screw(hand,x,y,.085,"z",.024));
+  // gripper motor + gearhead driving the worm
+  motor(hand,.32,.085,.08,0,.2);
+  add(hand,rbox(.1,.2,.2,.02),dark,m=>m.position.set(.47,0,.2));
+  [.56,.86].forEach(x=>{add(hand,rbox(.06,.16,.12,.015),alu,m=>m.position.set(x,0,.2));screw(hand,x,.06,.265,"z",.015)});
   const worm=new T.Group();worm.position.set(.52,0,.2);hand.add(worm);
-  add(worm,new T.CylinderGeometry(.035,.035,.34,16).rotateZ(Math.PI/2).translate(.17,0,0),alu);
-  const wp=[];for(let i=0;i<=160;i++){const t=i/160,a=t*Math.PI*2*8;wp.push(new T.Vector3(.03+t*.28,Math.cos(a)*.055,Math.sin(a)*.055))}
+  add(worm,new T.CylinderGeometry(.03,.03,.42,16).rotateZ(Math.PI/2).translate(.2,0,0),alu);
+  const wp=[];for(let i=0;i<=160;i++){const t=i/160,a=t*Math.PI*2*8;wp.push(new T.Vector3(.07+t*.24,Math.cos(a)*.055,Math.sin(a)*.055))}
   mark(add(worm,new T.TubeGeometry(new T.CatmullRomCurve3(wp),320,.016,8,false),brass),0);
-  const wg=mark(add(hand,gear(.1,24,.05,.025),brass,m=>{m.rotation.x=Math.PI/2;m.position.set(.9,0,.2)}),0);
-  add(hand,rbox(.12,.86,.16,.04),dark,m=>m.position.set(.98,0,.02));                // knuckle bar
-  const fingers=[];
+  const wg=mark(add(hand,gear(.1,24,.05,.025),brass,m=>{m.rotation.x=Math.PI/2;m.position.set(.92,-.16,.2)}),0);
+  wire(hand,[[.04,.04,.2],[-.1,.08,.12],[-.3,.02,.02],[-.5,-.05,0]],wireM[0],.012);wire(hand,[[.04,-.04,.2],[-.1,-.06,.12],[-.3,-.04,.0],[-.5,-.08,0]],wireM[1],.012);
+  add(hand,rbox(.12,.86,.16,.04),dark,m=>m.position.set(.98,0,.02));
+  // fingers with triangular linkage plates
+  const tri=new T.Shape();tri.moveTo(0,0);tri.lineTo(.16,.0);tri.lineTo(.04,.1);tri.lineTo(0,0);
+  const triG=new T.ExtrudeGeometry(tri,{depth:.012,bevelEnabled:false});
+  const fingers=[],links=[];
   [[.33,.93],[.11,1],[-.11,.97],[-.33,.86]].forEach(([y,s],i)=>{
     const L=[.36*s,.3*s,.24*s],segs=[];let parent=hand,px=1.04;
-    L.forEach((len,j)=>{const g=new T.Group();g.position.set(j?L[j-1]:px,j?0:y,j?0:0);parent.add(g);
+    L.forEach((len,j)=>{const g=new T.Group();g.position.set(j?L[j-1]:px,j?0:y,0);parent.add(g);
       add(g,capsule(len+.04,.068-j*.006),j===2?rubber:shell,m=>m.position.x=-.02);
-      add(g,new T.CylinderGeometry(.03,.03,.16,14),alu);                         // hinge pin (axis y)
+      add(g,new T.CylinderGeometry(.03,.03,.16,14),alu);
+      [-1,1].forEach(sd=>add(g,new T.CylinderGeometry(.018,.018,.01,10),dark,m=>m.position.y=sd*.083));
+      if(j<2){[-1,1].forEach(sd=>{const tp=add(g,triG,alu,m=>{m.rotation.x=Math.PI/2;m.position.set(len*.35,sd*.075,.07)});links.push(tp)})}
       segs.push(g);parent=g});
     fingers.push(segs)});
   const thumb=new T.Group();thumb.position.set(.42,-.5,-.02);thumb.rotation.z=-.55;hand.add(thumb);
@@ -647,18 +708,17 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     t1.rotation.y=.1+close*.55;t2.rotation.y=.1+close*.6;thumb.rotation.x=-close*.5;
     worm.rotation.x=close*26;wg.rotation.z=-close*2.2;
     wrist.rotation.x=pro*1.45;wgL.rotation.z=pro*1.45;wgS.rotation.z=-pro*1.45*2.7;
-    const ea=flex*1.25;fore.rotation.z=ea;gL.rotation.z=0;gS.rotation.z=-ea*2.1;
+    const ea=flex*1.25;fore.rotation.z=ea;gL.rotation.z=0;gS.rotation.z=-ea*2.1;pot.rotation.z=-ea;
     rig.rotation.z=-ea*.42;
     const ph=calm?-1:(t>1&&t<3.6)||(t>11&&t<12.8)?0:t>=3.6&&t<7.2?1:t>=7.2&&t<10.8?2:-1;
     if(ph!==prev){prev=ph;steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
     glow.forEach(([m,k])=>{const tgt=k===ph?.55:0;m.material.emissiveIntensity+=(tgt-m.material.emissiveIntensity)*.12});
     if(!drag&&now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.28)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=10.2,az=.38+yaw,el2=.32+pitch;
+    const R=9.4,az=.38+yaw,el2=.32+pitch;
     cam.position.set(Math.sin(az)*Math.cos(el2)*R+1.2,Math.sin(el2)*R+.1,Math.cos(az)*Math.cos(el2)*R);
     cam.lookAt(1.2,.15+flex*.35,0);
     ren.render(scene,cam)};
   const now=()=>performance.now();
-  rig.position.set(0,0,0);fore.position.set(0,0,0);upper.position.set(0,0,0);
   tick();
   }
 }
