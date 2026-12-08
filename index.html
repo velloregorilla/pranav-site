@@ -53,7 +53,7 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
 .tag{display:inline-block;font:800 13px/1 Manrope,sans-serif;padding:6px 10px;background:var(--neo);color:#0d0d0d}
 .lede{color:var(--muted);max-width:62ch}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
-section h2{position:relative}
+section h2{position:relative;padding-bottom:22px}
 .ul{position:absolute;left:0;top:100%;height:16px;overflow:visible;pointer-events:none}
 .head{margin-bottom:44px}
 .ul path{fill:none;stroke:#0d0d0d;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.01;stroke-dashoffset:1.01;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) .25s}
@@ -301,8 +301,8 @@ section h2{position:relative}
 .vtabs button{font:800 14px/1 Manrope,sans-serif;min-height:42px;padding:0 16px;border:1.5px solid #0d0d0d;background:#fff;color:#0d0d0d;cursor:pointer}
 .vtabs button[aria-selected=true]{background:var(--neo);box-shadow:4px 4px 0 #0d0d0d}
 .vtabs button:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
-.view{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 28px;align-items:center}
-.view[hidden]{display:none}
+.arm .view{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 28px;align-items:center}
+.arm .view[hidden]{display:none}
 .armfig{position:relative;height:400px;background:radial-gradient(ellipse at 55% 45%,#ffffff 0,#f6efe3 45%,#e9dcc6 100%);border:1.5px solid #0d0d0d;cursor:grab;touch-action:pan-y}
 .armfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .armfig:active{cursor:grabbing}
@@ -311,7 +311,7 @@ section h2{position:relative}
 .steps3d li.on{border-left-color:var(--neo);background:#fff;color:var(--ink)}
 .steps3d b{color:var(--ink)}
 .arm figcaption{font-size:13px;color:var(--muted)}
-@media(max-width:860px){.view{grid-template-columns:minmax(0,1fr)}.armfig{height:300px}}
+@media(max-width:860px){.arm .view{grid-template-columns:minmax(0,1fr)}.armfig{height:300px}}
 @media(max-width:560px){.arm{grid-column:1}}
 .early a{font-weight:700;font-size:14px;text-underline-offset:4px;text-decoration-thickness:2px}
 @media(max-width:560px){.early li{grid-template-columns:minmax(0,1fr)}}
