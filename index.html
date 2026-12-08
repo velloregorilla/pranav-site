@@ -965,8 +965,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" class="jump" data-go="howsec">How I work</button>
   <button type="button" class="jump" data-go="work">Work</button>
   <button type="button" class="jump" data-go="cases">Cases</button>
-  <button type="button" class="jump" data-go="research">Research</button>
   <button type="button" class="jump" data-go="isb">ISB</button>
+  <button type="button" class="jump" data-go="research">Research</button>
   <button type="button" class="jump" data-go="off">Off the clock</button>
   <button type="button" class="jump" data-go="about">About me</button>
 </div>
@@ -980,22 +980,22 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   let pref=null;try{pref=localStorage.getItem("pb-view")}catch(e){}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
-             ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
-             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About me","",2,940]];
+             ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["isb","A year at ISB","PGP 2027",1,1060],
+             ["research","Research","3D model",2,1060],["off","Off the clock","",2,1060],["about","About me","",2,1060]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   const tick=null;
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
-  // arrows follow the toolbar order: Start, How I work, Work, Cases, Research, ISB, Off the clock, About me
+  // arrows follow the toolbar order: Start, How I work, Work, Cases, ISB, Research, Off the clock, About me
   const WIRES=[["top","r","howsec","l","how I work"],["howsec","b","work","t","the work"],["work","l","cases","r","the cases"],
-               ["cases","r","research","l","before product",{a:.85,b:.25,k:70}],["research","r","isb","l","now",{a:.2,b:.38,k:50,kq:110}],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
+               ["cases","r","isb","l","now",{a:.85,b:.3,k:70}],["isb","r","research","l","before product",{a:.25,b:.38,k:50,kq:110}],["research","b","off","t","off the clock"],["off","b","about","t","say hello"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
                ["about",-190,-30,-3,"Email is the fastest way to reach me."]];
   const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
   const fr=id=>F.find(f=>f.id===id);
-  const FLOW=["top","howsec","work","cases","research","isb","off","about"].map(fr).filter(Boolean);
+  const FLOW=["top","howsec","work","cases","isb","research","off","about"].map(fr).filter(Boolean);
   let BB={x:0,y:0,w:1,h:1};
   const layout=()=>{
     const cy=COLY.slice();
