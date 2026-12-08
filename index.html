@@ -425,21 +425,6 @@ section h2{position:relative;padding-bottom:22px}
 .awards a{text-underline-offset:4px}
 @media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}.face{max-width:220px}}
 </style>
-<section class="band about" id="about" aria-labelledby="ab">
-  <div class="wrap">
-    <div class="face pop lift rv" aria-hidden="true">PB</div>
-    <div class="txt">
-      <h2 id="ab">About</h2>
-      <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at an analytics consultancy, the data-quality product at the data and AI arm of Australia's largest retailer, and doctor targeting for launch brands at a Fortune 500 pharma company.</p>
-      <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
-      <h3 style="font-size:24px;margin-top:10px">Awards at work</h3>
-      <ul class="awards">
-        <li><span>Company-wide award, retail data and AI firm</span><span>3/145</span></li>
-        <li><span>Client 5-Star award, analytics consultancy</span><span>5/200</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <style>
 .otc .wrap{display:grid;gap:28px}
@@ -501,7 +486,23 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 .dets span{font-size:13px;font-weight:800;color:var(--muted);min-width:5.5em}
 .dets a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
-<section class="band contact" id="contact" aria-labelledby="ct">
+<section class="aboutc" id="about" aria-labelledby="ab">
+<div class="band about">
+  <div class="wrap">
+    <div class="face pop lift rv" aria-hidden="true">PB</div>
+    <div class="txt">
+      <h2 id="ab">About</h2>
+      <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at an analytics consultancy, the data-quality product at the data and AI arm of Australia's largest retailer, and doctor targeting for launch brands at a Fortune 500 pharma company.</p>
+      <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
+      <h3 style="font-size:24px;margin-top:10px">Awards at work</h3>
+      <ul class="awards">
+        <li><span>Company-wide award, retail data and AI firm</span><span>3/145</span></li>
+        <li><span>Client 5-Star award, analytics consultancy</span><span>5/200</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="band contact" id="contact">
   <div class="wrap">
     <div><h2 id="ct">Let's talk about product roles.</h2><p>I'm looking for PM roles in data and AI products, starting 2027.</p></div>
     <div class="reach">
@@ -519,6 +520,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
       </ul>
     </div>
   </div>
+</div>
 </section>
 <footer><div class="wrap">© 2026 Pranav Belgaonkar</div></footer>
 </div></main>
@@ -941,7 +943,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .board-on .frame{position:absolute;margin:0;background:var(--bg);border:1.5px solid #0d0d0d;box-shadow:10px 10px 0 #0d0d0d;cursor:auto;transition:box-shadow .25s}
 .board-on .frame.lit{box-shadow:10px 10px 0 #0d0d0d,0 0 0 calc(5px / var(--s,1)) var(--neo)}
-.board-on .frame.contact{background:var(--neo)}
+.board-on .aboutc.frame{padding:0;overflow:hidden}.board-on .aboutc>.band{padding:64px 56px}
 .board-on .frame.band,.board-on .frame .band{padding-inline:56px}
 .board-on .frame.band{padding-block:64px}
 .board-on .frame .wrap{max-width:none}
@@ -1008,8 +1010,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
              ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
-             ["about","About","",2,940],["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["contact","Say hello","",2,940]];
-  const COLX=[0,1440,2660],COLY=[0,190,90],GAP=200;
+             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About and say hello","",2,940]];
+  const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
     b.addEventListener("click",()=>fly(view(f)));world.appendChild(b);f.lab=b});
@@ -1021,7 +1023,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const NOTES=[["top",-1570,30,-3,"<b>Start here.</b>This page is a board. Drag to wander, or use the buttons below to jump."],
                ["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
-               ["contact",-190,-30,-3,"Email is the fastest way to reach me."]];
+               ["about",-190,-30,-3,"Email is the fastest way to reach me."]];
   const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
   const fr=id=>F.find(f=>f.id===id);
   let BB={x:0,y:0,w:1,h:1};
@@ -1069,12 +1071,14 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     anim=requestAnimationFrame(step)};
   const stop=()=>{cancelAnimationFrame(anim);anim=0;cancelAnimationFrame(glide);glide=0};
   const frameOf=el=>F.find(f=>f.el.contains(el)||f.lab===el);
-  const goId=id=>{const el=document.getElementById(id);if(!el)return false;const f=frameOf(el);if(!f)return false;fly(view(f));lightUp(f);return true};
+  const goId=id=>{const el=document.getElementById(id);if(!el)return false;const f=frameOf(el);if(!f)return false;const v=view(f);
+    if(el!==f.el){let oy=0,n=el;while(n&&n!==f.el){oy+=n.offsetTop;n=n.offsetParent}if(oy>200){v.s=Math.min(1,v.s);v.y=top0()+40-(f.y+oy)*v.s}}
+    fly(v);lightUp(f);return true};
   const lightUp=f=>{F.forEach(g=>g.el.classList.toggle("lit",g===f));clearTimeout(lightUp.t);lightUp.t=setTimeout(()=>f.el.classList.remove("lit"),1600)};
   const jumps=[...document.querySelectorAll(".tools .jump")];
   const markCurrent=()=>{const cx=(W()/2-cam.x)/cam.s,cy=(H()/2-cam.y)/cam.s;let best=null,bd=1e9;
     F.forEach(f=>{const dx=Math.max(f.x-cx,0,cx-f.x-f.w),dy=Math.max(f.y-cy,0,cy-f.y-f.h),d=dx+dy;if(d<bd){bd=d;best=f}});
-    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="contact"?"off":best.id==="about"?"isb":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
+    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="about"?"off":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
   // ---- minimap ----
   const mctx=mini.getContext("2d");
   const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
