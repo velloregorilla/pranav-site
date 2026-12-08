@@ -460,10 +460,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 </style>
 <style>
 .talkw{position:fixed;right:20px;bottom:20px;z-index:8;display:grid;justify-items:end;gap:14px}
-.talk-fab{width:60px;height:60px;border-radius:50%;border:1.5px solid #0d0d0d;background:var(--neo);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:4px 4px 0 #0d0d0d;transition:transform .15s,box-shadow .15s}
+.talk-fab{width:44px;height:44px;border-radius:50%;border:1.5px solid #0d0d0d;background:var(--neo);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 #0d0d0d;transition:transform .15s,box-shadow .15s}
 .talk-fab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0d0d0d}
 .talk-fab:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0d0d0d}
-.talk-fab svg{width:26px;height:26px}
+.talk-fab svg{width:19px;height:19px}
 .talk-fab .ic-x{display:none}.talkw.is-open .talk-fab .ic-x{display:block}.talkw.is-open .talk-fab .ic-c{display:none}
 .talk-fab:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
 .talk-panel{width:min(380px,calc(100vw - 40px));background:#fff;border:1.5px solid #0d0d0d;box-shadow:8px 8px 0 #0d0d0d;display:grid;transform-origin:bottom right;animation:pop-in .22s cubic-bezier(.2,.8,.2,1)}
@@ -951,11 +951,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tools .jump{font-weight:700}
 .tools .jump[aria-current=true]{background:var(--neo)}
 .board-on .mini{display:block;position:fixed;left:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;cursor:pointer}
-.board-on .hint{display:block;position:fixed;left:20px;bottom:200px;z-index:6;font:700 13px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #0d0d0d;padding:10px 12px;max-width:230px;transition:opacity .5s}
 .board-on #board.far .wl,.board-on #board.far .flabel span{display:none}
-.hint.gone{opacity:0;pointer-events:none}
-.hint kbd{font:800 12px Manrope,sans-serif;border:1.5px solid #0d0d0d;padding:0 4px;background:var(--soft)}
-@media(max-width:1380px){.tools .jump{padding:0 9px}.board-on .mini,.tools .z{display:none}.board-on .hint{bottom:86px}}
+@media(max-width:1380px){.tools .jump{padding:0 9px}.board-on .mini,.tools .z{display:none}}
 </style>
 <div class="tools" id="tools" role="toolbar" aria-label="Board controls">
   <button type="button" data-z="-1" aria-label="Zoom out">−</button>
@@ -973,13 +970,12 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" class="jump" data-go="about">About me</button>
 </div>
 <canvas class="mini" id="mini" width="220" height="140" aria-label="Minimap. Click to move there." role="img"></canvas>
-<p class="hint" id="hint"><b>Drag</b> to move around the board, <kbd>Ctrl</kbd> + scroll to zoom, double-click a frame to focus it.</p>
 <script>
 {
   const root=document.documentElement,board=document.getElementById("board"),world=document.getElementById("world"),nav=document.querySelector(".nav");
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const able=matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)");
-  const vbtn=document.getElementById("viewbtn"),zl=document.getElementById("zlvl"),mini=document.getElementById("mini"),hint=document.getElementById("hint");
+  const vbtn=document.getElementById("viewbtn"),zl=document.getElementById("zlvl"),mini=document.getElementById("mini");
   let pref=null;try{pref=localStorage.getItem("pb-view")}catch(e){}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
@@ -1103,7 +1099,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     else if(k==="0")fly(overview());else if(k==="Home")goId("top");
     else if(/^[1-9]$/.test(k)&&F[+k-1]){fly(view(F[+k-1]));lightUp(F[+k-1])}else hit=false;
     if(hit){e.preventDefault();seen()}});
-  let hintT=0;const seen=()=>{if(hint.classList.contains("gone"))return;clearTimeout(hintT);hintT=setTimeout(()=>hint.classList.add("gone"),2500)};
+  const seen=()=>{};
   // ---- mode switch ----
   const on=()=>root.classList.contains("board-on");
   let ro=null,lt=0;
