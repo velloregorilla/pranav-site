@@ -791,7 +791,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const L=9,clock=new T.Clock();let t=calm?3.5:0,prev=-2;
   const tick=()=>{requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta());if(!seen||!box.clientWidth)return;const sq=window.__seq||{fade:0,fingerT:0};fel.style.opacity=sq.fade;if(sq.fade<.001)return;t=calm?3.5:sq.fingerT;
     const c=ss(1.6,4.2,t)*(1-ss(5.6,8.2,t));                       // 0 open → 1 curled
-    disc.rotation.z=-c*1.35;
+    disc.rotation.z=c*1.35;
     prox.rotation.z=-.05-c*.38;mid.rotation.z=-.1-c*.45;dist.rotation.z=-.1-c*.4;tipSec.rotation.z=-.14-c*.42;
     rock.rotation.z=c*.5;rock2.rotation.z=c*.4;
     root.updateMatrixWorld(true);rods.forEach(([m,a,b])=>place(m,a,b));
