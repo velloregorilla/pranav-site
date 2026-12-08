@@ -82,6 +82,7 @@ section h2{position:relative;padding-bottom:22px}
       <a class="hide" href="#work">Work</a>
       <a class="hide" href="#isb">ISB</a>
       <a class="hide" href="#about">About</a>
+      <a class="hide" href="Pranav_Belgaonkar_Resume.pdf" data-resume>Résumé</a>
       <button class="vbtn" id="viewbtn" type="button">List view</button>
       <a class="btn go pop" href="#contact">Say hello</a>
     </div>
@@ -507,12 +508,14 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
       <div class="acts">
         <a class="btn go pop" href="mailto:pranavnb@gmail.com">Email me</a>
         <a class="btn pop" href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn pop" href="Pranav_Belgaonkar_Resume.pdf" data-resume>Résumé</a>
         <a class="btn pop" href="https://github.com/velloregorilla" target="_blank" rel="noopener">GitHub</a>
       </div>
       <ul class="dets">
         <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
         <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
         <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
+        <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" download>Download PDF (1 page)</a></li>
       </ul>
     </div>
   </div>
@@ -532,6 +535,13 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .vtrack>*{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:14px;min-width:0}
 .vtrack img,.vtrack video{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
 .vtrack video{background:#000;width:100%}
+.vact{display:flex;gap:10px;align-items:center}
+.vdl{color:#fff;font:800 15px/1 Manrope,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid #fff;text-decoration:none}
+.vdl:hover{background:#fff;color:#0d0d0d}
+.vdl[hidden]{display:none}
+.vnav[hidden]{display:none}
+.view.doc .vtrack>*{overflow-y:auto;place-items:start center;scroll-snap-align:none}
+.view.doc .vtrack img{max-height:none;width:min(920px,100%);height:auto}
 .vnav{display:flex;align-items:center;gap:14px;padding:12px 16px;border-top:1.5px solid #3d3d3d}
 .vthumbs{display:flex;gap:8px;overflow-x:auto;flex:1;padding:4px 2px;scrollbar-width:thin}
 .vthumbs button{flex:none;width:96px;aspect-ratio:16/9;padding:0;border:2px solid #3d3d3d;background:#fff;cursor:pointer;opacity:.55}
@@ -542,7 +552,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .vnav button:disabled{opacity:.35;cursor:default}
 </style>
 <dialog class="view" id="view" aria-labelledby="vtitle">
-  <div class="vbar"><div><b id="vtitle"></b> <span id="vcount"></span></div><button class="vx" id="vclose">Close</button></div>
+  <div class="vbar"><div><b id="vtitle"></b> <span id="vcount"></span></div><div class="vact"><a class="vdl" id="vdl" href="Pranav_Belgaonkar_Resume.pdf" download hidden>Download PDF</a><button class="vx" id="vclose">Close</button></div></div>
   <div class="vtrack" id="vtrack"></div>
   <div class="vnav" id="vnav"><button id="vprev">← Previous</button><div class="vthumbs" id="vthumbs"></div><button id="vnext">Next →</button></div>
 </dialog>
@@ -596,6 +606,11 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     th.innerHTML=Array.from({length:n},(_,i)=>`<button aria-label="Go to slide ${i+1}" data-go="${i}"><img src="decks/${k}-${String(i+1).padStart(2,"0")}.webp" alt="" loading="lazy"></button>`).join("");
     view.showModal();requestAnimationFrame(()=>{track.scrollLeft=(start-1)*track.clientWidth;upd()})};
   th.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+  const vdl=document.getElementById("vdl");
+  view.addEventListener("close",()=>{view.classList.remove("doc");vdl.hidden=true});
+  const openResume=()=>{pages=1;th.innerHTML="";vt.textContent="Résumé";vc.textContent="";vnv.hidden=true;vdl.hidden=false;view.classList.add("doc");
+    track.innerHTML=`<div><img src="resume.webp" alt="Pranav Belgaonkar's one-page résumé" width="1490" height="2105"></div>`;view.showModal();track.scrollLeft=0};
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-resume]");if(!b)return;e.preventDefault();openResume()});
   const openVideo=src=>{pages=1;th.innerHTML="";vt.textContent="WishBoard demo";vnv.hidden=true;vc.textContent="";
     track.innerHTML=`<div><video src="${src}" controls autoplay playsinline></video></div>`;view.showModal()};
   document.querySelectorAll(".case .shot[data-deck]").forEach(card=>{
