@@ -904,7 +904,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .flabel,.wires,.wl,.note,.tools,.mini,.hint{display:none}
 .board-on body{height:100vh;overflow:hidden}
 .board-on .nav{position:fixed;left:0;right:0;top:0;border-bottom-color:#0d0d0d;background:color-mix(in srgb,var(--bg) 94%,transparent)}
-.board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background-color:var(--soft);background-image:radial-gradient(circle,rgba(13,13,13,.24) 1.3px,transparent 1.7px);touch-action:none;overscroll-behavior:none}
+.board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background:#e2d6c0;touch-action:none;overscroll-behavior:none}
+.sheet{display:none}.board-on .sheet{display:block;position:absolute;background-color:var(--soft);background-image:radial-gradient(circle,rgba(13,13,13,.24) 2px,transparent 2.6px);background-size:36px 36px;border:3px solid #0d0d0d;box-shadow:16px 16px 0 #0d0d0d}
 .board-on #board.grabbing,.board-on #board.grabbing *{cursor:grabbing!important;user-select:none}
 .board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .board-on .frame{position:absolute;margin:0;background:var(--bg);border:1.5px solid #0d0d0d;box-shadow:10px 10px 0 #0d0d0d;cursor:auto;transition:box-shadow .25s}
@@ -964,7 +965,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" class="jump" data-go="off">Off the clock</button>
 </div>
 <canvas class="mini" id="mini" width="220" height="140" aria-label="Minimap. Click to move there." role="img"></canvas>
-<p class="hint" id="hint"><b>Drag</b> to move around, <kbd>Ctrl</kbd> + scroll to zoom, double-click a frame to focus it.</p>
+<p class="hint" id="hint"><b>Drag</b> to move around the board, <kbd>Ctrl</kbd> + scroll to zoom, double-click a frame to focus it.</p>
 <script>
 {
   const root=document.documentElement,board=document.getElementById("board"),world=document.getElementById("world"),nav=document.querySelector(".nav");
@@ -973,17 +974,17 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const vbtn=document.getElementById("viewbtn"),zl=document.getElementById("zlvl"),mini=document.getElementById("mini"),hint=document.getElementById("hint");
   let pref=null;try{pref=localStorage.getItem("pb-view")}catch(e){}
   // id, label, note, column, width
-  const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],["research","Research","3D model",0,1280],
-             ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["contact","Say hello","",1,1060],
-             ["about","About","",2,940],["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940]];
+  const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
+             ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
+             ["about","About","",2,940],["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["contact","Say hello","",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,90],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
     b.addEventListener("click",()=>fly(view(f)));world.appendChild(b);f.lab=b});
   const tick=document.querySelector(".tick");
-  const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);
+  const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   const WIRES=[["top","r","howsec","l","how I work"],["top","b","cases","t","what I've built"],["howsec","b","work","t","the habits, with numbers"],
-               ["cases","b","research","t","before product"],["work","r","isb","l","now"]];
+               ["cases","r","research","l","before product"],["work","r","isb","l","now"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["top",-1570,30,-3,"<b>Start here.</b>This page is a board. Drag to wander, or use the buttons below to jump."],
                ["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
@@ -1000,6 +1001,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(tick){tick.style.left="0px";tick.style.top="-230px";tick.style.width=W+"px"}
     BB={x:-340,y:-280,w:W+380,h:Math.max(...F.map(f=>f.y+f.h))+320};
     const pt=(f,side)=>side=="r"?[f.x+f.w+14,f.y+Math.min(260,f.h/2)]:side=="l"?[f.x-8,f.y+Math.min(260,f.h/2)]:side=="b"?[f.x+f.w*.55,f.y+f.h+14]:[f.x+f.w*.55,f.y-20];
+    Object.assign(sheet.style,{left:BB.x+"px",top:BB.y+"px",width:BB.w+"px",height:BB.h+"px"});
     let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const p=pt(a,w[1]),q=pt(b,w[3]);
       if(w[1]=="b"&&w[3]=="t")q[0]=p[0];
       const k=Math.max(60,Math.hypot(q[0]-p[0],q[1]-p[1])*.45),dir=s=>s=="r"?[1,0]:s=="l"?[-1,0]:s=="b"?[0,1]:[0,-1],u=dir(w[1]),v=dir(w[3]);
@@ -1015,10 +1017,13 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const cam={x:0,y:0,s:1};let anim=0,raf=0;
   const top0=()=>nav.offsetHeight,W=()=>innerWidth,H=()=>innerHeight;
   const apply=()=>{raf=0;world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;world.style.setProperty("--s",cam.s);
-    let g=28*cam.s;while(g<14)g*=2;board.style.backgroundSize=g+"px "+g+"px";board.style.backgroundPosition=cam.x+"px "+cam.y+"px";
-    zl.textContent=Math.round(cam.s*100)+"%";board.classList.toggle("far",cam.s<.35);drawMini();markCurrent()};
-  const set=(x,y,s)=>{cam.x=x;cam.y=y;cam.s=s;if(!raf)raf=requestAnimationFrame(apply)};
-  const clampS=s=>Math.min(1.6,Math.max(.1,s));
+        zl.textContent=Math.round(cam.s*100)+"%";board.classList.toggle("far",cam.s<.35);drawMini();markCurrent()};
+  const minS=()=>{const t=top0();return Math.min((W()-140)/BB.w,(H()-t-130)/BB.h)};
+  const bound=(x,y,s)=>{const t=top0(),m=40,mb=110,bw=BB.w*s,bh=BB.h*s;
+    x=bw+2*m<=W()?(W()-bw)/2-BB.x*s:Math.min(m-BB.x*s,Math.max(W()-m-(BB.x+BB.w)*s,x));
+    y=bh+m+mb<=H()-t?t+(H()-t-mb-bh+m)/2-BB.y*s:Math.min(t+m-BB.y*s,Math.max(H()-mb-(BB.y+BB.h)*s,y));return[x,y]};
+  const set=(x,y,s)=>{s=Math.max(minS(),Math.min(1.6,s));[x,y]=bound(x,y,s);cam.x=x;cam.y=y;cam.s=s;if(!raf)raf=requestAnimationFrame(apply)};
+  const clampS=s=>Math.min(1.6,Math.max(minS(),s));
   const zoomAt=(px,py,ns)=>{ns=clampS(ns);const wx=(px-cam.x)/cam.s,wy=(py-cam.y)/cam.s;set(px-wx*ns,py-wy*ns,ns)};
   const view=f=>{const t=top0(),avail=H()-t-110,fitH=avail/(f.h+70),s=Math.min(1,(W()-200)/(f.w+60),fitH>=.62?fitH:1);
     const y=f.h*s<avail?t+28+(avail-f.h*s)/2:t+60;return{x:(W()-f.w*s)/2-f.x*s,y:y-f.y*s,s}};
@@ -1026,7 +1031,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
   const fly=(to,dur=1000)=>{cancelAnimationFrame(anim);if(calm){set(to.x,to.y,to.s);return}
     const a={...cam},cx=W()/2,cy=H()/2,c0=[(cx-a.x)/a.s,(cy-a.y)/a.s],c1=[(cx-to.x)/to.s,(cy-to.y)/to.s];
-    const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),dip=Math.min(.55,dist*Math.min(a.s,to.s)/(W()*1.6)),t0=performance.now();
+    const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),dip=Math.min(.55,dist*Math.min(a.s,to.s)/(W()*1.6),Math.max(0,1-minS()/Math.min(a.s,to.s))),t0=performance.now();
     const step=now=>{const u=Math.min(1,(now-t0)/dur),e=ease(u);let s=a.s*Math.pow(to.s/a.s,e)*(1-dip*Math.sin(Math.PI*e));
       const c=[c0[0]+(c1[0]-c0[0])*e,c0[1]+(c1[1]-c0[1])*e];if(u>=1){set(to.x,to.y,to.s);return}set(cx-c[0]*s,cy-c[1]*s,s);anim=requestAnimationFrame(step)};
     anim=requestAnimationFrame(step)};
@@ -1110,7 +1115,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   vbtn.addEventListener("click",()=>{const go=!on();try{localStorage.setItem("pb-view",go?"board":"list")}catch(e){}go?enter(false):leave();if(!go)scrollTo(0,0)});
   const sync=first=>{root.classList.toggle("can-board",able.matches);if(able.matches&&pref!=="list"){if(!on())enter(first)}else if(on())leave()};
   able.addEventListener("change",()=>sync(false));
-  let rz=0;addEventListener("resize",()=>{if(!on())return;clearTimeout(rz);rz=setTimeout(drawMini,60)});
+  let rz=0;addEventListener("resize",()=>{if(!on())return;clearTimeout(rz);rz=setTimeout(()=>{set(cam.x,cam.y,cam.s)},60)});
   sync(true);document.fonts&&document.fonts.ready.then(()=>on()&&layout());
   window.__board={cam,fly,view,F,overview,goId};
 }
