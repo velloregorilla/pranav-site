@@ -82,6 +82,7 @@ section h2{position:relative;padding-bottom:22px}
       <a class="hide" href="#work">Work</a>
       <a class="hide" href="#isb">ISB</a>
       <a class="hide" href="#about">About</a>
+      <button class="vbtn" id="viewbtn" type="button">List view</button>
       <a class="btn go pop" href="#contact">Say hello</a>
     </div>
   </div>
@@ -120,6 +121,7 @@ section h2{position:relative;padding-bottom:22px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lead{display:contents}.hero h1{order:1}.track{order:2}.intro{order:3}}
 @media(max-width:520px){.rows li{grid-template-columns:4.6em minmax(0,1fr)}.rows .proof{grid-column:2;grid-row:auto;text-align:left;max-width:none}}
 </style>
+<main id="board"><div id="world">
 <header class="band hero" id="top">
   <div class="wrap">
     <div class="lead">
@@ -192,7 +194,7 @@ section h2{position:relative;padding-bottom:22px}
   <div class="stick">
     <div class="ghost" id="ghost" aria-hidden="true">Listen · Decide · Ship · Listen · Decide · Ship</div>
     <div class="wrap band" style="padding-block:0">
-      <div class="head"><h2 id="how">How I work</h2><p class="lede">Three habits, each backed by something I shipped. Keep scrolling.</p></div>
+      <div class="head"><h2 id="how">How I work</h2><p class="lede">Three habits, each backed by something I shipped.<span class="only-list"> Keep scrolling.</span><span class="only-board"> Click a dot to switch.</span></p></div>
       <div class="sgrid">
         <svg class="spath" viewBox="0 0 420 360" aria-hidden="true">
           <path class="track" d="M40 300 C 120 300, 110 180, 190 180 S 290 60, 380 60"/>
@@ -346,24 +348,6 @@ section h2{position:relative;padding-bottom:22px}
         <p>Scoped semantic resume ranking that surfaces best-fit resumes from 380K+ files in under 10 seconds, and forecast weekly raw-material demand for oil production at about 90% accuracy, saving 8% on cost.</p>
       </article>
     </div>
-    <div class="early rv">
-      <h3>Research</h3>
-      <ul>
-        <li><span class="yr">2024</span><div><b>A review of myoelectric prosthetic arm designs, 2011 to 2022</b><p>Co-author with Shripad Bhatlawande and Swati Shilaskar, from an AICTE internship where I interviewed suppliers and doctors to design 2 low-cost prosthetic arms. The paper reviews hand, wrist and elbow designs, then models 1-DOF and 13-DOF hands in SolidWorks.</p><a href="https://biomedpharmajournal.org/vol17no3/a-review-of-myoelectric-prosthetic-arm-designs-from-2011-to-2022/">Biomedical and Pharmacology Journal 17(3) · DOI 10.13005/bpj/2950</a></div>
-          <figure class="arm">
-            <div class="view">
-              <div class="armfig" id="arm3d" role="img" aria-label="3D model of the prosthetic arm gripping, turning at the wrist and bending at the elbow, then a close-up of one finger's linkage curling the finger"></div>
-              <ol id="armsteps" class="steps3d">
-                <li><b>Grip.</b> A motor turns a worm and gear that close the fingers. The worm holds the grip when the motor stops.</li>
-                <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
-                <li><b>Elbow.</b> A small gear on the servo drives a quarter gear on the forearm, multiplying torque 2.1 times over a 110&deg; range.</li>
-                <li><b>Inside a finger.</b> The gear turns an input disc whose rod rotates a triangular link at the first joint. Coupler links carry that motion to the middle and tip, so the finger curls in one movement.</li>
-              </ol>
-            </div>
-            <figcaption>Rebuilt from my SolidWorks models, with the mechanisms described in the paper. Drag to turn it.</figcaption>
-          </figure></li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -385,6 +369,29 @@ section h2{position:relative;padding-bottom:22px}
 @media(max-width:900px){.isb .wrap{grid-template-columns:minmax(0,1fr)}.me{max-width:420px}}
 @media(max-width:520px){.acts2{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band research" id="research" aria-labelledby="rs">
+  <div class="wrap">
+    <div class="head rv"><h2 id="rs">Research</h2><p class="lede">Before product work: a hardware review paper, and the arm I modelled for it.</p></div>
+    <div class="early rv">
+      <ul>
+        <li><span class="yr">2024</span><div><b>A review of myoelectric prosthetic arm designs, 2011 to 2022</b><p>Co-author with Shripad Bhatlawande and Swati Shilaskar, from an AICTE internship where I interviewed suppliers and doctors to design 2 low-cost prosthetic arms. The paper reviews hand, wrist and elbow designs, then models 1-DOF and 13-DOF hands in SolidWorks.</p><a href="https://biomedpharmajournal.org/vol17no3/a-review-of-myoelectric-prosthetic-arm-designs-from-2011-to-2022/">Biomedical and Pharmacology Journal 17(3) · DOI 10.13005/bpj/2950</a></div>
+          <figure class="arm">
+            <div class="view">
+              <div class="armfig" id="arm3d" role="img" aria-label="3D model of the prosthetic arm gripping, turning at the wrist and bending at the elbow, then a close-up of one finger's linkage curling the finger"></div>
+              <ol id="armsteps" class="steps3d">
+                <li><b>Grip.</b> A motor turns a worm and gear that close the fingers. The worm holds the grip when the motor stops.</li>
+                <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
+                <li><b>Elbow.</b> A small gear on the servo drives a quarter gear on the forearm, multiplying torque 2.1 times over a 110&deg; range.</li>
+                <li><b>Inside a finger.</b> The gear turns an input disc whose rod rotates a triangular link at the first joint. Coupler links carry that motion to the middle and tip, so the finger curls in one movement.</li>
+              </ol>
+            </div>
+            <figcaption>Rebuilt from my SolidWorks models, with the mechanisms described in the paper. Drag to turn it.</figcaption>
+          </figure></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="band isb" id="isb" aria-labelledby="isbh">
   <div class="wrap">
     <figure class="me pop rv"><img src="isb-me.webp" alt="Pranav in a suit, standing below the ISB sign on campus" width="672" height="981"></figure>
@@ -495,6 +502,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
   </div>
 </section>
 <footer><div class="wrap">© 2026 Pranav Belgaonkar</div></footer>
+</div></main>
 <style>
 dialog.view{width:min(1200px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:auto;padding:0;border:0;background:#0d0d0d;color:#fff}
 dialog.view::backdrop{background:rgba(0,0,0,.82)}
@@ -857,8 +865,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("class","ul");svg.setAttribute("viewBox","0 0 220 16");svg.setAttribute("aria-hidden","true");
     const p=document.createElementNS(ns,"path");p.setAttribute("d",paths[i%3]);svg.appendChild(p);p.setAttribute("pathLength","1");const base=paths[i%3];
     const rg=document.createRange();rg.selectNodeContents(h);
-    const fit=()=>{const rs=[...rg.getClientRects()].filter(r=>r.width>4);if(!rs.length)return;const last=rs[rs.length-1],hb=h.getBoundingClientRect();
-      const w=Math.max(40,last.width),k=w/220;svg.style.left=(last.left-hb.left)+"px";svg.style.top=(last.bottom-hb.top+2)+"px";svg.style.width=w+"px";svg.setAttribute("viewBox","0 0 "+w+" 16");svg.setAttribute("preserveAspectRatio","none");p.setAttribute("d",base.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g,(m,x,y)=>(x*k).toFixed(1)+" "+y))};
+    const fit=()=>{const rs=[...rg.getClientRects()].filter(r=>r.width>4);if(!rs.length)return;const last=rs[rs.length-1],hb=h.getBoundingClientRect(),z=(hb.width/h.offsetWidth)||1;
+      const w=Math.max(40,last.width/z),k=w/220;svg.style.left=((last.left-hb.left)/z)+"px";svg.style.top=((last.bottom-hb.top)/z+2)+"px";svg.style.width=w+"px";svg.setAttribute("viewBox","0 0 "+w+" 16");svg.setAttribute("preserveAspectRatio","none");p.setAttribute("d",base.replace(/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)/g,(m,x,y)=>(x*k).toFixed(1)+" "+y))};
     fit();h.appendChild(svg);addEventListener("resize",fit);document.fonts&&document.fonts.ready.then(fit);
     if(calm){svg.classList.add("drawn");return}
     const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){svg.classList.add("drawn");io.disconnect()}})},{threshold:.6});io.observe(svg);
@@ -868,7 +876,14 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const steps=[...sec.querySelectorAll(".sstep")],nodes=[...sec.querySelectorAll(".spath .node")],draw=document.getElementById("sdraw"),bar=document.getElementById("sbar"),ghost=document.getElementById("ghost");
   const DL=draw.getTotalLength();draw.style.strokeDasharray=DL;draw.style.strokeDashoffset=DL;
   let cur=0,raf=0;
-  const upd=()=>{raf=0;if(matchMedia("(max-width:860px)").matches||calm){draw.style.strokeDashoffset=0;return}
+  const show=i=>{cur=i;steps.forEach((s,k)=>{s.classList.toggle("on",k===i);s.classList.toggle("past",k<i)});nodes.forEach((n,k)=>n.classList.toggle("on",k<=i));
+    draw.style.strokeDashoffset=DL*(1-[0,.5,1][i]);bar.style.width=((i+1)/3*100)+"%"};
+  const boardOn=()=>document.documentElement.classList.contains("board-on");
+  let vis=false,tm=0;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sec);
+  const auto=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(boardOn()&&vis&&!calm&&!sec.matches(":hover"))show((cur+1)%3);auto()},3200)};auto();
+  nodes.forEach((n,k)=>n.addEventListener("click",()=>{if(boardOn()){show(k);auto()}}));
+  addEventListener("boardmode",()=>{if(boardOn())show(cur);else upd()});
+  const upd=()=>{raf=0;if(boardOn())return;if(matchMedia("(max-width:860px)").matches||calm){draw.style.strokeDashoffset=0;return}
     const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));
     draw.style.strokeDashoffset=DL*(1-p);bar.style.width=(p*100)+"%";ghost.style.transform="translateX("+(-p*40)+"%)";
     const i=Math.min(2,Math.floor(p*3+.0001));
@@ -880,5 +895,226 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 }
 
 </script>
+<style>
+/* BOARD  laptop and desktop: every section is a frame on one pannable, zoomable board (FigJam-style),
+          with labels, connectors, sticky notes, a toolbar and a minimap. Phones and "List view" keep the scrolling page. */
+.vbtn{display:none;font:800 14px/1 Manrope,sans-serif;min-height:40px;padding:0 14px;border:1.5px solid #0d0d0d;background:#fff;color:#0d0d0d;cursor:pointer;margin-right:6px}
+.can-board .vbtn{display:inline-flex;align-items:center}
+.vbtn:hover{background:var(--soft)}
+.flabel,.wires,.wl,.note,.tools,.mini,.hint{display:none}
+.board-on body{height:100vh;overflow:hidden}
+.board-on .nav{position:fixed;left:0;right:0;top:0;border-bottom-color:#0d0d0d;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background-color:var(--soft);background-image:radial-gradient(circle,rgba(13,13,13,.24) 1.3px,transparent 1.7px);touch-action:none;overscroll-behavior:none}
+.board-on #board.grabbing,.board-on #board.grabbing *{cursor:grabbing!important;user-select:none}
+.board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
+.board-on .frame{position:absolute;margin:0;background:var(--bg);border:1.5px solid #0d0d0d;box-shadow:10px 10px 0 #0d0d0d;cursor:auto;transition:box-shadow .25s}
+.board-on .frame.lit{box-shadow:10px 10px 0 #0d0d0d,0 0 0 calc(5px / var(--s,1)) var(--neo)}
+.board-on .frame.band,.board-on .frame .band{padding-inline:56px}
+.board-on .frame.band{padding-block:64px}
+.board-on .frame .wrap{max-width:none}
+.board-on .frame .stick{position:relative;top:0;height:auto;min-height:0;padding-block:64px;display:block}
+.board-on .scrolly{height:auto}
+.board-on .spath .node{cursor:pointer}
+.board-on .ghost{display:none}.only-board{display:none}.board-on .only-board{display:inline}.board-on .only-list{display:none}
+.board-on .hero h1{font-size:66px}
+.board-on h2{font-size:44px}
+.board-on .big{font-size:62px}
+.board-on .sword{font-size:104px}
+.board-on .tick{position:absolute;border:1.5px solid #0d0d0d;box-shadow:8px 8px 0 #0d0d0d}
+.board-on footer{display:none}
+.board-on .flabel{display:flex;position:absolute;align-items:center;gap:.5em;padding:0;margin:0;border:0;background:none;color:var(--ink);cursor:pointer;white-space:nowrap;
+  font:800 calc(15px / var(--s,1))/1 Manrope,sans-serif;transform:translateY(calc(-100% - 12px / var(--s,1)))}
+.flabel i{display:block;width:.75em;height:.75em;background:var(--neo);outline:calc(1.5px / var(--s,1)) solid #0d0d0d}
+.flabel span{color:var(--muted);font-weight:700}
+.flabel:hover{text-decoration:underline;text-decoration-thickness:calc(2px / var(--s,1));text-underline-offset:.3em}
+.board-on .wires{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.wires path{fill:none;stroke:#0d0d0d;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 11}
+.wires path.head{stroke-dasharray:none;stroke-linejoin:round}
+.board-on .wl{display:block;position:absolute;transform:translate(-50%,-50%) rotate(-2deg);font:800 16px/1 Manrope,sans-serif;background:#fff;border:1.5px solid #0d0d0d;padding:8px 12px;white-space:nowrap;box-shadow:4px 4px 0 #0d0d0d}
+.board-on .note{display:block;position:absolute;width:250px;padding:22px 20px 24px;background:var(--neo);color:#0d0d0d;font:700 17px/1.4 Manrope,sans-serif;box-shadow:6px 8px 0 rgba(13,13,13,.85);transform:rotate(var(--r,2deg))}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,255,255,.65);border:1px solid rgba(13,13,13,.25);transform:rotate(-3deg)}
+.note b{display:block;font:800 22px/1.1 "Playfair Display",Georgia,serif;margin-bottom:6px}
+.board-on .tools{display:flex;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;gap:4px;padding:6px;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;align-items:center}
+.tools button{white-space:nowrap;height:40px;min-width:40px;padding:0 12px;border:0;background:none;color:#0d0d0d;font:800 14px/1 Manrope,sans-serif;cursor:pointer}
+.tools button:hover{background:var(--soft)}
+.tools button:focus-visible,.flabel:focus-visible,.vbtn:focus-visible{outline:3px solid #0d0d0d;outline-offset:2px}
+.tools .z{min-width:62px;font-variant-numeric:tabular-nums}
+.tools .sep{width:1.5px;height:24px;background:#0d0d0d;opacity:.25;margin:0 4px}
+.tools .jump{font-weight:700}
+.tools .jump[aria-current=true]{background:var(--neo)}
+.board-on .mini{display:block;position:fixed;right:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;cursor:pointer}
+.board-on .hint{display:block;position:fixed;left:20px;bottom:24px;z-index:6;font:700 13px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #0d0d0d;padding:10px 12px;max-width:230px;transition:opacity .5s}
+.board-on #board.far .wl,.board-on #board.far .flabel span{display:none}
+.hint.gone{opacity:0;pointer-events:none}
+.hint kbd{font:800 12px Manrope,sans-serif;border:1.5px solid #0d0d0d;padding:0 4px;background:var(--soft)}
+@media(max-width:1380px){.tools .jump{display:none}}
+</style>
+<div class="tools" id="tools" role="toolbar" aria-label="Board controls">
+  <button type="button" data-z="-1" aria-label="Zoom out">−</button>
+  <button type="button" class="z" id="zlvl" aria-label="Reset zoom to 100%">100%</button>
+  <button type="button" data-z="1" aria-label="Zoom in">+</button>
+  <span class="sep"></span>
+  <button type="button" id="fitall">See everything</button>
+  <span class="sep"></span>
+  <button type="button" class="jump" data-go="top">Start</button>
+  <button type="button" class="jump" data-go="cases">Cases</button>
+  <button type="button" class="jump" data-go="work">Work</button>
+  <button type="button" class="jump" data-go="research">Research</button>
+  <button type="button" class="jump" data-go="isb">ISB</button>
+  <button type="button" class="jump" data-go="off">Off the clock</button>
+</div>
+<canvas class="mini" id="mini" width="220" height="140" aria-label="Minimap. Click to move there." role="img"></canvas>
+<p class="hint" id="hint"><b>Drag</b> to move around, <kbd>Ctrl</kbd> + scroll to zoom, double-click a frame to focus it.</p>
+<script>
+{
+  const root=document.documentElement,board=document.getElementById("board"),world=document.getElementById("world"),nav=document.querySelector(".nav");
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const able=matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)");
+  const vbtn=document.getElementById("viewbtn"),zl=document.getElementById("zlvl"),mini=document.getElementById("mini"),hint=document.getElementById("hint");
+  let pref=null;try{pref=localStorage.getItem("pb-view")}catch(e){}
+  // id, label, note, column, width
+  const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],["research","Research","3D model",0,1280],
+             ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["contact","Say hello","",1,1060],
+             ["about","About","",2,940],["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940]];
+  const COLX=[0,1440,2660],COLY=[0,190,90],GAP=200;
+  const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
+  F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
+    b.addEventListener("click",()=>fly(view(f)));world.appendChild(b);f.lab=b});
+  const tick=document.querySelector(".tick");
+  const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);
+  const WIRES=[["top","r","howsec","l","how I work"],["top","b","cases","t","what I've built"],["howsec","b","work","t","the habits, with numbers"],
+               ["cases","b","research","t","before product"],["work","r","isb","l","now"]];
+  const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
+  const NOTES=[["top",-1570,30,-3,"<b>Start here.</b>This page is a board. Drag to wander, or use the buttons below to jump."],
+               ["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
+               ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
+               ["contact",-190,-30,-3,"GitHub is the fastest way to reach me for now."]];
+  const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
+  const fr=id=>F.find(f=>f.id===id);
+  let BB={x:0,y:0,w:1,h:1};
+  const layout=()=>{
+    const cy=COLY.slice();
+    F.forEach(f=>{const s=f.el.style;s.left=COLX[f.col]+"px";s.top=cy[f.col]+"px";s.width=f.w+"px";f.x=COLX[f.col];f.y=cy[f.col];f.h=f.el.offsetHeight;cy[f.col]+=f.h+GAP;
+      f.lab.style.left=f.x+"px";f.lab.style.top=f.y+"px"});
+    const W=Math.max(...F.map(f=>f.x+f.w));
+    if(tick){tick.style.left="0px";tick.style.top="-230px";tick.style.width=W+"px"}
+    BB={x:-340,y:-280,w:W+380,h:Math.max(...F.map(f=>f.y+f.h))+320};
+    const pt=(f,side)=>side=="r"?[f.x+f.w+14,f.y+Math.min(260,f.h/2)]:side=="l"?[f.x-8,f.y+Math.min(260,f.h/2)]:side=="b"?[f.x+f.w*.55,f.y+f.h+14]:[f.x+f.w*.55,f.y-20];
+    let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const p=pt(a,w[1]),q=pt(b,w[3]);
+      if(w[1]=="b"&&w[3]=="t")q[0]=p[0];
+      const k=Math.max(60,Math.hypot(q[0]-p[0],q[1]-p[1])*.45),dir=s=>s=="r"?[1,0]:s=="l"?[-1,0]:s=="b"?[0,1]:[0,-1],u=dir(w[1]),v=dir(w[3]);
+      const c1=[p[0]+u[0]*k,p[1]+u[1]*k],c2=[q[0]+v[0]*k,q[1]+v[1]*k];
+      d+=`<path d="M${p} C${c1} ${c2} ${q}"/>`;
+      const ang=Math.atan2(q[1]-c2[1],q[0]-c2[0]),h=16;d+=`<path class="head" d="M${q[0]-h*Math.cos(ang-.5)},${q[1]-h*Math.sin(ang-.5)} L${q} L${q[0]-h*Math.cos(ang+.5)},${q[1]-h*Math.sin(ang+.5)}"/>`;
+      const m=t=>(1-t)**3*p[0]+3*(1-t)**2*t*c1[0]+3*(1-t)*t*t*c2[0]+t**3*q[0],n=t=>(1-t)**3*p[1]+3*(1-t)**2*t*c1[1]+3*(1-t)*t*t*c2[1]+t**3*q[1];
+      wl[i].style.left=m(.5)+"px";wl[i].style.top=n(.5)+"px"});
+    wires.innerHTML=d;
+    NOTES.forEach((n,i)=>{const f=fr(n[0]);if(!f)return;notes[i].style.left=(f.x+f.w+n[1])+"px";notes[i].style.top=(f.y+n[2])+"px"});
+    drawMini()};
+  // ---- camera ----
+  const cam={x:0,y:0,s:1};let anim=0,raf=0;
+  const top0=()=>nav.offsetHeight,W=()=>innerWidth,H=()=>innerHeight;
+  const apply=()=>{raf=0;world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;world.style.setProperty("--s",cam.s);
+    let g=28*cam.s;while(g<14)g*=2;board.style.backgroundSize=g+"px "+g+"px";board.style.backgroundPosition=cam.x+"px "+cam.y+"px";
+    zl.textContent=Math.round(cam.s*100)+"%";board.classList.toggle("far",cam.s<.35);drawMini();markCurrent()};
+  const set=(x,y,s)=>{cam.x=x;cam.y=y;cam.s=s;if(!raf)raf=requestAnimationFrame(apply)};
+  const clampS=s=>Math.min(1.6,Math.max(.1,s));
+  const zoomAt=(px,py,ns)=>{ns=clampS(ns);const wx=(px-cam.x)/cam.s,wy=(py-cam.y)/cam.s;set(px-wx*ns,py-wy*ns,ns)};
+  const view=f=>{const t=top0(),avail=H()-t-110,fitH=avail/(f.h+70),s=Math.min(1,(W()-200)/(f.w+60),fitH>=.62?fitH:1);
+    const y=f.h*s<avail?t+28+(avail-f.h*s)/2:t+60;return{x:(W()-f.w*s)/2-f.x*s,y:y-f.y*s,s}};
+  const overview=()=>{const t=top0(),s=Math.min((W()-140)/BB.w,(H()-t-130)/BB.h);return{x:(W()-BB.w*s)/2-BB.x*s,y:t+30-BB.y*s,s}};
+  const ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+  const fly=(to,dur=1000)=>{cancelAnimationFrame(anim);if(calm){set(to.x,to.y,to.s);return}
+    const a={...cam},cx=W()/2,cy=H()/2,c0=[(cx-a.x)/a.s,(cy-a.y)/a.s],c1=[(cx-to.x)/to.s,(cy-to.y)/to.s];
+    const dist=Math.hypot(c1[0]-c0[0],c1[1]-c0[1]),dip=Math.min(.55,dist*Math.min(a.s,to.s)/(W()*1.6)),t0=performance.now();
+    const step=now=>{const u=Math.min(1,(now-t0)/dur),e=ease(u);let s=a.s*Math.pow(to.s/a.s,e)*(1-dip*Math.sin(Math.PI*e));
+      const c=[c0[0]+(c1[0]-c0[0])*e,c0[1]+(c1[1]-c0[1])*e];if(u>=1){set(to.x,to.y,to.s);return}set(cx-c[0]*s,cy-c[1]*s,s);anim=requestAnimationFrame(step)};
+    anim=requestAnimationFrame(step)};
+  const stop=()=>{cancelAnimationFrame(anim);anim=0;cancelAnimationFrame(glide);glide=0};
+  const frameOf=el=>F.find(f=>f.el.contains(el)||f.lab===el);
+  const goId=id=>{const el=document.getElementById(id);if(!el)return false;const f=frameOf(el);if(!f)return false;fly(view(f));lightUp(f);return true};
+  const lightUp=f=>{F.forEach(g=>g.el.classList.toggle("lit",g===f));clearTimeout(lightUp.t);lightUp.t=setTimeout(()=>f.el.classList.remove("lit"),1600)};
+  const jumps=[...document.querySelectorAll(".tools .jump")];
+  const markCurrent=()=>{const cx=(W()/2-cam.x)/cam.s,cy=(H()/2-cam.y)/cam.s;let best=null,bd=1e9;
+    F.forEach(f=>{const dx=Math.max(f.x-cx,0,cx-f.x-f.w),dy=Math.max(f.y-cy,0,cy-f.y-f.h),d=dx+dy;if(d<bd){bd=d;best=f}});
+    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="contact"?"work":best.id==="about"?"isb":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
+  // ---- minimap ----
+  const mctx=mini.getContext("2d");
+  const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
+    if(mini.width!==MW*dpr||mini.height!==MH*dpr){mini.width=MW*dpr;mini.height=MH*dpr;mini.style.width=MW+"px";mini.style.height=MH+"px"}
+    const k=MW/BB.w;mctx.setTransform(dpr,0,0,dpr,0,0);mctx.fillStyle="#f1e7d6";mctx.fillRect(0,0,MW,MH);
+    F.forEach(f=>{mctx.fillStyle="#fbf8f2";mctx.strokeStyle="#0d0d0d";mctx.lineWidth=1;const r=[(f.x-BB.x)*k,(f.y-BB.y)*k,f.w*k,f.h*k];mctx.fillRect(...r);mctx.strokeRect(...r)});
+    const vx=(-cam.x/cam.s-BB.x)*k,vy=((top0()-cam.y)/cam.s-BB.y)*k,vw=W()/cam.s*k,vh=(H()-top0())/cam.s*k;
+    mctx.fillStyle="rgba(229,254,64,.45)";mctx.fillRect(vx,vy,vw,vh);mctx.lineWidth=2;mctx.strokeRect(vx,vy,vw,vh)};
+  let mdrag=false;
+  const miniGo=e=>{const r=mini.getBoundingClientRect(),k=r.width/BB.w,wx=(e.clientX-r.left)/k+BB.x,wy=(e.clientY-r.top)/k+BB.y;stop();
+    set(W()/2-wx*cam.s,(top0()+H())/2-wy*cam.s,cam.s)};
+  mini.addEventListener("pointerdown",e=>{mdrag=true;mini.setPointerCapture(e.pointerId);miniGo(e);seen()});
+  mini.addEventListener("pointermove",e=>{if(mdrag)miniGo(e)});
+  mini.addEventListener("pointerup",()=>{mdrag=false});
+  // ---- input ----
+  const NOPAN="a,button,input,textarea,select,video,[role=button],.armfig,.sn,dialog,summary,label";
+  let drag=null,glide=0,eatClick=false;
+  board.addEventListener("pointerdown",e=>{if(!on()||e.button!==0||e.target.closest(NOPAN))return;stop();drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,id:e.pointerId,moved:false,v:[0,0],lt:performance.now(),lx:e.clientX,ly:e.clientY}});
+  addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved){if(Math.hypot(dx,dy)<5)return;drag.moved=true;board.classList.add("grabbing");try{board.setPointerCapture(drag.id)}catch(_){}getSelection().removeAllRanges();seen()}
+    const now=performance.now(),dt=Math.max(1,now-drag.lt);drag.v=[(e.clientX-drag.lx)/dt,(e.clientY-drag.ly)/dt];drag.lt=now;drag.lx=e.clientX;drag.ly=e.clientY;
+    set(drag.cx+dx,drag.cy+dy,cam.s)});
+  const end=e=>{if(!drag||(e&&e.pointerId!==drag.id))return;const d=drag;drag=null;board.classList.remove("grabbing");if(!d.moved)return;eatClick=true;setTimeout(()=>eatClick=false,0);
+    if(calm||performance.now()-d.lt>80)return;let [vx,vy]=d.v.map(v=>v*16);
+    const g=()=>{vx*=.92;vy*=.92;if(Math.abs(vx)+Math.abs(vy)<.3){glide=0;return}set(cam.x+vx,cam.y+vy,cam.s);glide=requestAnimationFrame(g)};glide=requestAnimationFrame(g)};
+  addEventListener("pointerup",end);addEventListener("pointercancel",end);
+  board.addEventListener("click",e=>{if(!on())return;if(eatClick){e.preventDefault();e.stopPropagation();eatClick=false;return}
+    if(cam.s<.45){const f=frameOf(e.target);if(f&&!e.target.closest(".flabel")){e.preventDefault();e.stopPropagation();fly(view(f));lightUp(f)}}},true);
+  board.addEventListener("dblclick",e=>{if(!on()||e.target.closest(NOPAN))return;const f=frameOf(e.target);getSelection().removeAllRanges();
+    if(f){fly(view(f));lightUp(f)}else zoomTo(cam.s*1.6,e.clientX,e.clientY)});
+  board.addEventListener("wheel",e=>{if(!on())return;e.preventDefault();stop();seen();
+    if(e.ctrlKey||e.metaKey){zoomAt(e.clientX,e.clientY,cam.s*Math.exp(-e.deltaY*(e.deltaMode?.06:.0025)))}
+    else{let dx=e.deltaX,dy=e.deltaY;if(e.deltaMode===1){dx*=32;dy*=32}if(e.shiftKey&&!dx){dx=dy;dy=0}set(cam.x-dx,cam.y-dy,cam.s)}},{passive:false});
+  // the browser may scroll the clipped board itself (find in page, focus); turn that into a camera move
+  board.addEventListener("scroll",()=>{if(!on())return;const dx=board.scrollLeft,dy=board.scrollTop;if(!dx&&!dy)return;board.scrollLeft=board.scrollTop=0;stop();set(cam.x-dx,cam.y-dy,cam.s)});
+  world.addEventListener("focusin",e=>{if(!on()||anim)return;const r=e.target.getBoundingClientRect();
+    if(r.top<top0()+10||r.bottom>H()-90||r.left<10||r.right>W()-10){const f=frameOf(e.target);if(cam.s<.6&&f){fly(view(f),600);return}
+      set(cam.x+(W()/2-(r.left+r.width/2)),cam.y+((top0()+H())/2-(r.top+r.height/2)),cam.s)}});
+  const zoomTo=(s,px=W()/2,py=(top0()+H())/2)=>{if(calm){zoomAt(px,py,s);return}const ns=clampS(s),wx=(px-cam.x)/cam.s,wy=(py-cam.y)/cam.s;fly({x:px-wx*ns,y:py-wy*ns,s:ns},380)};
+  document.querySelectorAll("[data-z]").forEach(b=>b.addEventListener("click",()=>zoomTo(cam.s*(b.dataset.z>0?1.35:1/1.35))));
+  zl.addEventListener("click",()=>zoomTo(1));
+  document.getElementById("fitall").addEventListener("click",()=>fly(overview()));
+  jumps.forEach(j=>j.addEventListener("click",()=>goId(j.dataset.go)));
+  document.addEventListener("click",e=>{if(!on())return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1)||"top";
+    if(goId(id)){e.preventDefault();history.replaceState(null,"","#"+id)}},true);
+  addEventListener("keydown",e=>{if(!on()||e.defaultPrevented||e.altKey)return;const t=e.target;if(t.closest&&t.closest("input,textarea,select,dialog,[contenteditable]"))return;
+    const k=e.key,P=140;let hit=true;
+    if(k==="ArrowLeft")set(cam.x+P,cam.y,cam.s);else if(k==="ArrowRight")set(cam.x-P,cam.y,cam.s);
+    else if(k==="ArrowUp")set(cam.x,cam.y+P,cam.s);else if(k==="ArrowDown")set(cam.x,cam.y-P,cam.s);
+    else if(k==="PageDown"||(k===" "&&!t.closest("button,a")))set(cam.x,cam.y-(H()-200),cam.s);else if(k==="PageUp")set(cam.x,cam.y+(H()-200),cam.s);
+    else if((k==="+"||k==="=")&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s*1.35);else if(k==="-"&&!e.ctrlKey&&!e.metaKey)zoomTo(cam.s/1.35);
+    else if(k==="0")fly(overview());else if(k==="Home")goId("top");
+    else if(/^[1-9]$/.test(k)&&F[+k-1]){fly(view(F[+k-1]));lightUp(F[+k-1])}else hit=false;
+    if(hit){e.preventDefault();seen()}});
+  let hintT=0;const seen=()=>{if(hint.classList.contains("gone"))return;clearTimeout(hintT);hintT=setTimeout(()=>hint.classList.add("gone"),2500)};
+  // ---- mode switch ----
+  const on=()=>root.classList.contains("board-on");
+  let ro=null,lt=0;
+  const enter=first=>{root.classList.add("board-on");vbtn.textContent="List view";board.scrollTop=board.scrollLeft=0;scrollTo(0,0);layout();
+    ro=new ResizeObserver(()=>{cancelAnimationFrame(lt);lt=requestAnimationFrame(layout)});F.forEach(f=>ro.observe(f.el));
+    dispatchEvent(new Event("resize"));dispatchEvent(new Event("boardmode"));
+    const id=(location.hash||"").slice(1);
+    if(id&&document.getElementById(id)&&frameOf(document.getElementById(id))){const f=frameOf(document.getElementById(id));const v=view(f);set(v.x,v.y,v.s);lightUp(f)}
+    else if(first&&!calm){const o=overview();set(o.x,o.y,o.s);setTimeout(()=>{if(!drag&&!anim)fly(view(F[0]),1500)},1100)}
+    else{const v=view(F[0]);set(v.x,v.y,v.s)}};
+  const leave=()=>{stop();ro&&ro.disconnect();root.classList.remove("board-on");vbtn.textContent="Board view";world.style.transform="";
+    F.forEach(f=>{f.el.style.left=f.el.style.top=f.el.style.width="";f.el.classList.remove("lit")});if(tick)tick.style.left=tick.style.top=tick.style.width="";
+    dispatchEvent(new Event("resize"));dispatchEvent(new Event("boardmode"))};
+  F.forEach(f=>f.el.classList.add("frame"));
+  vbtn.addEventListener("click",()=>{const go=!on();try{localStorage.setItem("pb-view",go?"board":"list")}catch(e){}go?enter(false):leave();if(!go)scrollTo(0,0)});
+  const sync=first=>{root.classList.toggle("can-board",able.matches);if(able.matches&&pref!=="list"){if(!on())enter(first)}else if(on())leave()};
+  able.addEventListener("change",()=>sync(false));
+  let rz=0;addEventListener("resize",()=>{if(!on())return;clearTimeout(rz);rz=setTimeout(drawMini,60)});
+  sync(true);document.fonts&&document.fonts.ready.then(()=>on()&&layout());
+  window.__board={cam,fly,view,F,overview,goId};
+}
+</script>
+
 </body>
 </html>
