@@ -445,7 +445,10 @@ section h2{position:relative;padding-bottom:22px}
 .contact .btn::before{background:#3a3a3a}.contact .btn::after{background:#000}
 .contact p{font-weight:700;max-width:46ch;margin-top:12px}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1.5px solid var(--line)}
-.about .dets{border-top:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);padding-top:14px;gap:6px}
+.about .side{display:grid;gap:26px;align-content:start}
+.about .dets{gap:8px}
+.about .dets li{display:grid;gap:0;font-size:15px}
+.about .dets a{overflow-wrap:anywhere}
 .dets{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .dets li{display:flex;gap:14px;align-items:baseline;font-size:16px}
 .dets span{font-size:13px;font-weight:800;color:var(--muted);min-width:5.5em}
@@ -453,18 +456,20 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 </style>
 <section class="band about" id="about" aria-labelledby="ab">
   <div class="wrap">
-    <div class="face pop lift rv" aria-hidden="true">PB</div>
+    <div class="side">
+      <div class="face pop lift rv" aria-hidden="true">PB</div>
+      <ul class="dets" id="contact">
+      <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
+      <li><span>GitHub</span><a href="https://github.com/velloregorilla" target="_blank" rel="noopener">github.com/velloregorilla</a></li>
+      <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" data-resume>View it here (1 page)</a></li>
+    </ul>
+    </div>
     <div class="txt">
       <h2 id="ab">About</h2>
       <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at Aspect Ratio, the data-quality product at Quantium, the data and AI arm of Woolworths Group, and doctor targeting for launch brands at MSD.</p>
       <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
       <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
-        <ul class="dets" id="contact">
-          <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
-          <li><span>GitHub</span><a href="https://github.com/velloregorilla" target="_blank" rel="noopener">github.com/velloregorilla</a></li>
-          <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" data-resume>View it here (1 page)</a></li>
-        </ul>
     </div>
   </div>
 </section>
