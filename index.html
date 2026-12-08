@@ -955,8 +955,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const WIRES=[["top","r","howsec","l","how I work"],["top","b","cases","t","what I've built"],["howsec","b","work","t","the habits, with numbers"],
                ["cases","r","research","l","before product"],["work","r","isb","l","now"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
-  const NOTES=[["top",-1570,30,-3,"<b>Start here.</b>This page is a board. Drag to wander, or use the buttons below to jump."],
-               ["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
+  const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
                ["about",-190,-30,-3,"Email is the fastest way to reach me."]];
   const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
@@ -968,7 +967,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
       f.lab.style.left=f.x+"px";f.lab.style.top=f.y+"px"});
     const W=Math.max(...F.map(f=>f.x+f.w));
     if(tick){tick.style.left="0px";tick.style.top="-230px";tick.style.width=W+"px"}
-    BB={x:-340,y:-90,w:W+380,h:Math.max(...F.map(f=>f.y+f.h))+320};
+    BB={x:-70,y:-140,w:W+140,h:Math.max(...F.map(f=>f.y+f.h))+210};
     const pt=(f,side)=>side=="r"?[f.x+f.w+14,f.y+Math.min(260,f.h/2)]:side=="l"?[f.x-8,f.y+Math.min(260,f.h/2)]:side=="b"?[f.x+f.w*.55,f.y+f.h+14]:[f.x+f.w*.55,f.y-20];
     Object.assign(sheet.style,{left:BB.x+"px",top:BB.y+"px",width:BB.w+"px",height:BB.h+"px"});
     let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const p=pt(a,w[1]),q=pt(b,w[3]);
@@ -988,7 +987,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const apply=()=>{raf=0;world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;world.style.setProperty("--s",cam.s);
         zl.textContent=Math.round(cam.s*100)+"%";board.classList.toggle("far",cam.s<.35);drawMini();markCurrent()};
   const minS=()=>{const t=top0();return Math.min((W()-140)/BB.w,(H()-t-130)/BB.h)};
-  const bound=(x,y,s)=>{const t=top0(),m=40,mb=110,bw=BB.w*s,bh=BB.h*s;
+  const bound=(x,y,s)=>{const t=top0(),m=24,mb=100,bw=BB.w*s,bh=BB.h*s;
     x=bw+2*m<=W()?(W()-bw)/2-BB.x*s:Math.min(m-BB.x*s,Math.max(W()-m-(BB.x+BB.w)*s,x));
     y=bh+m+mb<=H()-t?t+(H()-t-mb-bh+m)/2-BB.y*s:Math.min(t+m-BB.y*s,Math.max(H()-mb-(BB.y+BB.h)*s,y));return[x,y]};
   const set=(x,y,s)=>{s=Math.max(minS(),Math.min(1.6,s));[x,y]=bound(x,y,s);cam.x=x;cam.y=y;cam.s=s;if(!raf)raf=requestAnimationFrame(apply)};
