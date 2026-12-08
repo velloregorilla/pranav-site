@@ -478,10 +478,7 @@ section h2{position:relative;padding-bottom:22px}
 .contact .btn::before{background:#3a3a3a}.contact .btn::after{background:#000}
 .contact p{font-weight:700;max-width:46ch;margin-top:12px}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1.5px solid var(--line)}
-.hello{display:grid;gap:12px;margin-top:18px;padding:22px 24px;background:var(--neo);border:1.5px solid #0d0d0d}
-.hello h3{font-size:28px}
-.hello p{font-weight:700}
-.hello .dets{margin-top:4px}
+.about .dets{border-top:1.5px solid color-mix(in srgb,var(--line) 35%,transparent);padding-top:14px;gap:6px}
 .dets{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .dets li{display:flex;gap:14px;align-items:baseline;font-size:16px}
 .dets span{font-size:13px;font-weight:800;color:var(--muted);min-width:5.5em}
@@ -494,17 +491,14 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
       <h2 id="ab">About</h2>
       <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at an analytics consultancy, the data-quality product at the data and AI arm of Australia's largest retailer, and doctor targeting for launch brands at a Fortune 500 pharma company.</p>
       <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
-      <div class="hello" id="contact">
-        <h3>Say hello</h3>
-        <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
-        <ul class="dets">
+      <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
+        <ul class="dets" id="contact">
           <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
           <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
           <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
           <li><span>GitHub</span><a href="https://github.com/velloregorilla" target="_blank" rel="noopener">github.com/velloregorilla</a></li>
           <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" data-resume>View it here (1 page)</a></li>
         </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -997,7 +991,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
              ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
-             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About","say hello",2,940]];
+             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About me","",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
