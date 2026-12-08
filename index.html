@@ -459,10 +459,23 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 .dets a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
 <style>
-.talk .wrap{max-width:980px}
-.chat{border:1.5px solid #0d0d0d;background:#fff;box-shadow:8px 8px 0 #0d0d0d;display:grid}
-.chatlog{height:420px;overflow-y:auto;padding:22px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
-.msg{width:fit-content;max-width:78%;padding:12px 16px;font-size:15px;line-height:1.55}
+.talkw{position:fixed;right:20px;bottom:20px;z-index:8;display:grid;justify-items:end;gap:14px}
+.talk-fab{width:60px;height:60px;border-radius:50%;border:1.5px solid #0d0d0d;background:var(--neo);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:4px 4px 0 #0d0d0d;transition:transform .15s,box-shadow .15s}
+.talk-fab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0d0d0d}
+.talk-fab:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0d0d0d}
+.talk-fab svg{width:26px;height:26px}
+.talk-fab .ic-x{display:none}.talkw.is-open .talk-fab .ic-x{display:block}.talkw.is-open .talk-fab .ic-c{display:none}
+.talk-fab:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
+.talk-panel{width:min(380px,calc(100vw - 40px));background:#fff;border:1.5px solid #0d0d0d;box-shadow:8px 8px 0 #0d0d0d;display:grid;transform-origin:bottom right;animation:pop-in .22s cubic-bezier(.2,.8,.2,1)}
+.talk-panel[hidden]{display:none}
+@keyframes pop-in{from{opacity:0;transform:scale(.6) translateY(20px)}to{opacity:1;transform:none}}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1.5px solid #0d0d0d;background:var(--neo)}
+.tp-head b{font:800 17px/1.1 "Playfair Display",Georgia,serif}
+.tp-head small{display:block;font:700 11px/1.3 Manrope,sans-serif;color:#0d0d0d;opacity:.75;margin-top:2px}
+.tp-x{border:0;background:none;font:800 20px/1 Manrope,sans-serif;cursor:pointer;color:#0d0d0d;padding:4px 6px}
+.chips[hidden]{display:none}
+.chatlog{height:min(380px,calc(100vh - 300px));overflow-y:auto;padding:14px;display:grid;gap:14px;align-content:start;overscroll-behavior:contain}
+.msg{width:fit-content;max-width:88%;padding:10px 12px;font-size:14px;line-height:1.5}
 .msg p+p{margin-top:6px}
 .msg.you{justify-self:end;background:#0d0d0d;color:#fff}
 .msg.pb{justify-self:start;background:var(--soft);border:1.5px solid #0d0d0d}
@@ -474,28 +487,16 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 .src-btn{font:800 13px/1 Manrope,sans-serif;padding:8px 12px;background:var(--neo);color:#0d0d0d;border:1.5px solid #0d0d0d;text-decoration:none;cursor:pointer}
 .src-btn:hover{box-shadow:3px 3px 0 #0d0d0d;transform:translate(-1px,-1px)}
 .rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
-.chip{font:700 13px/1.2 Manrope,sans-serif;padding:8px 12px;border:1.5px solid #0d0d0d;background:#fff;color:#0d0d0d;cursor:pointer;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{font:700 12px/1.2 Manrope,sans-serif;padding:7px 10px;border:1.5px solid #0d0d0d;background:#fff;color:#0d0d0d;cursor:pointer;text-align:left}
 .chip:hover{background:var(--neo)}
-.ask{display:flex;gap:10px;padding:14px 22px 22px;border-top:1.5px solid color-mix(in srgb,var(--line) 25%,transparent)}
-.ask input{flex:1;min-width:0;font:500 16px Manrope,sans-serif;padding:12px 14px;border:1.5px solid #0d0d0d;background:var(--bg);color:var(--ink)}
+.ask{display:flex;gap:8px;padding:10px 14px 12px;border-top:1.5px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.ask input{flex:1;min-width:0;font:500 16px Manrope,sans-serif;padding:10px 12px;border:1.5px solid #0d0d0d;background:var(--bg);color:var(--ink)}
 .ask input:focus-visible,.chip:focus-visible,.src-btn:focus-visible{outline:3px solid #0d0d0d;outline-offset:2px}
-.ask .btn{margin:0 6px 6px 0}
-.talk .note-s{font-size:13px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){.chatlog{height:380px;padding:14px}.msg{max-width:92%}.chips{padding:0 14px 12px}.ask{padding:12px 14px 16px}}
+.ask .btn{margin:0 6px 6px 0;min-height:42px;padding:0 14px}
+.talk-panel .note-s{font-size:11px;color:var(--muted);padding:0 14px 12px}
+@media(max-width:600px){.talkw{right:14px;bottom:14px}.chatlog{height:max(200px,calc(100dvh - 470px))}}
 </style>
-<section class="band talk" id="talk" aria-labelledby="tk">
-  <div class="wrap">
-    <div class="head rv"><h2 id="tk">Talk to me</h2><p class="lede">Ask about my work, my cases or my background.</p></div>
-    <div class="chat">
-      <div class="chatlog" id="chatlog" aria-live="polite"></div>
-      <div class="chips" id="chips"></div>
-      <form class="ask" id="askf"><input id="askq" type="text" autocomplete="off" placeholder="What AI products have you built?" aria-label="Your question"><button class="btn go pop" type="submit">Ask</button></form>
-    </div>
-    <p class="note-s">Answers are picked by search from my own notes and case decks. Nothing is written by an AI.</p>
-  </div>
-</section>
-
 <section class="band about" id="about" aria-labelledby="ab">
   <div class="wrap">
     <div class="side">
@@ -949,8 +950,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tools .sep{width:1.5px;height:24px;background:#0d0d0d;opacity:.25;margin:0 4px}
 .tools .jump{font-weight:700}
 .tools .jump[aria-current=true]{background:var(--neo)}
-.board-on .mini{display:block;position:fixed;right:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;cursor:pointer}
-.board-on .hint{display:block;position:fixed;left:20px;bottom:24px;z-index:6;font:700 13px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #0d0d0d;padding:10px 12px;max-width:230px;transition:opacity .5s}
+.board-on .mini{display:block;position:fixed;left:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;cursor:pointer}
+.board-on .hint{display:block;position:fixed;left:20px;bottom:200px;z-index:6;font:700 13px/1.4 Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #0d0d0d;padding:10px 12px;max-width:230px;transition:opacity .5s}
 .board-on #board.far .wl,.board-on #board.far .flabel span{display:none}
 .hint.gone{opacity:0;pointer-events:none}
 .hint kbd{font:800 12px Manrope,sans-serif;border:1.5px solid #0d0d0d;padding:0 4px;background:var(--soft)}
@@ -969,7 +970,6 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" class="jump" data-go="research">Research</button>
   <button type="button" class="jump" data-go="isb">ISB</button>
   <button type="button" class="jump" data-go="off">Off the clock</button>
-  <button type="button" class="jump" data-go="talk">Talk to me</button>
   <button type="button" class="jump" data-go="about">About me</button>
 </div>
 <canvas class="mini" id="mini" width="220" height="140" aria-label="Minimap. Click to move there." role="img"></canvas>
@@ -982,7 +982,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const vbtn=document.getElementById("viewbtn"),zl=document.getElementById("zlvl"),mini=document.getElementById("mini"),hint=document.getElementById("hint");
   let pref=null;try{pref=localStorage.getItem("pb-view")}catch(e){}
   // id, label, note, column, width
-  const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],["talk","Talk to me","",0,1280],
+  const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
              ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
              ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About me","",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
@@ -1125,6 +1125,19 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 }
 </script>
 
+<div class="talkw" id="talkw">
+  <div class="talk-panel" id="talkpanel" role="dialog" aria-label="Talk to me" hidden>
+    <div class="tp-head"><div><b>Talk to me</b><small>Answers from my notes and case decks</small></div><button class="tp-x" id="talkx" type="button" aria-label="Close chat">×</button></div>
+    <div class="chatlog" id="chatlog" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="askf"><input id="askq" type="text" autocomplete="off" placeholder="Ask me anything" aria-label="Your question"><button class="btn go pop" type="submit">Ask</button></form>
+    <p class="note-s">Picked by search from my own material. Nothing is written by an AI.</p>
+  </div>
+  <button class="talk-fab" id="talkfab" type="button" aria-expanded="false" aria-controls="talkpanel" aria-label="Talk to me">
+    <svg class="ic-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+    <svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
 <script src="kb.js"></script>
 <script src="talk.js"></script>
 </body>

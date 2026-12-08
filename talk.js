@@ -43,7 +43,7 @@
       const b=linkBtn({href:"mailto:pranavnb@gmail.com",label:"Email me"});box.appendChild(el("div","src")).appendChild(b);return box}
     const d=top.d,src=el("div","src");
     if(d.kind==="qa"){box.appendChild(el("p",null,d.e.a));src.appendChild(el("span","from","From my notes"))}
-    else{const e=d.e;box.appendChild(el("p","slide-t",e.title));const body=e.text.replace(e.title,"").replace(/\b(?:[A-Z0-9&,.’'\-]{2,}\s+){1,}[A-Z0-9&,.’'\-]{2,}\b/g," ").replace(/^\s*\d+\.\s*/,"").replace(/\s+/g," ").trim();
+    else{const e=d.e;box.appendChild(el("p","slide-t",e.title));const body=e.text.replace(e.title,"").replace(/\b(?:[A-Z0-9&,.’'\-]{2,}\s+){1,}[A-Z0-9&,.’'\-]{2,}\b/g," ").replace(/^\s*\d+\.\s*/,"").replace(/\(\s*\)/g,"").replace(/\s+([,.:;])/g,"$1").replace(/\s+/g," ").replace(/^[^A-Za-z0-9₹~≥]+/,"").trim();
       if(body)box.appendChild(el("p","slide-x",body.length>260?body.slice(0,260).replace(/\s\S*$/,"")+"…":body));
       src.appendChild(el("span","from",e.name+", slide "+e.slide))}
     const b=linkBtn(d.kind==="qa"?d.e.link:{deck:d.e.deck,slide:d.e.slide,label:"Open slide "+d.e.slide});if(b)src.appendChild(b);box.appendChild(src);
@@ -51,11 +51,16 @@
     const rel=r.slice(1).filter(x=>x.d.kind==="qa"&&x.s>2.5&&x.d!==d).slice(0,2);
     if(rel.length){const c=el("div","rel");rel.forEach(x=>{const k=el("button","chip",x.d.e.q[0]);k.type="button";k.addEventListener("click",()=>ask(x.d.e.q[0]));c.appendChild(k)});box.appendChild(c)}
     return box};
-  const ask=q=>{q=q.trim();if(!q)return;say(el("p",null,q),"you");const typing=say(el("p","dots","…"),"pb");
+  const ask=q=>{q=q.trim();if(!q)return;chipsEl.hidden=true;say(el("p",null,q),"you");const typing=say(el("p","dots","…"),"pb");
     setTimeout(()=>{typing.remove();say(answer(q),"pb")},matchMedia("(prefers-reduced-motion: reduce)").matches?0:350)};
   form.addEventListener("submit",e=>{e.preventDefault();ask(input.value);input.value=""});
   ["Why product management?","What AI products have you built?","Tell me about the Paytm case","What roles are you looking for?"].forEach(q=>{
     const k=el("button","chip",q);k.type="button";k.addEventListener("click",()=>ask(q));chipsEl.appendChild(k)});
   const hi=el("div");hi.appendChild(el("p",null,"Hi, I'm Pranav. Ask me about my work, my case decks or why I'm moving into product. I answer from my own notes and slides."));say(hi,"pb");
-  window.__talk={search,answer};
+  const wrap=document.getElementById("talkw"),fab=document.getElementById("talkfab"),panel=document.getElementById("talkpanel"),xb=document.getElementById("talkx");
+  const setOpen=o=>{wrap.classList.toggle("is-open",o);panel.hidden=!o;fab.setAttribute("aria-expanded",String(o));fab.setAttribute("aria-label",o?"Close chat":"Talk to me");if(o){scrollEnd();input.focus({preventScroll:true})}else fab.focus({preventScroll:true})};
+  fab.addEventListener("click",()=>setOpen(panel.hidden));xb.addEventListener("click",()=>setOpen(false));
+  panel.addEventListener("keydown",e=>{if(e.key==="Escape"){e.stopPropagation();setOpen(false)}});
+  ["wheel","pointerdown"].forEach(t=>wrap.addEventListener(t,e=>e.stopPropagation()));
+  window.__talk={search,answer,setOpen};
 })();
