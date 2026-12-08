@@ -26,7 +26,7 @@
    COLOUR night #0d0d0d / day #fff, ink, neo green #e5fe40 for the key figure and actions
    TYPE   Playfair Display 800 for display (stand-in for Cirka), Manrope for text (stand-in for Gilroy)
    LAYOUT laptop: headline across, intro left + track card right; phone: headline, card, intro */
-:root{color-scheme:light;--bg:#fbf8f2;--ink:#0d0d0d;--muted:#5a554c;--card:#ffffff;--line:#0d0d0d;--edgeR:#0d0d0d;--edgeB:#3a3a3a;--neo:#e5fe40;--neoR:#8fa017;--neoB:#b9cf22;--hi:#0d0d0d;--mark:#e5fe40;--soft:#f1e7d6}
+:root{color-scheme:light;--bg:#f9fbf8;--ink:#0d0d0d;--muted:#4f5a51;--card:#ffffff;--line:#0d0d0d;--edgeR:#0d0d0d;--edgeB:#3a3a3a;--neo:#e5fe40;--neoR:#8fa017;--neoB:#b9cf22;--hi:#0d0d0d;--mark:#e5fe40;--soft:#e7efe6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:120px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -274,11 +274,11 @@ section h2{position:relative;padding-bottom:22px}
 .vtabs button:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
 .arm .view{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px 28px;align-items:center}
 .arm .view[hidden]{display:none}
-.armfig{position:relative;height:400px;background:radial-gradient(ellipse at 55% 45%,#ffffff 0,#f6efe3 45%,#e9dcc6 100%);border:1.5px solid #0d0d0d;cursor:grab;touch-action:pan-y}
+.armfig{position:relative;height:400px;background:radial-gradient(ellipse at 55% 45%,#ffffff 0,#eef4ed 45%,#d9e5d8 100%);border:1.5px solid #0d0d0d;cursor:grab;touch-action:pan-y}
 .armfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .armfig:active{cursor:grabbing}
 .steps3d{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.steps3d li{display:block;padding:10px 12px;border-left:6px solid #d8cfbf;font-size:14px;color:var(--muted);transition:border-color .3s,background .3s,color .3s}
+.steps3d li{display:block;padding:10px 12px;border-left:6px solid #c8d6c7;font-size:14px;color:var(--muted);transition:border-color .3s,background .3s,color .3s}
 .steps3d li.on{border-left-color:var(--neo);background:#fff;color:var(--ink)}
 .steps3d b{color:var(--ink)}
 .arm figcaption{font-size:13px;color:var(--muted)}
@@ -322,7 +322,7 @@ section h2{position:relative;padding-bottom:22px}
 
 <style>
 .isb .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
-.me{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e9e4d8}
+.me{margin:0;aspect-ratio:4/5;overflow:hidden;background:#e1e9e0}
 .me img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .me:hover{transform:translate(-4px,-4px);--d:10px}
 .isb .txt2{display:grid;gap:18px}
@@ -872,7 +872,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .flabel,.wires,.wl,.note,.tools,.mini,.hint{display:none}
 .board-on body{height:100vh;overflow:hidden}
 .board-on .nav{position:fixed;left:0;right:0;top:0;border-bottom-color:#0d0d0d;background:var(--bg)}
-.board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background:#e2d6c0;touch-action:none;overscroll-behavior:none}
+.board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background:#cfdccf;touch-action:none;overscroll-behavior:none}
 .sheet{display:none}.board-on .sheet{display:block;position:absolute;background-color:var(--soft);background-image:radial-gradient(circle,rgba(13,13,13,.24) 2px,transparent 2.6px);background-size:36px 36px;border:3px solid #0d0d0d;box-shadow:16px 16px 0 #0d0d0d}
 .board-on #board.grabbing,.board-on #board.grabbing *{cursor:grabbing!important;user-select:none}
 .board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -1017,8 +1017,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const mctx=mini.getContext("2d");
   const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
     if(mini.width!==MW*dpr||mini.height!==MH*dpr){mini.width=MW*dpr;mini.height=MH*dpr;mini.style.width=MW+"px";mini.style.height=MH+"px"}
-    const k=MW/BB.w;mctx.setTransform(dpr,0,0,dpr,0,0);mctx.fillStyle="#f1e7d6";mctx.fillRect(0,0,MW,MH);
-    F.forEach(f=>{mctx.fillStyle="#fbf8f2";mctx.strokeStyle="#0d0d0d";mctx.lineWidth=1;const r=[(f.x-BB.x)*k,(f.y-BB.y)*k,f.w*k,f.h*k];mctx.fillRect(...r);mctx.strokeRect(...r)});
+    const k=MW/BB.w;mctx.setTransform(dpr,0,0,dpr,0,0);mctx.fillStyle="#e7efe6";mctx.fillRect(0,0,MW,MH);
+    F.forEach(f=>{mctx.fillStyle="#f9fbf8";mctx.strokeStyle="#0d0d0d";mctx.lineWidth=1;const r=[(f.x-BB.x)*k,(f.y-BB.y)*k,f.w*k,f.h*k];mctx.fillRect(...r);mctx.strokeRect(...r)});
     const vx=(-cam.x/cam.s-BB.x)*k,vy=((top0()-cam.y)/cam.s-BB.y)*k,vw=W()/cam.s*k,vh=(H()-top0())/cam.s*k;
     mctx.fillStyle="rgba(229,254,64,.45)";mctx.fillRect(vx,vy,vw,vh);mctx.lineWidth=2;mctx.strokeRect(vx,vy,vw,vh)};
   let mdrag=false;
