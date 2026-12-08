@@ -988,7 +988,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   // arrows follow the toolbar order: Start, How I work, Work, Cases, Research, ISB, Off the clock, About me
   const WIRES=[["top","r","howsec","l","how I work"],["howsec","b","work","t","the work"],["work","l","cases","r","the cases"],
-               ["cases","r","research","l","before product",{a:.85,b:.25,k:70}],["research","r","isb","l","now",{a:.2,b:.35,k:45}],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
+               ["cases","r","research","l","before product",{a:.85,b:.25,k:70}],["research","r","isb","l","now",{a:.2,b:.45,k:50,kq:110}],["isb","b","off","t","off the clock"],["off","b","about","t","say hello"]];
   const wl=WIRES.map(w=>{const d=document.createElement("div");d.className="wl";d.setAttribute("aria-hidden","true");d.textContent=w[4];world.appendChild(d);return d});
   const NOTES=[["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
@@ -1008,9 +1008,9 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const o=w[5]||{},p=pt(a,w[1],o.a),q=pt(b,w[3],o.b);
       if(w[1]=="b"&&w[3]=="t"||w[1]=="t"&&w[3]=="b")q[0]=p[0];
       const k=o.k!=null?o.k:Math.max(60,Math.hypot(q[0]-p[0],q[1]-p[1])*.45),dir=s=>s=="r"?[1,0]:s=="l"?[-1,0]:s=="b"?[0,1]:[0,-1],u=dir(w[1]),v=dir(w[3]);
-      const c1=[p[0]+u[0]*k,p[1]+u[1]*k],c2=[q[0]+v[0]*k,q[1]+v[1]*k];
+      const k2=o.kq!=null?o.kq:k,c1=[p[0]+u[0]*k,p[1]+u[1]*k],c2=[q[0]+v[0]*k2,q[1]+v[1]*k2];
       d+=`<path d="M${p} C${c1} ${c2} ${q}"/>`;
-      const ang=Math.atan2(q[1]-c2[1],q[0]-c2[0]),h=16;d+=`<path class="head" d="M${q[0]-h*Math.cos(ang-.5)},${q[1]-h*Math.sin(ang-.5)} L${q} L${q[0]-h*Math.cos(ang+.5)},${q[1]-h*Math.sin(ang+.5)}"/>`;
+      const bz=(t,i)=>(1-t)**3*p[i]+3*(1-t)**2*t*c1[i]+3*(1-t)*t*t*c2[i]+t**3*q[i],ang=Math.atan2(q[1]-bz(.94,1),q[0]-bz(.94,0)),h=16;d+=`<path class="head" d="M${q[0]-h*Math.cos(ang-.5)},${q[1]-h*Math.sin(ang-.5)} L${q} L${q[0]-h*Math.cos(ang+.5)},${q[1]-h*Math.sin(ang+.5)}"/>`;
       const m=t=>(1-t)**3*p[0]+3*(1-t)**2*t*c1[0]+3*(1-t)*t*t*c2[0]+t**3*q[0],n=t=>(1-t)**3*p[1]+3*(1-t)**2*t*c1[1]+3*(1-t)*t*t*c2[1]+t**3*q[1];
       wl[i].style.left=m(.5)+"px";wl[i].style.top=n(.5)+"px"});
     wires.innerHTML=d;
