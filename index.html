@@ -721,16 +721,16 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.z=-.08+g*.55;b1.rotation.z=g*.7});
     post.rotation.z=-close*.25;
     worm.rotation.x=close*26;wg.rotation.z=-close*2.2;
-    wrist.rotation.x=pro*.95;wgL.rotation.z=pro*.95;wgS.rotation.z=-pro*.95*2.7;
+    wrist.rotation.x=-pro*.95;wgL.rotation.z=-pro*.95;wgS.rotation.z=pro*.95*2.7;
     const ea=flex*1.25;fore.rotation.z=ea;gL.rotation.z=0;gS.rotation.z=-ea*2.1;pot.rotation.z=-ea;
     rig.rotation.z=-ea*.42;
     const ph=calm?-1:(t>1&&t<3.6)||(t>11&&t<12.8)?0:t>=3.6&&t<7.2?1:t>=7.2&&t<10.8?2:-1;
     if(ph!==prev){prev=ph;steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
     glow.forEach(([m,k])=>{const tgt=k===ph?.55:0;m.material.emissiveIntensity+=(tgt-m.material.emissiveIntensity)*.12});
     if(!drag&&now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.28)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=10,az=.38+yaw-pro*.18,el2=.32+pitch+pro*.12;
+    const R=10+flex*1.6,az=.38+yaw,el2=.32+pitch+pro*.1;
     cam.position.set(Math.sin(az)*Math.cos(el2)*R+1.5,Math.sin(el2)*R+.1,Math.cos(az)*Math.cos(el2)*R);
-    cam.lookAt(1.5,.15+flex*.35,0);
+    cam.lookAt(1.5-flex*.4,.15+flex*1.0,0);
     ren.render(scene,cam)};
   const now=()=>performance.now();
   tick();
