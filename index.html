@@ -310,27 +310,16 @@ p{margin:0}a{color:inherit}img{max-width:100%;display:block}
       <ul>
         <li><span class="yr">2024</span><div><b>A review of myoelectric prosthetic arm designs, 2011 to 2022</b><p>Co-author with Shripad Bhatlawande and Swati Shilaskar, from an AICTE internship where I interviewed suppliers and doctors to design 2 low-cost prosthetic arms. The paper reviews hand, wrist and elbow designs, then models 1-DOF and 13-DOF hands in SolidWorks.</p><a href="https://biomedpharmajournal.org/vol17no3/a-review-of-myoelectric-prosthetic-arm-designs-from-2011-to-2022/">Biomedical and Pharmacology Journal 17(3) · DOI 10.13005/bpj/2950</a></div>
           <figure class="arm">
-            <div class="vtabs" role="tablist" aria-label="3D views">
-              <button role="tab" aria-selected="true" data-view="finger">Finger mechanism</button>
-              <button role="tab" aria-selected="false" data-view="arm">Whole arm</button>
-            </div>
-            <div class="view" data-view="finger">
-              <div class="armfig" id="finger3d" role="img" aria-label="Close-up of one prosthetic finger: a brass input disc pulls a drive rod, a blue triangular rocker at the first joint and coupler links curl the middle and tip sections"></div>
-              <ol id="fingersteps" class="steps3d">
-                <li><b>Input.</b> The worm gear turns the brass disc, and its crank pin pulls the drive rod.</li>
-                <li><b>First joint.</b> The rod rotates the blue triangular link and the base section of the finger.</li>
-                <li><b>Middle and tip.</b> Coupler links carry the motion on, so the middle and tip sections curl in one movement. The worm holds the grip when the motor stops.</li>
+            <div class="view">
+              <div class="armfig" id="arm3d" role="img" aria-label="3D model of the prosthetic arm gripping, turning at the wrist and bending at the elbow, then a close-up of one finger's linkage curling the finger"></div>
+              <ol id="armsteps" class="steps3d">
+                <li><b>Grip.</b> A motor turns a worm and gear that close the fingers. The worm holds the grip when the motor stops.</li>
+                <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
+                <li><b>Elbow.</b> A small gear on the servo drives a quarter gear on the forearm, multiplying torque 2.1 times over a 110&deg; range.</li>
+                <li><b>Inside a finger.</b> The gear turns an input disc whose rod rotates a triangular link at the first joint. Coupler links carry that motion to the middle and tip, so the finger curls in one movement.</li>
               </ol>
             </div>
-            <div class="view" data-view="arm" hidden>
-              <div class="armfig" id="arm3d" role="img" aria-label="3D model of the prosthetic arm: socket, geared elbow, forearm, rotating wrist and a hand whose fingers close through a worm gear"></div>
-            <ol id="armsteps" class="steps3d">
-              <li><b>Grip.</b> A motor turns a worm, which turns a brass gear on the first finger link. A triangular link carries the motion to the next two sections.</li>
-              <li><b>Wrist.</b> A small driver gear on the motor turns a larger gear on the wrist, for pronation and supination.</li>
-              <li><b>Elbow.</b> A small gear on the servo drives a larger gear on the forearm, multiplying torque 2.1 times over a 110° range.</li>
-            </ol>
-            </div>
-            <figcaption>Rebuilt from my SolidWorks models, with the mechanisms described in the paper. Drag to turn either view.</figcaption>
+            <figcaption>Rebuilt from my SolidWorks models, with the mechanisms described in the paper. Drag to turn it.</figcaption>
           </figure></li>
       </ul>
     </div>
@@ -681,9 +670,13 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   let seen=true;new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);
   // parts assemble once on first view, then the mechanism loop runs
   const parts=[[upper,-1.2],[fore,0],[wrist,.7],[hand,1.2]];parts.forEach(([g])=>g.userData.x=g.position.x);
-  const L=14,clock=new T.Clock();let t=calm?3:0,intro=calm?1:0,prev=-2;
+  const L=14,TOT=24.6,clock=new T.Clock();let t=calm?3:0,intro=calm?1:0,prev=-2,G=0;const fp=new T.Vector3(),camA=new T.Vector3(),lookA=new T.Vector3();window.__seq={fade:0,fingerT:0};
   const tick=()=>{requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta());if(!seen)return;
-    if(intro<1){intro=Math.min(1,intro+dt/1.8)}else if(!calm)t=(t+dt)%L;
+    if(intro<1){intro=Math.min(1,intro+dt/1.8)}else if(!calm)G=(G+dt)%TOT;
+    t=calm?3:Math.min(G,13);const zoom=calm?0:ss(12.9,14.4,G)*(1-ss(23.8,24.3,G));
+    const fade=calm?0:ss(14.1,14.8,G)*(1-ss(23.8,24.6,G));
+    window.__seq.fade=fade;window.__seq.fingerT=Math.max(0,G-14.8);window.__seq.G=G;
+    el.style.opacity=1-fade;el.style.pointerEvents=fade>.5?"none":"auto";
     const ia=ss(0,1,intro);parts.forEach(([g,off])=>g.position.x=g.userData.x+off*(1-ia));
     const close=ss(1,3,t)*(1-ss(11,12.8,t));
     const roll=ss(3.6,5,t)*(1-ss(5.6,7,t));
@@ -693,13 +686,15 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     shaft.rotation.x=close*24;bg.rotation.z=-close*2.4;
     wrist.rotation.x=-roll*.6;wgL.rotation.z=-roll*.6;wgS.rotation.z=roll*.6*2.8;
     const ea=flex*.95;fore.rotation.z=ea;pinion.rotation.z=-ea*2.1;rig.rotation.z=-ea*.4;
-    const ph=calm||intro<1?-1:(t>1&&t<3.3)||(t>11&&t<12.9)?0:t>=3.3&&t<7.1?1:t>=7.1&&t<10.9?2:-1;
+    const ph=calm||intro<1?-1:fade>.5?3:(t>1&&t<3.3)||(t>11&&t<12.9)?0:t>=3.3&&t<7.1?1:t>=7.1&&t<10.9?2:-1;
     if(ph!==prev){prev=ph;steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
     glow.forEach(([m,kk])=>{const tg=kk===ph?.5:0;m.material.emissiveIntensity+=(tg-m.material.emissiveIntensity)*.12});
     if(!drag&&performance.now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.22)-yaw)*.03;pitch+=(0-pitch)*.03}
     const R=15.5+flex*3.5,az=.62+yaw,elv=.28+pitch+roll*.08,cx=.2-flex*.9,cy=.1+flex*1.5;
-    cam.position.set(cx+Math.sin(az)*Math.cos(elv)*R,cy+Math.sin(elv)*R,Math.cos(az)*Math.cos(elv)*R);cam.lookAt(cx,cy,0);
-    ren.render(scene,cam)};
+    camA.set(cx+Math.sin(az)*Math.cos(elv)*R,cy+Math.sin(elv)*R,Math.cos(az)*Math.cos(elv)*R);lookA.set(cx,cy,0);
+    if(zoom>0){fingers[0][1].getWorldPosition(fp);camA.lerp(fp.clone().add(new T.Vector3(.35,2.6,.5)),zoom);lookA.lerp(fp,zoom)}
+    cam.position.copy(camA);cam.lookAt(lookA);
+    if(fade<.999)ren.render(scene,cam)};
   tick();
   }
 }
@@ -707,7 +702,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 </script>
 <script>
 {
-  const box=document.getElementById("finger3d");
+  const box=document.getElementById("arm3d");
   if(box&&window.THREE){
   const T=THREE,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ren=new T.WebGLRenderer({antialias:true,alpha:true});
@@ -788,12 +783,12 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   el.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY,yaw,pitch];el.setPointerCapture(e.pointerId)});
   el.addEventListener("pointermove",e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.007;pitch=Math.max(-.5,Math.min(.6,drag[3]+(e.clientY-drag[1])*.005));last=performance.now()});
   const upF=()=>{drag=null};el.addEventListener("pointerup",upF);el.addEventListener("pointercancel",upF);
-  const steps=[...document.querySelectorAll("#fingersteps li")];
+  const steps=[];
   const ss=(a,b,t)=>{const u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*u*(u*(u*6-15)+10)};
-  let seen=true;new IntersectionObserver(es=>{seen=es[0].isIntersecting&&box.offsetParent!==null}).observe(box);
+  let seen=true;new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(box);const fel=ren.domElement;fel.style.opacity=0;
   const L=9,clock=new T.Clock();let t=calm?3.5:0,prev=-2;
-  const tick=()=>{requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta());if(!seen||!box.clientWidth)return;if(!calm)t=(t+dt)%L;
-    const c=ss(1,4,t)*(1-ss(5.5,8,t));                       // 0 open → 1 curled
+  const tick=()=>{requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta());if(!seen||!box.clientWidth)return;const sq=window.__seq||{fade:0,fingerT:0};fel.style.opacity=sq.fade;if(sq.fade<.001)return;t=calm?3.5:sq.fingerT;
+    const c=ss(1.6,4.2,t)*(1-ss(5.6,8.2,t));                       // 0 open → 1 curled
     disc.rotation.z=-c*1.35;
     prox.rotation.z=-.05-c*.42;mid.rotation.z=-.12-c*.55;dist.rotation.z=-.12-c*.5;
     rock.rotation.z=c*.5;rock2.rotation.z=c*.4;
@@ -803,17 +798,13 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(phase!==prev){prev=phase;steps.forEach((s,i)=>s.classList.toggle("on",i===phase))}
     glow.forEach(([m,k])=>{const tg=k===phase?.5:0;m.material.emissiveIntensity+=(tg-m.material.emissiveIntensity)*.12});
     if(!drag&&performance.now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.3)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=17+c*1.5,az=.3+yaw,elv=.14+pitch,cx=2.0,cy=-1.3-c*.9;
+    const R=(9.5+7.5*ss(0,1.8,t))+c*1.5,az=.3+yaw,elv=.14+pitch,cx=2.0+(1-ss(0,1.6,t))*.6,cy=-1.3-c*.9;
     cam.position.set(cx+Math.sin(az)*Math.cos(elv)*R,cy+Math.sin(elv)*R,Math.cos(az)*Math.cos(elv)*R);cam.lookAt(cx,cy,0);
     ren.render(scene,cam)};
   tick();
   }
 }
 
-{
-  const tabs=[...document.querySelectorAll(".vtabs button")],views=[...document.querySelectorAll(".arm .view")];
-  tabs.forEach(b=>b.addEventListener("click",()=>{tabs.forEach(x=>x.setAttribute("aria-selected",x===b));views.forEach(v=>v.hidden=v.dataset.view!==b.dataset.view);dispatchEvent(new Event("resize"))}));
-}
 </script>
 </body>
 </html>
