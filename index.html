@@ -600,6 +600,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     add(g,new T.CylinderGeometry(r*.12,r*.12,.12,10).rotateZ(Math.PI/2).translate(len+.07,0,0),alu);
     [-1,1].forEach(sd=>{add(g,new T.BoxGeometry(.02,.05,.025),copper,m=>m.position.set(-.012,sd*r*.45,0))});
     return g};
+  const triG0=()=>{const t=new T.Shape();t.moveTo(0,0);t.lineTo(.18,0);t.lineTo(.04,.1);t.lineTo(0,0);return new T.ExtrudeGeometry(t,{depth:.012,bevelEnabled:false})};
   // ---------- model ----------
   const rig=new T.Group();scene.add(rig);
   const upper=new T.Group();rig.add(upper);
@@ -615,22 +616,33 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   [[-.15,.05,.12,.12],[.1,-.08,.14,.08],[.18,.1,.06,.06],[-.05,-.12,.08,.05]].forEach(([x,z,w,d])=>add(pcb,new T.BoxGeometry(w,.03,d),chipM,m=>m.position.set(x,.025,z)));
   for(let i=0;i<8;i++)add(pcb,new T.BoxGeometry(.012,.04,.012),copper,m=>m.position.set(-.26+i*.03,.03,.17));
   // bicep servo with mounting ears, screws and output spline
-  const sv=new T.Group();sv.position.set(-.5,.28,.16);upper.add(sv);
+  const sv=new T.Group();sv.position.set(-.62,0,.17);upper.add(sv);
   add(sv,rbox(.42,.22,.24,.03),servoM);
   add(sv,new T.BoxGeometry(.6,.025,.24),servoM,m=>m.position.y=.07);
   add(sv,new T.BoxGeometry(.26,.12,.002),label,m=>m.position.set(-.03,0,.122));
   [[-.27,.08],[.27,.08],[-.27,-.08],[.27,-.08]].forEach(([x,z])=>screw(sv,x,.09,z,"y",.018));
-  add(sv,new T.CylinderGeometry(.05,.05,.12,18).rotateX(Math.PI/2),alu,m=>m.position.set(-.05,-.02,.18));
+  add(sv,new T.CylinderGeometry(.05,.05,.12,18).rotateX(Math.PI/2),alu,m=>m.position.set(.02,0,.18));
   wire(upper,[[-.72,.3,.12],[-.85,.27,.05],[-.95,.24,.02]],wireM[2]);wire(upper,[[-.72,.31,.15],[-.86,.29,.08],[-.96,.25,.06]],wireM[0]);wire(upper,[[-.72,.29,.18],[-.84,.25,.12],[-.96,.24,.1]],wireM[1]);
-  const gS=mark(add(upper,gear(.17,10,.09),brass,m=>m.position.set(-.55,.26,.42)),2);
+  const gS=mark(add(upper,gear(.22,10,.09),brass,m=>m.position.set(-.66,0,.58)),2);
+  add(upper,new T.CylinderGeometry(.05,.05,.2,16).rotateX(Math.PI/2),alu,m=>m.position.set(-.66,0,.46));
   // forearm
   const fore=new T.Group();rig.add(fore);
-  [-1,1].forEach(sd=>{add(fore,rbox(.62,.42,.06,.08),alu,m=>{m.position.set(.12,0,sd*.37)});[[-.08,.12],[.3,.12],[-.08,-.12],[.3,-.12]].forEach(([x,y])=>screw(fore,x,y,sd*.405,"z",.02))});
-  add(fore,new T.CylinderGeometry(.075,.075,.92,24),alu,m=>m.rotation.x=Math.PI/2);
+  const lev=new T.Shape();lev.moveTo(-.12,-.1);lev.lineTo(1.0,-.06);lev.lineTo(.86,0);lev.lineTo(1.0,.06);lev.lineTo(-.12,.1);lev.quadraticCurveTo(-.2,0,-.12,-.1);
+  const levG=new T.ExtrudeGeometry(lev,{depth:.05,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:2});levG.translate(0,0,-.025);
+  [-1,1].forEach(sd=>{add(fore,levG,dark,m=>{m.position.set(0,-.28,sd*.4);m.rotation.z=.12});screw(fore,0,-.28,sd*.44,"z",.03);screw(fore,.55,-.22,sd*.44,"z",.02)});
+  [[.62,.36],[.62,-.36]].forEach(([x,y])=>add(fore,rbox(.1,.08,.08,.015),dark,m=>m.position.set(x,y,.36)));
+  add(fore,new T.CylinderGeometry(.075,.075,1.2,24),alu,m=>m.rotation.x=Math.PI/2);
   [-1,1].forEach(sd=>add(fore,new T.CylinderGeometry(.11,.11,.04,24),dark,m=>{m.rotation.x=Math.PI/2;m.position.z=sd*.45}));
-  const gL=mark(add(fore,gear(.357,21,.09),alu,m=>m.position.set(0,0,.48)),2);
+  const sector=(r,pitch,a0,a1,th,tooth=.055)=>{const s=new T.Shape(),n=Math.round((a1-a0)/pitch),d=pitch/2,hub=r*.22;
+    s.moveTo(hub*Math.cos(a0),hub*Math.sin(a0));s.lineTo(r*Math.cos(a0),r*Math.sin(a0));
+    for(let i=0;i<n;i++){const a=a0+i*pitch+d;[[r,a-d*.55],[r+tooth,a-d*.28],[r+tooth,a+d*.28],[r,a+d*.55],[r,a+d]].forEach(([rr,aa])=>s.lineTo(rr*Math.cos(aa),rr*Math.sin(aa)))}
+    s.lineTo(hub*Math.cos(a1),hub*Math.sin(a1));s.absarc(0,0,hub,a1,a0,true);
+    const hc=new T.Path(),am=(a0+a1)/2;hc.absarc(Math.cos(am)*r*.6,Math.sin(am)*r*.6,r*.17,0,Math.PI*2,true);s.holes.push(hc);
+    const g=new T.ExtrudeGeometry(s,{depth:th,bevelEnabled:true,bevelThickness:.012,bevelSize:.01,bevelSegments:2,curveSegments:8});g.translate(0,0,-th/2);return g};
+  const gL=mark(add(fore,sector(.46,Math.PI*2/21,Math.PI*.47,Math.PI*1.1,.1),can,m=>m.position.set(0,0,.58)),2);
+  [0,1,2].forEach(i=>screw(fore,Math.cos(Math.PI*(.6+i*.17))*.18,Math.sin(Math.PI*(.6+i*.17))*.18,.64,"z",.018));
   // potentiometer on the driven elbow gear (reads the joint angle)
-  const pot=new T.Group();pot.position.set(0,0,.58);fore.add(pot);
+  const pot=new T.Group();pot.position.set(0,0,.68);fore.add(pot);
   add(pot,new T.CylinderGeometry(.09,.09,.07,24).rotateX(Math.PI/2),servoM);
   add(pot,new T.BoxGeometry(.035,.12,.02),alu,m=>m.position.set(0,.05,.05));
   [-1,0,1].forEach(i=>add(pot,new T.BoxGeometry(.015,.05,.015),copper,m=>m.position.set(i*.03,-.11,0)));
@@ -655,37 +667,39 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   for(let i=0;i<14;i++){const a=i/14*Math.PI*2;add(brg,new T.SphereGeometry(.026,10,8),can,m=>m.position.set(0,Math.cos(a)*.22,Math.sin(a)*.22))}
   const pts=[];for(let i=0;i<=200;i++){const t=i/200,a=t*Math.PI*2*6;pts.push(new T.Vector3(.08+t*.28,Math.cos(a)*.215,Math.sin(a)*.215))}
   add(wrist,new T.TubeGeometry(new T.CatmullRomCurve3(pts),400,.022,8,false),alu);
-  // hand
-  const hand=new T.Group();hand.position.x=.5;wrist.add(hand);
-  add(hand,rbox(1.0,.92,.12,.12),shell,m=>m.position.set(.5,0,0));
-  [[.1,.36],[.1,-.36],[.86,.36],[.86,-.36]].forEach(([x,y])=>screw(hand,x,y,.085,"z",.024));
-  // gripper motor + gearhead driving the worm
-  motor(hand,.32,.085,.08,0,.2);
-  add(hand,rbox(.1,.2,.2,.02),dark,m=>m.position.set(.47,0,.2));
-  [.56,.86].forEach(x=>{add(hand,rbox(.06,.16,.12,.015),alu,m=>m.position.set(x,0,.2));screw(hand,x,.06,.265,"z",.015)});
-  const worm=new T.Group();worm.position.set(.52,0,.2);hand.add(worm);
-  add(worm,new T.CylinderGeometry(.03,.03,.42,16).rotateZ(Math.PI/2).translate(.2,0,0),alu);
-  const wp=[];for(let i=0;i<=160;i++){const t=i/160,a=t*Math.PI*2*8;wp.push(new T.Vector3(.07+t*.24,Math.cos(a)*.055,Math.sin(a)*.055))}
-  mark(add(worm,new T.TubeGeometry(new T.CatmullRomCurve3(wp),320,.016,8,false),brass),0);
-  const wg=mark(add(hand,gear(.1,24,.05,.025),brass,m=>{m.rotation.x=Math.PI/2;m.position.set(.92,-.16,.2)}),0);
-  wire(hand,[[.04,.04,.2],[-.1,.08,.12],[-.3,.02,.02],[-.5,-.05,0]],wireM[0],.012);wire(hand,[[.04,-.04,.2],[-.1,-.06,.12],[-.3,-.04,.0],[-.5,-.08,0]],wireM[1],.012);
-  add(hand,rbox(.12,.86,.16,.04),dark,m=>m.position.set(.98,0,.02));
-  // fingers with triangular linkage plates
-  const tri=new T.Shape();tri.moveTo(0,0);tri.lineTo(.16,.0);tri.lineTo(.04,.1);tri.lineTo(0,0);
-  const triG=new T.ExtrudeGeometry(tri,{depth:.012,bevelEnabled:false});
-  const fingers=[],links=[];
-  [[.33,.93],[.11,1],[-.11,.97],[-.33,.86]].forEach(([y,s],i)=>{
-    const L=[.36*s,.3*s,.24*s],segs=[];let parent=hand,px=1.04;
-    L.forEach((len,j)=>{const g=new T.Group();g.position.set(j?L[j-1]:px,j?0:y,0);parent.add(g);
-      add(g,capsule(len+.04,.068-j*.006),j===2?rubber:shell,m=>m.position.x=-.02);
-      add(g,new T.CylinderGeometry(.03,.03,.16,14),alu);
-      [-1,1].forEach(sd=>add(g,new T.CylinderGeometry(.018,.018,.01,10),dark,m=>m.position.y=sd*.083));
-      if(j<2){[-1,1].forEach(sd=>{const tp=add(g,triG,alu,m=>{m.rotation.x=Math.PI/2;m.position.set(len*.35,sd*.075,.07)});links.push(tp)})}
-      segs.push(g);parent=g});
-    fingers.push(segs)});
-  const thumb=new T.Group();thumb.position.set(.42,-.5,-.02);thumb.rotation.z=-.55;hand.add(thumb);
-  const t1=new T.Group();thumb.add(t1);add(t1,capsule(.32,.075),shell,m=>m.position.x=-.02);add(t1,new T.CylinderGeometry(.032,.032,.17,14),alu);
-  const t2=new T.Group();t2.position.x=.3;t1.add(t2);add(t2,capsule(.26,.068),rubber,m=>m.position.x=-.02);add(t2,new T.CylinderGeometry(.03,.03,.15,14),alu);
+  // hand: square plate on two clips, strapped motor, shaft to the gear block, curved tube fingers
+  const hand=new T.Group();hand.position.x=.48;wrist.add(hand);
+  add(hand,rbox(1.2,1.06,.07,.04),shell,m=>m.position.set(.65,0,0));
+  [.24,-.24].forEach(y=>{add(hand,rbox(.12,.14,.16,.02),dark,m=>m.position.set(.05,y,.08));screw(hand,.05,y,.17,"z",.022)});
+  [[.14,.46],[.14,-.46],[1.16,.46],[1.16,-.46]].forEach(([x,y])=>screw(hand,x,y,.045,"z",.022));
+  add(hand,rbox(.5,.56,.3,.03),servoM,m=>m.position.set(.6,0,.2));
+  add(hand,new T.BoxGeometry(.1,.66,.36),dark,m=>m.position.set(.5,0,.2));
+  add(hand,new T.BoxGeometry(.2,.16,.002),label,m=>m.position.set(.72,0,.352));
+  wire(hand,[[.36,.18,.22],[.2,.25,.12],[.0,.2,.05],[-.3,.05,0]],wireM[0],.012);wire(hand,[[.36,.12,.22],[.2,.17,.12],[.0,.12,.05],[-.3,.0,0]],wireM[1],.012);
+  const worm=new T.Group();worm.position.set(.85,0,.2);hand.add(worm);
+  add(worm,new T.CylinderGeometry(.03,.03,.4,16).rotateZ(Math.PI/2).translate(.2,0,0),alu);
+  const wp=[];for(let i=0;i<=160;i++){const t=i/160,a=t*Math.PI*2*7;wp.push(new T.Vector3(.16+t*.2,Math.cos(a)*.05,Math.sin(a)*.05))}
+  mark(add(worm,new T.TubeGeometry(new T.CatmullRomCurve3(wp),320,.015,8,false),brass),0);
+  add(hand,rbox(.06,.14,.12,.015),alu,m=>m.position.set(.98,0,.2));
+  const blk=new T.Group();blk.position.set(1.3,0,.12);hand.add(blk);
+  add(blk,rbox(.2,.5,.2,.03),dark);
+  const wg=mark(add(blk,gear(.1,24,.05,.025),brass,m=>{m.rotation.x=Math.PI/2;m.position.set(-.04,-.14,.08)}),0);
+  [-1,1].forEach(sd=>add(blk,triG0(),alu,m=>{m.position.set(.04,sd*.18,.11)}));
+  const post=new T.Group();post.position.set(1.32,.5,.12);hand.add(post);
+  add(post,new T.CylinderGeometry(.03,.03,.24,12),alu,m=>m.position.y=.08);
+  add(post,capsule(.34,.06),rubber,m=>{m.position.set(-.02,.2,0)});
+  const fingers=[];
+  [[.27,1],[.09,1.02],[-.09,1],[-.27,.94]].forEach(([y,s],i)=>{
+    const base=new T.Group();base.position.set(1.42,y,.12);hand.add(base);
+    add(base,capsule(.26,.062),dark,m=>m.position.x=-.02);
+    add(base,new T.CylinderGeometry(.028,.028,.06,12).rotateX(Math.PI/2),alu,m=>m.position.z=.07);
+    const tipG=new T.Group();tipG.position.x=.24;base.add(tipG);
+    add(tipG,new T.SphereGeometry(.07,16,12),dark);
+    const arc=[];for(let k=0;k<=24;k++){const u=k/24,a=u*1.15;arc.push(new T.Vector3(Math.sin(a)*.55*s,(1-Math.cos(a))*.55*s,0))}
+    add(tipG,new T.TubeGeometry(new T.CatmullRomCurve3(arc),48,.068,16,false),shell);
+    const end=arc[arc.length-1];add(tipG,new T.SphereGeometry(.068,16,12),rubber,m=>m.position.copy(end));
+    add(tipG,new T.TorusGeometry(.07,.012,8,24),alu,m=>{m.rotation.y=Math.PI/2;m.position.copy(arc[6])});
+    fingers.push([base,tipG])});
   // ---------- view ----------
   const fit=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
   const ro=new ResizeObserver(fit);ro.observe(box);fit();
@@ -704,8 +718,8 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const close=ss(1,3.2,t)*(1-ss(11,12.6,t));
     const pro=ss(4,5.4,t)*(1-ss(5.8,7.1,t));
     const flex=ss(7.4,8.9,t)*(1-ss(9.3,10.6,t));
-    fingers.forEach((f,i)=>{const g=ss(0,1,close*1.25-i*.06);f[0].rotation.y=.12+g*.95;f[1].rotation.y=.1+g*1.05;f[2].rotation.y=.08+g*.8});
-    t1.rotation.y=.1+close*.55;t2.rotation.y=.1+close*.6;thumb.rotation.x=-close*.5;
+    fingers.forEach(([b0,b1],i)=>{const g=ss(0,1,close*1.25-i*.07);b0.rotation.z=-.08+g*.55;b1.rotation.z=g*.7});
+    post.rotation.z=-close*.25;
     worm.rotation.x=close*26;wg.rotation.z=-close*2.2;
     wrist.rotation.x=pro*1.45;wgL.rotation.z=pro*1.45;wgS.rotation.z=-pro*1.45*2.7;
     const ea=flex*1.25;fore.rotation.z=ea;gL.rotation.z=0;gS.rotation.z=-ea*2.1;pot.rotation.z=-ea;
@@ -714,9 +728,9 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(ph!==prev){prev=ph;steps.forEach((s,i)=>s.classList.toggle("on",i===ph))}
     glow.forEach(([m,k])=>{const tgt=k===ph?.55:0;m.material.emissiveIntensity+=(tgt-m.material.emissiveIntensity)*.12});
     if(!drag&&now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.28)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=9.4,az=.38+yaw,el2=.32+pitch;
-    cam.position.set(Math.sin(az)*Math.cos(el2)*R+1.2,Math.sin(el2)*R+.1,Math.cos(az)*Math.cos(el2)*R);
-    cam.lookAt(1.2,.15+flex*.35,0);
+    const R=10,az=.38+yaw,el2=.32+pitch;
+    cam.position.set(Math.sin(az)*Math.cos(el2)*R+1.5,Math.sin(el2)*R+.1,Math.cos(az)*Math.cos(el2)*R);
+    cam.lookAt(1.5,.15+flex*.35,0);
     ren.render(scene,cam)};
   const now=()=>performance.now();
   tick();
