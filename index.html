@@ -948,8 +948,6 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
              ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About me","",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
-  F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
-    b.addEventListener("click",()=>fly(view(f)));world.appendChild(b);f.lab=b});
   const tick=null;
   const NS="http://www.w3.org/2000/svg",wires=document.createElementNS(NS,"svg");wires.setAttribute("class","wires");wires.setAttribute("aria-hidden","true");world.prepend(wires);const sheet=document.createElement("div");sheet.className="sheet";sheet.setAttribute("aria-hidden","true");world.prepend(sheet);
   const WIRES=[["top","r","howsec","l","how I work"],["top","b","cases","t","what I've built"],["howsec","b","work","t","the habits, with numbers"],
@@ -963,11 +961,10 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   let BB={x:0,y:0,w:1,h:1};
   const layout=()=>{
     const cy=COLY.slice();
-    F.forEach(f=>{const s=f.el.style;s.left=COLX[f.col]+"px";s.top=cy[f.col]+"px";s.width=f.w+"px";f.x=COLX[f.col];f.y=cy[f.col];f.h=f.el.offsetHeight;cy[f.col]+=f.h+GAP;
-      f.lab.style.left=f.x+"px";f.lab.style.top=f.y+"px"});
+    F.forEach(f=>{const s=f.el.style;s.left=COLX[f.col]+"px";s.top=cy[f.col]+"px";s.width=f.w+"px";f.x=COLX[f.col];f.y=cy[f.col];f.h=f.el.offsetHeight;cy[f.col]+=f.h+GAP;});
     const W=Math.max(...F.map(f=>f.x+f.w));
     if(tick){tick.style.left="0px";tick.style.top="-230px";tick.style.width=W+"px"}
-    BB={x:-70,y:-140,w:W+140,h:Math.max(...F.map(f=>f.y+f.h))+210};
+    BB={x:-70,y:-70,w:W+140,h:Math.max(...F.map(f=>f.y+f.h))+140};
     const pt=(f,side)=>side=="r"?[f.x+f.w+14,f.y+Math.min(260,f.h/2)]:side=="l"?[f.x-8,f.y+Math.min(260,f.h/2)]:side=="b"?[f.x+f.w*.55,f.y+f.h+14]:[f.x+f.w*.55,f.y-20];
     Object.assign(sheet.style,{left:BB.x+"px",top:BB.y+"px",width:BB.w+"px",height:BB.h+"px"});
     let d="";WIRES.forEach((w,i)=>{const a=fr(w[0]),b=fr(w[2]);if(!a||!b)return;const p=pt(a,w[1]),q=pt(b,w[3]);
@@ -1004,7 +1001,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
       const c=[c0[0]+(c1[0]-c0[0])*e,c0[1]+(c1[1]-c0[1])*e];if(u>=1){set(to.x,to.y,to.s);return}set(cx-c[0]*s,cy-c[1]*s,s);anim=requestAnimationFrame(step)};
     anim=requestAnimationFrame(step)};
   let moved=false;const stop=()=>{moved=true;cancelAnimationFrame(anim);anim=0;cancelAnimationFrame(glide);glide=0};
-  const frameOf=el=>F.find(f=>f.el.contains(el)||f.lab===el);
+  const frameOf=el=>F.find(f=>f.el.contains(el));
   const goId=id=>{const el=document.getElementById(id);if(!el)return false;const f=frameOf(el);if(!f)return false;const v=view(f);
     if(el!==f.el){let oy=0,n=el;while(n&&n!==f.el){oy+=n.offsetTop;n=n.offsetParent}if(oy>200){v.s=Math.min(1,v.s);v.y=top0()+40-(f.y+oy)*v.s}}
     fly(v);lightUp(f);return true};
@@ -1040,7 +1037,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const g=()=>{vx*=.92;vy*=.92;if(Math.abs(vx)+Math.abs(vy)<.3){glide=0;return}set(cam.x+vx,cam.y+vy,cam.s);glide=requestAnimationFrame(g)};glide=requestAnimationFrame(g)};
   addEventListener("pointerup",end);addEventListener("pointercancel",end);
   board.addEventListener("click",e=>{if(!on())return;if(eatClick){e.preventDefault();e.stopPropagation();eatClick=false;return}
-    if(cam.s<.45){const f=frameOf(e.target);if(f&&!e.target.closest(".flabel")){e.preventDefault();e.stopPropagation();fly(view(f));lightUp(f)}}},true);
+    if(cam.s<.45){const f=frameOf(e.target);if(f){e.preventDefault();e.stopPropagation();fly(view(f));lightUp(f)}}},true);
   board.addEventListener("dblclick",e=>{if(!on()||e.target.closest(NOPAN))return;const f=frameOf(e.target);getSelection().removeAllRanges();
     if(f){fly(view(f));lightUp(f)}else zoomTo(cam.s*1.6,e.clientX,e.clientY)});
   board.addEventListener("wheel",e=>{if(!on())return;e.preventDefault();stop();seen();
