@@ -460,10 +460,10 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
 </style>
 <style>
 .talkw{position:fixed;right:20px;bottom:20px;z-index:8;display:grid;justify-items:end;gap:14px}
-.talk-fab{width:44px;height:44px;border-radius:50%;border:1.5px solid #0d0d0d;background:var(--neo);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 #0d0d0d;transition:transform .15s,box-shadow .15s}
+.talk-fab{width:60px;height:60px;border-radius:50%;border:1.5px solid #0d0d0d;background:var(--neo);color:#0d0d0d;display:grid;place-items:center;cursor:pointer;box-shadow:4px 4px 0 #0d0d0d;transition:transform .15s,box-shadow .15s}
 .talk-fab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0d0d0d}
 .talk-fab:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0d0d0d}
-.talk-fab svg{width:19px;height:19px}
+.talk-fab svg{width:26px;height:26px}
 .talk-fab .ic-x{display:none}.talkw.is-open .talk-fab .ic-x{display:block}.talkw.is-open .talk-fab .ic-c{display:none}
 .talk-fab:focus-visible{outline:3px solid #0d0d0d;outline-offset:3px}
 .talk-panel{width:min(380px,calc(100vw - 40px));background:#fff;border:1.5px solid #0d0d0d;box-shadow:8px 8px 0 #0d0d0d;display:grid;transform-origin:bottom right;animation:pop-in .22s cubic-bezier(.2,.8,.2,1)}
@@ -950,7 +950,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .tools .sep{width:1.5px;height:24px;background:#0d0d0d;opacity:.25;margin:0 4px}
 .tools .jump{font-weight:700}
 .tools .jump[aria-current=true]{background:var(--neo)}
-.board-on .mini{display:block;position:fixed;left:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:6px 6px 0 #0d0d0d;cursor:pointer}
+.board-on .mini{display:block;position:fixed;left:20px;bottom:20px;z-index:6;background:#fff;border:1.5px solid #0d0d0d;box-shadow:4px 4px 0 #0d0d0d;cursor:pointer}
 .board-on #board.far .wl,.board-on #board.far .flabel span{display:none}
 @media(max-width:1380px){.tools .jump{padding:0 9px}.board-on .mini,.tools .z{display:none}}
 </style>
@@ -1047,7 +1047,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
   // ---- minimap ----
   const mctx=mini.getContext("2d");
-  const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
+  const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(105/BB.w,92/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
     if(mini.width!==MW*dpr||mini.height!==MH*dpr){mini.width=MW*dpr;mini.height=MH*dpr;mini.style.width=MW+"px";mini.style.height=MH+"px"}
     const k=MW/BB.w;mctx.setTransform(dpr,0,0,dpr,0,0);mctx.fillStyle="#e7efe6";mctx.fillRect(0,0,MW,MH);
     F.forEach(f=>{mctx.fillStyle="#f9fbf8";mctx.strokeStyle="#0d0d0d";mctx.lineWidth=1;const r=[(f.x-BB.x)*k,(f.y-BB.y)*k,f.w*k,f.h*k];mctx.fillRect(...r);mctx.strokeRect(...r)});
