@@ -713,7 +713,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   scene.environment=new T.PMREMGenerator(ren).fromScene(env,.04).texture;
   const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(2,8,9);key.castShadow=true;Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});key.shadow.mapSize.set(2048,2048);scene.add(key);
   {const fl=new T.DirectionalLight(0xe8eeff,.35);fl.position.set(-6,2,5);scene.add(fl)}
-  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.13}));ground.rotation.x=-Math.PI/2;ground.position.y=-3.2;ground.receiveShadow=true;scene.add(ground);
+  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.13}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.4;ground.receiveShadow=true;scene.add(ground);
   const grey=new T.MeshStandardMaterial({color:0x6f747b,metalness:.25,roughness:.55});
   const navy=new T.MeshStandardMaterial({color:0x17255e,metalness:.35,roughness:.4});
   const steel=new T.MeshStandardMaterial({color:0xb7bcc3,metalness:.85,roughness:.3});
@@ -730,7 +730,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     s.bezierCurveTo(len*.7,h1-droop,len*.4,h0,0,h0);s.absarc(0,0,h0,Math.PI/2,Math.PI*1.5,false);
     holes.forEach(([x,y,r])=>hole(s,x,y,r));return ext(s,.42)};
   const pinG=(r=.07,l=.6)=>new T.CylinderGeometry(r,r,l,20).rotateX(Math.PI/2);
-  const root=new T.Group();scene.add(root);
+  const root=new T.Group();root.scale.y=-1;scene.add(root);
   // input: brass disc on the worm-gear axis with a crank pin
   const D=new T.Vector3(-2.75,-.4,0);
   const disc=new T.Group();disc.position.copy(D);root.add(disc);
@@ -797,7 +797,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     if(phase!==prev){prev=phase;steps.forEach((s,i)=>s.classList.toggle("on",i===phase))}
     glow.forEach(([m,k])=>{const tg=k===phase?.5:0;m.material.emissiveIntensity+=(tg-m.material.emissiveIntensity)*.12});
     if(!drag&&performance.now()-last>2200){yaw+=((Math.sin(t/L*Math.PI*2)*.3)-yaw)*.03;pitch+=(0-pitch)*.03}
-    const R=(9.5+7.5*ss(0,1.8,t))+c*1.5,az=.3+yaw,elv=.14+pitch,cx=2.0+(1-ss(0,1.6,t))*.6,cy=-1.3-c*.9;
+    const R=(9.5+7.5*ss(0,1.8,t))+c*1.5,az=.3+yaw,elv=.14+pitch,cx=2.0+(1-ss(0,1.6,t))*.6,cy=1.3+c*.9;
     cam.position.set(cx+Math.sin(az)*Math.cos(elv)*R,cy+Math.sin(elv)*R,Math.cos(az)*Math.cos(elv)*R);cam.lookAt(cx,cy,0);
     ren.render(scene,cam)};
   tick();
