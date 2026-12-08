@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var v=null;try{v=localStorage.getItem("pb-view")}catch(e){}if(v!=="list"&&matchMedia("(min-width:1100px) and (hover:hover) and (pointer:fine)").matches){var r=document.documentElement;r.classList.add("board-wait");setTimeout(function(){r.classList.remove("board-wait")},4000)}})()</script>
+<style>.board-wait body{visibility:hidden}</style>
 <title>Pranav Belgaonkar</title>
 <meta name="claude:search" content="A personal product management portfolio site with a hero, a career track record card, a scroll-pinned how-I-work story with a self-drawing path, three job case studies led by their headline metric, a research entry with a journal publication and interactive 3D models of a prosthetic finger mechanism and the whole arm, a grid of product cases and builds, recognition, about and contact. Styled in a NeoPOP look: warm white and beige ground, yellow-green accent, open sections with raised 3D-edged buttons and picture panels that lift on hover, a scrolling keyword ticker, numbers that count up, a looping product demo video, slide viewers for case decks, a year-at-school section, an off-the-clock section with illustrated hobby tiles, serif display type. Also known as a PM portfolio, personal website or resume site.">
 <meta name="description" content="Pranav Belgaonkar: product manager for data and AI products. ISB PGP 2027.">
@@ -480,14 +482,16 @@ section h2{position:relative;padding-bottom:22px}
 .contact .btn::before{background:#3a3a3a}.contact .btn::after{background:#000}
 .contact p{font-weight:700;max-width:46ch;margin-top:12px}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1.5px solid var(--line)}
-.reach{display:grid;gap:22px;justify-items:start}
+.hello{display:grid;gap:12px;margin-top:18px;padding:22px 24px;background:var(--neo);border:1.5px solid #0d0d0d}
+.hello h3{font-size:28px}
+.hello p{font-weight:700}
+.hello .dets{margin-top:4px}
 .dets{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .dets li{display:flex;gap:14px;align-items:baseline;font-size:16px}
 .dets span{font-size:13px;font-weight:800;color:var(--muted);min-width:5.5em}
 .dets a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
-<section class="aboutc" id="about" aria-labelledby="ab">
-<div class="band about">
+<section class="band about" id="about" aria-labelledby="ab">
   <div class="wrap">
     <div class="face pop lift rv" aria-hidden="true">PB</div>
     <div class="txt">
@@ -499,28 +503,19 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
         <li><span>Company-wide award, retail data and AI firm</span><span>3/145</span></li>
         <li><span>Client 5-Star award, analytics consultancy</span><span>5/200</span></li>
       </ul>
-    </div>
-  </div>
-</div>
-<div class="band contact" id="contact">
-  <div class="wrap">
-    <div><h2 id="ct">Let's talk about product roles.</h2><p>I'm looking for PM roles in data and AI products, starting 2027.</p></div>
-    <div class="reach">
-      <div class="acts">
-        <a class="btn go pop" href="mailto:pranavnb@gmail.com">Email me</a>
-        <a class="btn pop" href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn pop" href="Pranav_Belgaonkar_Resume.pdf" data-resume>Résumé</a>
-        <a class="btn pop" href="https://github.com/velloregorilla" target="_blank" rel="noopener">GitHub</a>
+      <div class="hello" id="contact">
+        <h3>Say hello</h3>
+        <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
+        <ul class="dets">
+          <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
+          <li><span>GitHub</span><a href="https://github.com/velloregorilla" target="_blank" rel="noopener">github.com/velloregorilla</a></li>
+          <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" data-resume>View it here (1 page)</a></li>
+        </ul>
       </div>
-      <ul class="dets">
-        <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
-        <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
-        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
-        <li><span>Résumé</span><a href="Pranav_Belgaonkar_Resume.pdf" download>Download PDF (1 page)</a></li>
-      </ul>
     </div>
   </div>
-</div>
 </section>
 <footer><div class="wrap">© 2026 Pranav Belgaonkar</div></footer>
 </div></main>
@@ -943,7 +938,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .board-on .frame{position:absolute;margin:0;background:var(--bg);border:1.5px solid #0d0d0d;box-shadow:10px 10px 0 #0d0d0d;cursor:auto;transition:box-shadow .25s}
 .board-on .frame.lit{box-shadow:10px 10px 0 #0d0d0d,0 0 0 calc(5px / var(--s,1)) var(--neo)}
-.board-on .aboutc.frame{padding:0;overflow:hidden}.board-on .aboutc>.band{padding:64px 56px}
+
 .board-on .frame.band,.board-on .frame .band{padding-inline:56px}
 .board-on .frame.band{padding-block:64px}
 .board-on .frame .wrap{max-width:none}
@@ -1010,7 +1005,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   // id, label, note, column, width
   const DEF=[["top","Start here","",0,1280],["cases","Product cases","5 items",0,1280],
              ["howsec","How I work","3 habits",1,1060],["work","Selected work","4 products",1,1060],["research","Research","3D model",1,1060],
-             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About and say hello","",2,940]];
+             ["isb","A year at ISB","PGP 2027",2,940],["off","Off the clock","",2,940],["about","About","say hello",2,940]];
   const COLX=[0,1440,2660],COLY=[0,190,120],GAP=200;
   const F=DEF.map(([id,label,sub,col,w])=>({id,label,sub,col,w,el:document.getElementById(id)})).filter(f=>f.el);
   F.forEach(f=>{const b=document.createElement("button");b.type="button";b.className="flabel";b.innerHTML="<i></i>"+f.label+(f.sub?" <span>· "+f.sub+"</span>":"");
@@ -1141,16 +1136,13 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     ro=new ResizeObserver(()=>{cancelAnimationFrame(lt);lt=requestAnimationFrame(layout)});F.forEach(f=>ro.observe(f.el));
     dispatchEvent(new Event("resize"));dispatchEvent(new Event("boardmode"));
     if(location.hash)history.replaceState(null,"",location.pathname+location.search);
-    let introDone=false;try{introDone=sessionStorage.getItem("pb-intro")==="1";sessionStorage.setItem("pb-intro","1")}catch(e){}
-    const v=view(F[0]);
-    if(first&&!calm&&!introDone){const o=overview();set(o.x,o.y,o.s);setTimeout(()=>{if(!drag&&!anim)fly(v,1500)},1100)}
-    else set(v.x,v.y,v.s)};
+    const v=view(F[0]);set(v.x,v.y,v.s);requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("board-wait")))};
   const leave=()=>{stop();ro&&ro.disconnect();root.classList.remove("board-on");vbtn.textContent="Board view";world.style.transform="";
     F.forEach(f=>{f.el.style.left=f.el.style.top=f.el.style.width="";f.el.classList.remove("lit")});if(tick)tick.style.left=tick.style.top=tick.style.width="";
     dispatchEvent(new Event("resize"));dispatchEvent(new Event("boardmode"))};
   F.forEach(f=>f.el.classList.add("frame"));
   vbtn.addEventListener("click",()=>{const go=!on();try{localStorage.setItem("pb-view",go?"board":"list")}catch(e){}go?enter(false):leave();if(!go)scrollTo(0,0)});
-  const sync=first=>{root.classList.toggle("can-board",able.matches);if(able.matches&&pref!=="list"){if(!on())enter(first)}else if(on())leave()};
+  const sync=first=>{root.classList.toggle("can-board",able.matches);if(!able.matches||pref==="list")root.classList.remove("board-wait");if(able.matches&&pref!=="list"){if(!on())enter(first)}else if(on())leave()};
   able.addEventListener("change",()=>sync(false));
   let rz=0;addEventListener("resize",()=>{if(!on())return;clearTimeout(rz);rz=setTimeout(()=>{set(cam.x,cam.y,cam.s)},60)});
   sync(true);document.fonts&&document.fonts.ready.then(()=>{if(!on())return;layout();if(!moved&&!anim){const v=view(F[0]);set(v.x,v.y,v.s)}});
