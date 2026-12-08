@@ -494,11 +494,27 @@ section h2{position:relative;padding-bottom:22px}
 .contact .btn::before{background:#3a3a3a}.contact .btn::after{background:#000}
 .contact p{font-weight:700;max-width:46ch;margin-top:12px}
 footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1.5px solid var(--line)}
+.reach{display:grid;gap:22px;justify-items:start}
+.dets{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dets li{display:flex;gap:14px;align-items:baseline;font-size:16px}
+.dets span{font-size:13px;font-weight:800;color:var(--muted);min-width:5.5em}
+.dets a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
 <section class="band contact" id="contact" aria-labelledby="ct">
   <div class="wrap">
     <div><h2 id="ct">Let's talk about product roles.</h2><p>I'm looking for PM roles in data and AI products, starting 2027.</p></div>
-    <div class="acts"><a class="btn pop" href="https://github.com/velloregorilla">GitHub</a></div>
+    <div class="reach">
+      <div class="acts">
+        <a class="btn go pop" href="mailto:pranavnb@gmail.com">Email me</a>
+        <a class="btn pop" href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn pop" href="https://github.com/velloregorilla" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <ul class="dets">
+        <li><span>Email</span><a href="mailto:pranavnb@gmail.com">pranavnb@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+917738304690">+91 77383 04690</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pranav-belgaonkar/" target="_blank" rel="noopener">linkedin.com/in/pranav-belgaonkar</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 <footer><div class="wrap">© 2026 Pranav Belgaonkar</div></footer>
@@ -910,6 +926,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .board-on #world{position:absolute;left:0;top:0;transform-origin:0 0}
 .board-on .frame{position:absolute;margin:0;background:var(--bg);border:1.5px solid #0d0d0d;box-shadow:10px 10px 0 #0d0d0d;cursor:auto;transition:box-shadow .25s}
 .board-on .frame.lit{box-shadow:10px 10px 0 #0d0d0d,0 0 0 calc(5px / var(--s,1)) var(--neo)}
+.board-on .frame.contact{background:var(--neo)}
 .board-on .frame.band,.board-on .frame .band{padding-inline:56px}
 .board-on .frame.band{padding-block:64px}
 .board-on .frame .wrap{max-width:none}
@@ -989,7 +1006,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const NOTES=[["top",-1570,30,-3,"<b>Start here.</b>This page is a board. Drag to wander, or use the buttons below to jump."],
                ["cases",-200,-30,-2.5,"Click any deck to flip through the slides."],
                ["research",-210,-34,2,"Drag the arm to turn it. The finger close-up plays after the arm."],
-               ["contact",-190,-30,-3,"GitHub is the fastest way to reach me for now."]];
+               ["contact",-190,-30,-3,"Email is the fastest way to reach me."]];
   const notes=NOTES.map(n=>{const d=document.createElement("div");d.className="note";d.style.setProperty("--r",n[3]+"deg");d.innerHTML=n[4];world.appendChild(d);return d});
   const fr=id=>F.find(f=>f.id===id);
   let BB={x:0,y:0,w:1,h:1};
@@ -1042,7 +1059,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const jumps=[...document.querySelectorAll(".tools .jump")];
   const markCurrent=()=>{const cx=(W()/2-cam.x)/cam.s,cy=(H()/2-cam.y)/cam.s;let best=null,bd=1e9;
     F.forEach(f=>{const dx=Math.max(f.x-cx,0,cx-f.x-f.w),dy=Math.max(f.y-cy,0,cy-f.y-f.h),d=dx+dy;if(d<bd){bd=d;best=f}});
-    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="contact"?"work":best.id==="about"?"isb":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
+    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="contact"?"off":best.id==="about"?"isb":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
   // ---- minimap ----
   const mctx=mini.getContext("2d");
   const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
