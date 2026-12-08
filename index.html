@@ -642,15 +642,15 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     pts[1][0]=r0*.75;pts[n-1][0]=r1*.75;return lathe(pts,28)};
   const fingers=[];
   [[.33,.9,.06],[.11,1.0,.02],[-.11,.96,-.02],[-.33,.8,-.06]].forEach(([y,s,fan],i)=>{
-    const L=[.62*s,.44*s,.33*s],R=[.1,.09,.08];const segs=[];
+    const L=[.5*s,.38*s,.22*s,.24*s],R=[.1,.092,.084,.076];const segs=[];
     let parent=hand;
     L.forEach((len,j)=>{const g=new T.Group();
       if(j===0){g.position.set(1.18,y,.16);g.rotation.z=fan}else g.position.x=L[j-1];
       parent.add(g);
       add(g,new T.SphereGeometry(R[j]*1.08,20,14),steel,null,false);
       add(g,new T.CylinderGeometry(.032,.032,R[j]*2.5,12),steel,null,false);
-      add(g,phal(len,R[j],R[j]*.9),j===2?dgrey:grey,null,true);
-      if(j===2)add(g,new T.SphereGeometry(R[j]*.86,16,12),black,m=>m.position.x=len,false);
+      add(g,phal(len,R[j],R[j]*.9),j===3?dgrey:grey,null,true);
+      if(j===3)add(g,new T.SphereGeometry(R[j]*.86,16,12),black,m=>m.position.x=len,false);
       segs.push(g);parent=g});
     fingers.push(segs)});
   // thumb on the top edge, opposing the fingers
@@ -680,7 +680,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
     const close=ss(1,3,t)*(1-ss(11,12.8,t));
     const roll=ss(3.6,5,t)*(1-ss(5.6,7,t));
     const flex=ss(7.3,8.8,t)*(1-ss(9.3,10.8,t));
-    fingers.forEach((f,i)=>{const g=ss(0,1,close*1.3-i*.07);f[0].rotation.y=.18+g*1.05;f[1].rotation.y=.22+g*1.25;f[2].rotation.y=.15+g*.9});
+    fingers.forEach((f,i)=>{const g=ss(0,1,close*1.3-i*.07);f[0].rotation.y=.15+g*.9;f[1].rotation.y=.18+g*1.0;f[2].rotation.y=.12+g*.6;f[3].rotation.y=.12+g*.6});
     th[0].rotation.y=.2+close*.5;th[1].rotation.y=.2+close*.7;thumb.rotation.z=.9-close*.35;
     shaft.rotation.x=close*24;bg.rotation.z=-close*2.4;
     wrist.rotation.x=-roll*.6;wgL.rotation.z=-roll*.6;wgS.rotation.z=roll*.6*2.8;
@@ -740,7 +740,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   add(disc,pinG(.06,.36),steel,m=>m.position.set(.42,.02,.14),false);
   add(root,pinG(.08,.7),steel,m=>m.position.copy(D),false);
   // phalanges (proximal → middle → distal), pivoting in turn
-  const L1=2.45,L2=2.35,L3=1.75;
+  const L1=2.45,L2=2.4,L3=1.25,L4=1.2;
   const prox=new T.Group();root.add(prox);
   add(prox,phal(L1,.58,.48,[[0,0,.13],[1.05,.02,.13],[L1,0,.11]]),grey);
   add(prox,pinG(.09,.62),steel,null,false);
@@ -748,8 +748,11 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   add(mid,phal(L2,.47,.34,[[L2,0,.09]]),grey,m=>m.position.z=-.02);
   add(mid,pinG(.08,.6),steel,null,false);
   const dist=new T.Group();dist.position.x=L2;mid.add(dist);
-  add(dist,phal(L3,.34,.2,[[0,0,.08],[1.1,-.2,.06]],.32),grey);
+  add(dist,phal(L3,.34,.29,[[0,0,.08],[L3,0,.07]]),grey,m=>m.position.z=.02);
   add(dist,pinG(.07,.56),steel,null,false);
+  const tipSec=new T.Group();tipSec.position.x=L3;dist.add(tipSec);
+  add(tipSec,phal(L4,.29,.17,[[0,0,.07],[.62,-.12,.05]],.34),grey,m=>m.position.z=-.01);
+  add(tipSec,pinG(.06,.52),steel,null,false);
   // blue triangular rocker at the first joint (pivots on the proximal pin)
   const rock=new T.Group();rock.position.x=L1;prox.add(rock);
   const rs=new T.Shape();[[ -.25,.45],[.38,.05],[-.1,-.5]].forEach(([x,y],i)=>i?rs.lineTo(x,y):rs.moveTo(x,y));rs.lineTo(-.25,.45);
@@ -765,7 +768,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const rC=new T.Object3D();rC.position.set(-.05,-.26,.3);rock2.add(rC);
   // anchor points on the bodies for the coupler rods
   const mA=new T.Object3D();mA.position.set(-.18,.22,.3);rock2.add(mA);
-  const dA=new T.Object3D();dA.position.set(1.1,-.2,.3);dist.add(dA);
+  const dA=new T.Object3D();dA.position.set(.62,-.12,.3);tipSec.add(dA);
   const pA=new T.Object3D();pA.position.set(.9,-.5,.3);prox.add(pA);
   // rods are redrawn between their two end points every frame, so the linkage stays connected
   const rodG=new T.CylinderGeometry(1,1,1,16);
@@ -789,7 +792,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const tick=()=>{requestAnimationFrame(tick);const dt=Math.min(.05,clock.getDelta());if(!seen||!box.clientWidth)return;const sq=window.__seq||{fade:0,fingerT:0};fel.style.opacity=sq.fade;if(sq.fade<.001)return;t=calm?3.5:sq.fingerT;
     const c=ss(1.6,4.2,t)*(1-ss(5.6,8.2,t));                       // 0 open → 1 curled
     disc.rotation.z=-c*1.35;
-    prox.rotation.z=-.05-c*.42;mid.rotation.z=-.12-c*.55;dist.rotation.z=-.12-c*.5;
+    prox.rotation.z=-.05-c*.38;mid.rotation.z=-.1-c*.45;dist.rotation.z=-.1-c*.4;tipSec.rotation.z=-.14-c*.42;
     rock.rotation.z=c*.5;rock2.rotation.z=c*.4;
     root.updateMatrixWorld(true);rods.forEach(([m,a,b])=>place(m,a,b));
     const ph=calm?-1:t<1||t>8?-1:c<.35?0:c<.7?1:2;
