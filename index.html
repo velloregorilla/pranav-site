@@ -67,7 +67,7 @@ section h2{position:relative;padding-bottom:22px}
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid transparent;transition:border-color .2s}
+.nav{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:1.5px solid transparent;transition:border-color .2s}
 .nav.down{border-bottom-color:color-mix(in srgb,var(--line) 40%,transparent)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .brand{font:800 17px/1 Manrope,sans-serif;text-decoration:none}
@@ -80,11 +80,7 @@ section h2{position:relative;padding-bottom:22px}
   <div class="wrap">
     <a class="brand" href="#top">Pranav Belgaonkar</a>
     <div class="links">
-      <a class="hide" href="#cases">Cases</a>
-      <a class="hide" href="#work">Work</a>
-      <a class="hide" href="#isb">ISB</a>
-      <a class="hide" href="#about">About</a>
-      <a class="hide" href="Pranav_Belgaonkar_Resume.pdf" data-resume>Résumé</a>
+      <a href="Pranav_Belgaonkar_Resume.pdf" data-resume>Résumé</a>
       <button class="vbtn" id="viewbtn" type="button">List view</button>
       <a class="btn go pop" href="#contact">Say hello</a>
     </div>
@@ -498,11 +494,6 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--muted);border-top:1
       <h2 id="ab">About</h2>
       <p>I studied Electronics with Honours in Data Science at VIT Pune, then spent 3 years and 10 months on data products: patient insights for 7 Fortune 500 pharma clients at an analytics consultancy, the data-quality product at the data and AI arm of Australia's largest retailer, and doctor targeting for launch brands at a Fortune 500 pharma company.</p>
       <p>In every role, the part I enjoyed most was deciding what to build and for whom. That is why I'm moving into product management. I'm now at ISB studying Information Systems and Strategy, and working on a project for a global tech company that monitors supply risk for AI hardware.</p>
-      <h3 style="font-size:24px;margin-top:10px">Awards at work</h3>
-      <ul class="awards">
-        <li><span>Company-wide award, retail data and AI firm</span><span>3/145</span></li>
-        <li><span>Client 5-Star award, analytics consultancy</span><span>5/200</span></li>
-      </ul>
       <div class="hello" id="contact">
         <h3>Say hello</h3>
         <p>I'm looking for PM roles in data and AI products, starting 2027.</p>
@@ -931,7 +922,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .vbtn:hover{background:var(--soft)}
 .flabel,.wires,.wl,.note,.tools,.mini,.hint{display:none}
 .board-on body{height:100vh;overflow:hidden}
-.board-on .nav{position:fixed;left:0;right:0;top:0;border-bottom-color:#0d0d0d;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.board-on .nav{position:fixed;left:0;right:0;top:0;border-bottom-color:#0d0d0d;background:var(--bg)}
 .board-on #board{position:fixed;inset:0;overflow:hidden;cursor:grab;background:#e2d6c0;touch-action:none;overscroll-behavior:none}
 .sheet{display:none}.board-on .sheet{display:block;position:absolute;background-color:var(--soft);background-image:radial-gradient(circle,rgba(13,13,13,.24) 2px,transparent 2.6px);background-size:36px 36px;border:3px solid #0d0d0d;box-shadow:16px 16px 0 #0d0d0d}
 .board-on #board.grabbing,.board-on #board.grabbing *{cursor:grabbing!important;user-select:none}
@@ -977,7 +968,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .board-on #board.far .wl,.board-on #board.far .flabel span{display:none}
 .hint.gone{opacity:0;pointer-events:none}
 .hint kbd{font:800 12px Manrope,sans-serif;border:1.5px solid #0d0d0d;padding:0 4px;background:var(--soft)}
-@media(max-width:1380px){.tools .jump{display:none}}
+@media(max-width:1380px){.tools .jump{padding:0 9px}.board-on .mini,.tools .z{display:none}.board-on .hint{bottom:86px}}
 </style>
 <div class="tools" id="tools" role="toolbar" aria-label="Board controls">
   <button type="button" data-z="-1" aria-label="Zoom out">−</button>
@@ -992,6 +983,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   <button type="button" class="jump" data-go="research">Research</button>
   <button type="button" class="jump" data-go="isb">ISB</button>
   <button type="button" class="jump" data-go="off">Off the clock</button>
+  <button type="button" class="jump" data-go="about">About me</button>
 </div>
 <canvas class="mini" id="mini" width="220" height="140" aria-label="Minimap. Click to move there." role="img"></canvas>
 <p class="hint" id="hint"><b>Drag</b> to move around the board, <kbd>Ctrl</kbd> + scroll to zoom, double-click a frame to focus it.</p>
@@ -1073,7 +1065,7 @@ dialog.view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
   const jumps=[...document.querySelectorAll(".tools .jump")];
   const markCurrent=()=>{const cx=(W()/2-cam.x)/cam.s,cy=(H()/2-cam.y)/cam.s;let best=null,bd=1e9;
     F.forEach(f=>{const dx=Math.max(f.x-cx,0,cx-f.x-f.w),dy=Math.max(f.y-cy,0,cy-f.y-f.h),d=dx+dy;if(d<bd){bd=d;best=f}});
-    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id==="about"?"off":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
+    const cur=best&&cam.s>.35?(best.id==="howsec"?"top":best.id):"";jumps.forEach(j=>j.setAttribute("aria-current",String(j.dataset.go===cur)))};
   // ---- minimap ----
   const mctx=mini.getContext("2d");
   const drawMini=()=>{if(!root.classList.contains("board-on"))return;const dpr=Math.min(2,devicePixelRatio||1),k0=Math.min(170/BB.w,150/BB.h),MW=Math.round(BB.w*k0),MH=Math.round(BB.h*k0);
